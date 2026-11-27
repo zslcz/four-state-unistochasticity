@@ -1,0 +1,6 @@
+'FourState.BlockGap.blockTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.BlockGap.intervalSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.BlockGap.pairSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.BlockGap.sharpPairSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.BlockGap.globalTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockGap.lean and FourState.lean: exit 0 (Lean 4.8.0, mathlib v4.8.0).

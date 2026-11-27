@@ -1,0 +1,6 @@
+G(E) in (-25/1000,-24/1000), P=9/686, bracelet slacks >1/100.
+G(B*(1.07)) in (30/1000,31/1000), P>0, bracelet slacks >4/100, physical root count 0.
+At radius 1.07 all six Gram relaxations have a common strict witness per partition, with eigenvalue margin >1/2000.
+One irreducible rational factor of degree 22, multiplicity 1, contains both the internal fold and the terminal fold.
+Two strictly positive rational tables with B^2=J and identical left/right Grams have opposite unistochasticity.
+The symmetric exit has exact G=256/625; the family factors as t*(epsilon-t*(1+epsilon)^2).

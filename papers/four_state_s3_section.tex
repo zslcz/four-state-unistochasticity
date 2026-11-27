@@ -1,0 +1,245 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[margin=21mm,top=19mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163F52}
+\definecolor{regiona}{HTML}{A7D5CC}
+\definecolor{regionb}{HTML}{ECC585}
+\definecolor{edgea}{HTML}{24796F}
+\definecolor{edgeb}{HTML}{97651F}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={四阶酉随机矩阵的一个精确截面}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par{\LARGE\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\subh}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcommand{\U}{\mathcal U_4}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\re}{\operatorname{Re}}
+\hypersetup{pdfauthor={zslcz, GPT-6.2Astra, Deepseek-V4-Pro}}
+\AddToHookNext{shipout/foreground}{\put(0,-\paperheight){\raisebox{9mm}[0pt][0pt]{\hspace*{22mm}\normalfont\footnotesize 贡献者\enspace zslcz\enspace GPT-6.2Astra\enspace Deepseek-V4-Pro}}}
+\begin{document}
+\head{四阶酉随机矩阵的一个精确截面}
+研究补记\hfill 2026 年 11 月 25 日
+
+记 $\U=\{(|U_{ij}|^2)_{ij}:U\in U(4)\}$，$J_{ij}=1/4$。星形猜想问，
+若一个四态转移表 $B$ 有复酉振幅实现，则 $J+t(B-J)$ 是否对所有 $0\le t\le1$ 都有实现？
+固定第一态，对后三态的输入和输出作相同的任意置换。保持不变的双随机表恰为
+\[
+ B(b,d)=\begin{pmatrix}a&b&b&b\\b&c&d&d\\b&d&c&d\\b&d&d&c\end{pmatrix},
+ \qquad a=1-3b,\quad c=1-b-2d .
+\]
+参数域为 $0\le b\le 1/3$、$0\le d\le(1-b)/2$。本笔记的截面定理为
+\[
+ \boxed{\quad B(b,d)\in\U\quad\Longleftrightarrow\quad
+ \underbrace{(b+3d)^2\le4d}_{\mathrm{I}}
+ \quad\text{或}\quad
+ \underbrace{d\ge b,\quad b+3d\le4/3}_{\mathrm{II}}\quad .}
+\]
+区域 I 是凹函数 $4d-(b+3d)^2$ 的非负集，区域 II 是半平面的交。两者都凸，且都含
+$(b,d)=(1/4,1/4)$。故截面内每一个可实现端点到 $J$ 的整条线段都可实现。
+
+\begin{center}\begin{tikzpicture}[x=22cm,y=9.7cm,font=\small]
+  \fill[gray!9] (0,0)--(1/3,0)--(1/3,1/3)--(0,.5)--cycle;
+  \fill[regionb] (0,0)--(1/3,1/3)--(0,4/9)--cycle;
+  \fill[regiona,opacity=.78]
+      plot[domain=0:1,samples=80,variable=\r] ({(1-\r*\r)/3},{(1+\r)*(1+\r)/9})
+      --plot[domain=1:0,samples=80,variable=\r] ({(1-\r*\r)/3},{(1-\r)*(1-\r)/9})--cycle;
+  \draw[gray!65] (0,0)--(1/3,0)--(1/3,1/3)--(0,.5);
+  \draw[edgea,thick] plot[domain=-1:1,samples=100,variable=\r] ({(1-\r*\r)/3},{(1+\r)*(1+\r)/9});
+  \draw[edgeb,thick] (0,0)--(1/3,1/3)--(0,4/9);
+  \draw[->] (0,0)--(.366,0) node[right] {$b$};
+  \draw[->] (0,0)--(0,.525) node[above] {$d$};
+  \foreach \v/\lab in {.25/{1/4},.333333/{1/3}}
+    \draw (\v,.005)--(\v,-.005) node[below] {$\lab$};
+  \foreach \v/\lab in {.25/{1/4},.5/{1/2}}
+    \draw (.002,\v)--(-.002,\v) node[left] {$\lab$};
+  \fill (.25,.25) circle[radius=2pt] node[below left] {$J$};
+  \fill[ink] (.2,1/3) circle[radius=2pt] node[above left] {$P$};
+  \draw[ink,thick] (.33,.215)--(.3366,.2294) (.3366,.215)--(.33,.2294);
+  \node[right] at (.343,.2222) {$N$};
+  \fill[regiona] (.418,.423) rectangle (.434,.448);
+  \node[anchor=west] at (.44,.436) {区域 I（曲边）};
+  \fill[regionb] (.418,.363) rectangle (.434,.388);
+  \node[anchor=west] at (.44,.376) {区域 II（三角形）};
+  \node[anchor=west] at (.414,.284) {$P=(1/5,1/3)$，可实现};
+  \node[anchor=west] at (.414,.221) {$N=(1/3,2/9)$，不可实现};
+\end{tikzpicture}\end{center}
+
+\textbf{同一张图也给出混合的限度。} 在 $b=1/3$ 的竖线上，仅 $d=1/9$ 和 $d=1/3$
+两个点可实现。把两张概率表各取一半得到 $N$，它失去酉实现。分别把任一端点与均匀表
+混合则可以取遍所有比例。这条竖线直接区分了凸性和猜想所要求的星形性。
+
+\newpage
+\head{两种复相位构造}
+令 $s=(e_2+e_3+e_4)/\sqrt3$。以 $e_1,s$ 及后三态的另两个归一化 Fourier 向量为基，
+令酉矩阵在前二维上取
+\[
+ \begin{pmatrix}-g&\sqrt{3b}\\ \sqrt{3b}&g\end{pmatrix},\qquad g=\sqrt a,
+\]
+在另外两个方向上分别乘以 $\exp(i(\alpha+\beta))$ 和 $\exp(i(\alpha-\beta))$。
+首行首列的模方已给出 $a,b$。后三阶块是循环矩阵，其对角振幅及两种非对角振幅为
+\[
+ A_0=\frac{g+2e^{i\alpha}\cos\beta}{3},\qquad
+ A_\pm=\frac{g+2e^{i\alpha}\cos(\beta\pm2\pi/3)}{3}.
+\]
+通过展开模方，有 $|A_+|=|A_-|$ 当且仅当
+$\sin\beta\, (g\cos\alpha-\cos\beta)=0$。这解释了两个区域的来源。
+
+\subh{区域 I}
+取 $\beta=0$。此时 $9d=1+a-2\sqrt a\cos\alpha$，可取遍
+\[
+ \frac{(1-\sqrt a)^2}{9}\le d\le\frac{(1+\sqrt a)^2}{9}.
+\]
+这恰是 $(b+3d)^2\le4d$。构造与后三态的所有置换都可交换。反过来，
+所有与这些置换可交换的酉矩阵都在二维标准表示上为标量，故其模方也落在区域 I：
+公共二维块给出的 $g$ 可用相位规范取为实数，其余仅有一个相对相位。
+
+\subh{区域 II}
+取 $\cos\beta=g\cos\alpha$。此时 $9c=a+8\cos^2\beta$，故恰能取遍
+$a/9\le c\le a$。用 $c=1-b-2d$ 即得到 $d\ge b$ 且 $b+3d\le4/3$。
+在 $a=0$ 时直接取 $\cos\beta=0$；构造依旧成立。这种实现保留后三态的循环置换。
+结合下一页的必要性，每张在此截面可实现的表，都有一个与三循环可交换的实现。
+
+\subh{一个精确实现}
+图中 $P$ 对应
+\[
+ B_P=\frac1{15}\begin{pmatrix}6&3&3&3\\3&2&5&5\\3&5&2&5\\3&5&5&2\end{pmatrix}.
+\]
+取 $g=2/\sqrt{10}$、$e^{i\alpha}=(1+i\sqrt3)/2$、
+$e^{i\beta}=(1+3i)/\sqrt{10}$。代回即可得到酉振幅。
+数值 $6/15$ 在全表只出现一次；A 型表的每个值都成对出现，行列重排也保留这个性质。
+所以这个例子以及它的星形结论确实超出先前的 A 型结果。
+
+\newpage
+\head{为何没有第三种可实现区域}
+以下必要性允许任意 $4\times4$ 复酉实现。对其前两列取 $v_i=\bar U_{i1}U_{i2}$，
+对后两列取 $w_i=\bar U_{i3}U_{i4}$，它们是两组和为零的平面向量。两组的模方分别为
+\[
+ l=(ab,bc,bd,bd),\qquad h=(b^2,d^2,cd,cd).
+\]
+令 $X=|v_1+v_2|^2,\ Y=|w_1+w_2|^2$，记 $e=d-b,\ u=1-2b-2d$。
+不同行正交给出两组实内积之差
+$\delta_{ij}=(B_{i1}B_{j1}+B_{i2}B_{j2}-B_{i3}B_{j3}-B_{i4}B_{j4})/2$，
+即 $w_i\cdot w_j-v_i\cdot v_j=\delta_{ij}$。代入 $12$ 项得 $Y=X+e^2$。
+
+写 $K(X,p,q)=4Xp-(X+p-q)^2$。当 $X>0$，沿对角向量 $v_1+v_2$ 分解、利用
+$|v_3|=|v_4|$，可得
+\[
+ v_1\cdot v_3=-\frac{X+l_1-l_2}{4}
+ \ \pm\frac14\sqrt{\frac{K(X,l_1,l_2)(4l_3-X)}{X}} .
+\]
+对 $w$ 有相同公式。两组中心相差 $\delta_{13}$。因此两个根号的平方必须相等，并要逐一满足
+$K(X,l_1,l_2)\ge0,\ 4l_3\ge X$ 及对应的两个 $h,Y$ 条件。
+清分母后，左式减右式给出
+\[
+\begin{split}
+ &(4bd-X)K(X,ab,bc)Y-(4cd-Y)K(Y,b^2,d^2)X\\
+ &\hspace{16mm}=4e(4bd-X)(X-be)(be^2-uX).
+\end{split}
+\]
+在 $b,d>0,e\ne0$ 时，两组前两边各自不等长，因此 $X,Y>0$。只须检查三个候选。
+令 $F=4d-(b+3d)^2,\ L=4-3(b+3d)$。下表四列分别为上述四个非负条件的左侧。
+
+\begin{center}\small
+\begin{tabular}{c|cccc}
+\toprule $X$ & $K(X,ab,bc)$ & $4bd-X$ & $K(Y,b^2,d^2)$ & $4cd-Y$\\
+\midrule
+$4bd$ & $4b^2F$ & $0$ & $0$ & $F$\\
+$be$ & $b^2eL$ & $b(b+3d)$ & $b^2e(b+3d)$ & $dL$\\
+$be^2/u$ & $b^2e^2 F/u^2$ & $bF/u$ & $b^2e^2 F/u^2$ & $cF/u$\\
+\bottomrule
+\end{tabular}\end{center}
+第一行需要 $F\ge0$；第二行由 $X>0$ 及最后一列给出 $e>0,L\ge0$；
+第三行只有 $u>0$ 才能给出正根，并且仍需要 $F\ge0$。这就排除了两区域以外的任意实现。
+
+\textbf{退化点。} $e=0$ 时整个允许区间都属于 II。$d=0<b$ 时，后三行中任意两行只在
+第一列有公共非零项，无法正交。$b=0$ 时后三阶块的两列正交要求边长
+$\sqrt{cd},\sqrt{cd},d$ 能构成三角形，即 $d\le4/9$，恰与分类吻合。
+$u=0$ 时第三因子为 $be^2$。$a=0$ 或 $c=0$ 时上表仍允许三角形退化，毋须除以 $a,c$。
+
+\newpage
+\head{一般四阶猜想只剩严格包含}
+将任意双随机 $B$ 的四列记作 $a,b,c,d$（本页均为列向量）。
+记 $l_i=a_i b_i,\ h_i=c_i d_i$，并令 $\delta_{ij}=(a_i a_j+b_i b_j-c_i c_j-d_i d_j)/2$。
+取实对称 $4\times4$ 矩阵 $X,Y$，满足
+\[
+ X\one=Y\one=0,\quad X_{ii}=l_i,\quad Y_{ii}=h_i,\quad
+ Y_{ij}-X_{ij}=\delta_{ij}\quad(i\ne j).
+\]
+固定对角及行和后有两个自由度，可取 $X_{12},X_{13}$。一次给定 $X$ 就确定了 $Y$；
+它的行和条件由 $B$ 的双随机性保证。在这个共同的坐标平面内，令 $K_1=\{X\succeq0\}$、
+$K_2=\{Y\succeq0\}$；两集合均凸且有界，其秩条件在 $\one^\perp$ 上是三阶行列式方程。
+
+\textbf{复振幅判据。} $B\in\U$ 等价于同时存在 $X,Y\succeq0$，且两者秩均不超过二。
+这个覆盖零条目和降秩情形的判据见\href{https://github.com/the-omega-institute/trureturing/pull/34076}{trureturing 的 FourGram}；转置即可换成这里的列配对。下面研究混合后的公共内点。
+
+\textbf{公共内点引理。} 若 $B\in\U$，则对于 $B_t=(1-t)J+tB$、$0\le t<1$，
+$K_1,K_2$ 有公共内点。事实上它们有一对 Gram 矩阵，在 $\one^\perp$ 上共同满足下界
+$(1-t)^2 I/12$。
+
+取端点酉矩阵的前两列 $u,v$。令 $p_{ij}=|u_i v_j-u_j v_i|^2$（$i<j$），
+$s_i=a_i+b_i$。正交归一性给出 $\sum_{j\ne i}p_{ij}=s_i$、$\sum_{i<j}p_{ij}=1$，
+这里将 $p$ 按下标对称延拓。对互补的指标对 $ij,kl$，有 $p_{ij}-p_{kl}=s_i+s_j-1$。
+以 $p_{ij}/4$ 和 $p_{kl}/4$ 分别作完全图上的边权，得到两个加权图 Laplace 矩阵
+$L,L'$（非对角元取负边权，对角元取相邻边权之和）。它们均正半定且行和为零。
+
+令 $G_0=(I-\one\one^T/4)/12$，令 $X_1,Y_1$ 是端点的两组 Gram 矩阵。取
+\[
+ X_t=(1-t)^2G_0+t(1-t)L+t^2X_1,\qquad
+ Y_t=(1-t)^2G_0+t(1-t)L'+t^2Y_1.
+\]
+中间项的对角分别为 $s_i/4,(1-s_i)/4$；其非对角差为 $(s_i+s_j-1)/4$，
+恰是将 $B_t$ 代入约束后 $t(1-t)$ 的系数。故这对矩阵满足全部约束。
+第一项给出所称严格正下界，坐标在平面中作充分小的扰动仍然可行。
+
+\textbf{等价命题。} 从一个公共内点沿各单位方向到两区域边界的距离都是正的连续函数。
+若边界不相交，两个距离之差在连通的圆周上严格同号，故一个区域完全落在另一个的内部。
+反向显然。有严格可行点时，边界正好是可行的降秩点。因此一般猜想等价于对每个可实现端点
+和每个 $0<t<1$ 排除这两种严格包含。前述截面定理完成了这个排除的一种情形。
+
+\newpage
+\head{发表先例与计算核对}
+\subh{上一份笔记的五维 A 型}
+Auberson（1989，式 (6)–(7)）给出了五个独立模长及自由相位的族。其式 (7) 左上块为
+$\left(\begin{smallmatrix}r&s\\-s&r\end{smallmatrix}\right)$，已有两个相等的奇异值，
+这也出现在旧笔记的显式构造中。
+Auberson、Martin、Mennessier（1991）分类了四阶的连续歧义。Bengtsson 等（2005）
+在预印本式 (32) 明列与上一份笔记相同的 A 型块表。四个单位向量交叉内积的集合也已有
+完整刻画，见 Masanes（2003）。这些对象都有前例。
+\par\small\href{https://cds.cern.ch/record/189243/files/198808208.pdf}{Auberson 原文}\quad
+\href{https://link.springer.com/article/10.1007/BF02099133}{Auberson--Martin--Mennessier}\quad
+\href{https://arxiv.org/pdf/math/0402325}{Bengtsson 等，式 (32) 与附录 C}\quad
+\href{https://arxiv.org/abs/quant-ph/0309137}{Masanes}\normalsize
+
+还可以更精确地定位 A 型结论。令 $r_j,s_j$ 是第 $j$ 块列的两个偏差，
+取跨块的两行。略去两块共有的正系数，在第 $j$ 块得到两边长
+$A_j=\sqrt{(1+r_j)(1+s_j)}$、$B_j=\sqrt{(1-r_j)(1-s_j)}$。它们的合成长度
+介于 $|A_j-B_j|$ 和 $A_j+B_j$。把长度 $z$ 换成 $z^2/2-1$ 后，恰是旧笔记的区间
+$[r_js_j-\sqrt{(1-r_j^2)(1-s_j^2)},\,r_js_j+\sqrt{(1-r_j^2)(1-s_j^2)}]$。
+所以正块权时，两区间相交等价于这单对行的四边形能闭合。结合旧笔记的构造，
+A 型内 bracelet 条件充分；零块权按连续性或取两个独立的二阶实现处理。
+于是 A 型星形性也从 2022 年的 bracelet 星形定理直接推出。仍值得区分的是「在整个 A 型上充分」这一步。
+\par\small\href{https://arxiv.org/pdf/2101.11288}{Rajchel-Mieldzioć、Korzekwa、Puchała、Życzkowski，定理 14、17}\normalsize
+
+\subh{一般判据与新截面的范围}
+四阶模长重建早有参数法；Rajchel-Mieldzioć 博士论文第 2.4 节以四边形闭合和相位兼容判定
+单张表，Bebiano 与 Nakazato 在 2025 年预印本第 6 节给出另一种数值判据。
+2018 年的论文明确提出四阶星形猜想。2022 年定理 17 解决四阶循环表。
+2005 年的定理 4 及附录 C 已分析本截面的一条中心方向。令 $c=d$ 即 $b+3d=1$，
+本补记的两个判据都化为 $d\ge1/4$，恰好复现那条方向上的已知边界。\href{https://magazine.gewu-lab.ai/images/features/research-b8fe66fa78f6eadc/af61f2b32653b4e9-paper.pdf}{GeWu 的测量射线论文}也研究这条直线。
+\par\small\href{https://doi.org/10.1103/PhysRevD.40.2440}{Lavoura，1989}\quad
+\href{https://arxiv.org/pdf/2204.13008}{Rajchel-Mieldzioć，第 2.4 节}\quad
+\href{https://www.mat.uc.pt/preprints/ps/p2503.pdf}{Bebiano--Nakazato，第 6 节}\quad
+\href{https://doi.org/10.1007/s11786-018-0384-y}{Rajchel 等，2018}\normalsize
+
+本次按四阶酉随机、模长重建、四边形、置换对称、循环提升和星形性等检索词核查原始论文。
+在核对到的文本中，未找到本补记的两区域充要公式、共同严格正定插值，或同一对 Gram 三次曲线
+排除严格包含的表述。最接近的四边形方法与这里共享相位兼容这一数学内容。老文献的参数化可能
+隐含这些结论，现有对照不足以认定发表优先权。此次核查集中于星形性与 A 型，未重新鉴定反射族分类的优先权。
+
+\subh{可复现计算}
+运行 \texttt{python verify\_four\_state\_section.py}（需 SymPy）。脚本符号验证三因子分解和
+十二项三角形余量，逐项验证 $P$ 的精确复酉实现，并以一般复有理端点验证公共内点插值恒等式。
+分母为 $120$ 的完整概率格点共 $2081$ 个，直接检查候选对角与分类完全一致：
+仅 I 有 $574$ 个，仅 II 有 $259$ 个，重叠 $862$ 个，两者以外 $386$ 个。
+\end{document}

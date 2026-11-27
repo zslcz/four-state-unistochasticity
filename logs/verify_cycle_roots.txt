@@ -1,0 +1,26 @@
+full n=  1   masks=       1   maximum=1   support=1
+full n=  2   masks=       2   maximum=1/2   support=2
+full n=  3   masks=       4   maximum=1   support=1
+full n=  4   masks=       8   maximum=3/8   support=4
+full n=  5   masks=      16   maximum=1   support=1
+full n=  6   masks=      32   maximum=1/2   support=2
+full n=  7   masks=      64   maximum=1   support=1
+full n=  8   masks=     128   maximum=11/32   support=8
+full n=  9   masks=     256   maximum=1   support=1
+full n= 10   masks=     512   maximum=1/2   support=2
+full n= 11   masks=    1024   maximum=1   support=1
+full n= 12   masks=    2048   maximum=3/8   support=4
+full n= 13   masks=    4096   maximum=1   support=1
+full n= 14   masks=    8192   maximum=1/2   support=2
+full n= 15   masks=   16384   maximum=1   support=1
+full n= 16   masks=   32768   maximum=43/128   support=16
+full n= 17   masks=   65536   maximum=1   support=1
+full n= 18   masks=  131072   maximum=1/2   support=2
+pruned n=  2   masks=       1   maximum=1/2   semicircle=1/2
+pruned n=  4   masks=       1   maximum=3/8   semicircle=3/8
+pruned n=  8   masks=       1   maximum=11/32   semicircle=11/32
+pruned n= 16   masks=       3   maximum=43/128   semicircle=43/128
+pruned n= 32   masks=       6   maximum=171/512   semicircle=171/512
+pruned n= 64   masks=      75   maximum=683/2048   semicircle=683/2048
+pruned n=128   masks=   25593   maximum=2731/8192   semicircle=2731/8192
+Maximum entrywise error in independent matrix checks: 6.29e-16

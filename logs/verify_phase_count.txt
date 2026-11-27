@@ -1,0 +1,12 @@
+Flat Gram determinants: the first-order difference vanishes identically.
+B_* side 1 positive transversals 4 physical roots 4 Hermite signatures 6 2
+B_* side -1 positive transversals 2 physical roots 2 Hermite signatures 6 -2
+C_f side 1 positive transversals 6 physical roots 6 Hermite signatures 6 6
+C_f side -1 positive transversals 0 physical roots 0 Hermite signatures 6 -6
+C_f at t=1, original columns: double root 1600/531441 T=0, f_t=0, f_xx>0
+C_f at t=1, columns 1,3,2,4: double root 903268/13286025 T>0, f_t>0, f_xx<0, disc(quartic)<0, residual physical roots 2 jump 2 -> 4
+C_f normal derivative, exact ratios k/g, u/x, C/A: 16/7 418212/225817 976388/572133 ; two-factor identity agrees with the canonical resultant derivative.
+B_* complex certificate: sextic leading coefficient constant and nonzero; discriminant degree 60, origin order 14, residual degree 46. GCD degrees with Sres1 leading coefficient, endpoint resultant, and with both first two derivatives: 0, 0, 0.
+B_* entire positive segment: 3 isolated even double-root contacts away from endpoints, 2 remaining pair changes at most, initial 4 roots.
+B_* interior degree 22, signs (f_t, f_xx, disc(quartic)) (1, 1, 1) residual physical roots 2 jump 4 -> 2
+B_* exit degree 22, signs (f_t, f_xx, disc(quartic)) (1, 1, -1) residual physical roots 0 jump 2 -> 0

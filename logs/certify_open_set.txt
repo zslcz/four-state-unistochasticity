@@ -1,0 +1,4 @@
+r = 0 degrees [1, 2, 4, 4, 4, 4, 20] lower bounds (display rounded) ['0.025', '0.023026', '0.0054971', '0.0026487', '0.00042448', '0.0036046', '1.0744e-17'] all strictly positive: True
+r = 1/100000000000000 degrees [1, 2, 4, 4, 4, 4, 20] lower bounds (display rounded) ['0.025', '0.023026', '0.0054971', '0.0026487', '0.00042448', '0.0036046', '1.0425e-17'] all strictly positive: True
+All real t and all doubly stochastic tables in the entrywise radius 1/100000
+Certified partition: [0,1/4], [1/4,1/2], [1/2,5/8], [5/8,3/4], [3/4,13/16], [13/16,7/8], [7/8,29/32], [29/32,15/16], [15/16,31/32], [31/32,63/64], [63/64,1]

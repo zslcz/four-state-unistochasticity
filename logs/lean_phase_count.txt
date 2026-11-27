@@ -1,0 +1,12 @@
+'FourState.PhaseCount.transversalProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.PhaseCount.flatAdjugateRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.PhaseCount.fourthPowerResultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.PhaseCount.resultantLinearTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.PhaseCount.normalRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.PhaseCount.endpointNoCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.PhaseCount.twoResidualRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.PhaseCount.clusterBound' depends on axioms: [Classical.choice, propext, Quot.sound]
+'FourState.PhaseCount.reentryVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.PhaseCount.discriminantSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.PhaseCount.lastFoldSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseCount.lean and FourState.lean: exit 0 (Lean 4.8.0, mathlib v4.8.0).

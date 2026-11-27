@@ -1,0 +1,3 @@
+Exact tangent rank: 9 ; three exact positive controls and one negative control passed.
+Seed 20261126 endpoints 8192 t values 11 sampled interiors 90112
+Initial unresolved 9290 exact follow-ups 17 certified negatives 0

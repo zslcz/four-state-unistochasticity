@@ -1,0 +1,3 @@
+Full gcd over the rationals: t**3*(t - 1)
+Residual quartics modulo 7: [-3*t**4 + t**3 - t**2 - 1, 2*t**4 - 3*t**2 - 2*t]
+Resultant modulo 7: 3

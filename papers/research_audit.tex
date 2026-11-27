@@ -1,0 +1,330 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[top=21mm,bottom=22mm,left=22mm,right=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{18465A}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={四阶酉随机矩阵的星形问题：证明与核验}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}
+\lhead{\small 四阶酉随机矩阵}\rhead{\small 研究笔记\quad 2026 年 11 月 26 日}
+\cfoot{\small\thepage}\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\head}[1]{\par{\LARGE\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\subh}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcommand{\U}{\mathcal U_4}\newcommand{\Lfour}{\mathcal L_4}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\fpath}[1]{\texttt{\detokenize{#1}}}
+\hypersetup{pdfauthor={zslcz, GPT-6.2Astra, Deepseek-V4-Pro}}
+\AddToHookNext{shipout/foreground}{\put(0,-\paperheight){\raisebox{9mm}[0pt][0pt]{\hspace*{22mm}\normalfont\footnotesize 贡献者\enspace zslcz\enspace GPT-6.2Astra\enspace Deepseek-V4-Pro}}}
+\begin{document}
+\head{四阶酉随机矩阵的星形问题}
+给定两个四态正交测量基，基向量的内积构成酉矩阵 $U$。转移概率是
+$B_{ij}=U_{ij}\overline{U_{ij}}$。令 $\Phi(U)=(|U_{ij}|^2)$，
+$\U=\Phi(U(4))$，$J_{ij}=1/4$。问题是，若把转移概率与完全均匀的概率混合，
+\[
+                    B_t=J+t(B-J),\qquad 0\le t\le1,
+\]
+每个比例是否都能在原来的四维复空间中选出酉振幅？本文没有证明全猜想，也没有找到反例。
+
+\subh{一个九维局部定理}
+取下列端点。在行列和均为 $1$ 的九维仿射空间中，$\|\cdot\|_{\max}$ 表示十六个条目绝对值的最大值。
+\[
+ B_*=\frac1{441}\begin{pmatrix}116&169&8&148\\113&100&212&16\\
+ 68&136&185&52\\144&36&36&225\end{pmatrix}.
+\]
+\textbf{定理 1.}\quad 任意双随机表 $B$ 满足 $\|B-B_*\|_{\max}\le10^{-5}$ 时，
+对每个实数 $t\in[0,1]$ 都有 $B_t\in\U$。该盒子包含相对于九维空间的开邻域。
+
+$B_*$ 四行的条目多重集互不相同，第一行的四个数也互不相同。因此任何保持 $B_*$
+的独立行列置换都必须是恒等置换。一个端点实现是
+$R_{(1,1,2,0)}\diag(1,i,-1,1)R_{(2,1,1,1)}$，其中
+$R_v=I-2vv^\top/(v^\top v)$。定理对邻域中所有端点同时成立，包含 $t=1$。
+第 2、3 页给出证明及精确有理数证书。
+
+\subh{一般情形可以检验什么}
+\textbf{定理 2.}\quad 若全猜想为假，则存在一整片九维开集的可实现端点和同一个开区间的混合比例，
+使所有对应混合都不可实现。可以选择一个实部和虚部全为有理数的酉端点，以及一个有理混合比例。
+
+\textbf{定理 3.}\quad 全猜想等价于 $\U$ 的每个光滑单侧边界点 $C$ 都满足
+$\langle n_{\rm out}(C),C-J\rangle\ge0$。若该条件失败，可以在所有行、列四边形不等式均严格
+的地方找到失败点。第 4 页证明上述两项。第 5 页给出一个有理例，表明直接在酉映射的全部临界点上强求同样的二阶符号会失败。
+
+\textbf{另一个完整截面。}\quad 同时交换两行、并在列上作两个不相交对换的四维族，有两个平方不等式构成的充要条件。第 6 页给出复酉构造。这个截面的充要条件与星形结论都已在 Lean 中证明。
+
+\newpage
+\head{从复振幅到一个实变量}
+固定某张双随机表，记其四列为 $a,b,c,d$，令
+\[
+ l_i=a_i b_i,\qquad h_i=c_i d_i,\qquad
+ \delta_{ij}=(a_i a_j+b_i b_j-c_i c_j-d_i d_j)/2.
+\]
+若有酉实现，两组复数 $v_i=U_{i1}\overline{U_{i2}}$、
+$w_i=U_{i3}\overline{U_{i4}}$ 分别求和为零。把复数视作平面向量，其长度平方分别为 $l_i,h_i$。
+不同行的正交性给出 $w_i\cdot w_j-v_i\cdot v_j=\delta_{ij}$。
+只需检查 $ij=12,13$，闭合条件、对角和行和决定其余内积。
+
+同时闭合且内积相容也足以构造酉矩阵。这个单表判据及包括退化情形的形式证明见\href{https://github.com/the-omega-institute/trureturing/pull/34076}{trureturing 的 FourGram}。下文据此建立整段扰动的证书。
+
+选两条四边形对角线，置
+\[
+ x=|v_1+v_2|^2,\qquad u=|w_1+w_2|^2=x+h_1+h_2-l_1-l_2+2\delta_{12}.
+\]
+令 $T(y,p,q)=4yp-(y+p-q)^2$。写
+$A=T(x,l_1,l_2),\ B'=T(x,l_3,l_4),\ C'=T(u,h_1,h_2),\ E=T(u,h_3,h_4)$。
+沿对角线分解得
+\[
+ v_1\cdot v_3=
+ \frac{-(x+l_1-l_2)(x+l_3-l_4)\ \pm\sqrt{AB'}}{4x}.
+\]
+对 $w$ 用相同公式。将 $13$ 项相减并清分母，得到
+\begin{align*}
+ D&=-(x+l_1-l_2)(x+l_3-l_4)u+(u+h_1-h_2)(u+h_3-h_4)x+4xu\delta_{13},\\
+ L&=u^2AB',\qquad R=x^2 C'E,\qquad F=(D^2-L-R)^2-4LR .
+\end{align*}
+当 $x,u>0$ 且四个 $T$ 非负时，$F=0$ 恰等价于 $D=\pm\sqrt L\pm\sqrt R$，
+各符号对应实际平面配置。这给出非零对角线的充要测试。零对角线可改换顺序或回到不含除法的 Gram 判据。
+
+\textbf{符号引理。} 同样条件下，只要某个 $x$ 使 $F\le0$，该表就可实现。
+四个 $T\ge0$ 分别定义闭区间，交集也为闭区间。把 $x$ 移到交集的右端，$u$ 同量递增。
+右端至少一个三角形退化，$LR=0$，所以 $F\ge0$。连续性给出中途的零点。这一步允许两组可行区间有不同中心。
+
+\textbf{有理输入的完整判定。} 若 $F$ 恒为零，隔离四个三角形多项式与 $x,u$ 的所有实根，
+逐点、逐开区间判可行性。若 $x=0$ 或 $u=0$，则 $x$ 的值已固定。改用剩余内积
+$y=v_1\cdot v_3$；两块三阶 Gram 矩阵各要求行列式为零、三个二阶主子式非负。
+这仍是有理一元问题。如此处理就覆盖零条目、公共重根和恒等为零的情形。
+
+\newpage
+\head{整条射线及其扰动的精确证书}
+在定理 1 的每一条射线上选同一个试探对角
+\[
+ x(t)=\frac{1-t}{8}+\frac{t}{40}.
+\]
+它仅用于证明符号，真正实现矩阵的对角线由第 2 页的零点给出。
+令 $B_t=J+tH$，$H$ 各行列和均为零。记
+$z_i=(H_{i1}+H_{i2})/4$。在 $t=0$ 处有
+\[
+ l_i=h_i=1/16,\quad l_i'=z_i,\quad h_i'=-z_i,\quad
+ \delta_{ij}'=z_i+z_j,\quad \sum_i z_i=0,\quad u=x,\quad u'=x'.
+\]
+故 $D(0)=0$。直接求导得
+$D'(0)=x(0)^2[-2(z_1-z_2+z_3-z_4)+4(z_1+z_3)]=0$。
+四个三角形量的公共初值是 $x(0)/4-x(0)^2$；左边两项导数之和为
+$2(1/4-2x(0))x'+2x(0)\sum z_i$，右边仅将 $\sum z_i$ 变号。
+因此 $L(0)=R(0)$ 且 $L'(0)=R'(0)$。这解释了为什么靠近均匀表时直接作浮点符号测试容易失准。
+
+\textbf{有理区间核验。} 在第一段上用局部坐标 $v\in[0,1]$ 写
+$D=v^2D_2,\ L-R=v^2E_2$。整除性由上段对一切满足行列和的端点给出。精确恒等式为
+\[
+           -F/v^4=2D_2^2(L+R)-v^4D_2^4-E_2^2.
+\]
+在其余各段直接用 $-F$。每个端点条目取有理区间
+$[B_{*,ij}-10^{-5},B_{*,ij}+10^{-5}]$。对每段 $t=\alpha+(\beta-\alpha)v$，
+用区间四则运算包住 $x,u$、四个 $T$ 和上述最后一个多项式的幂基系数。
+对次数为 $n$ 的 $\sum_j a_j v^j$，第 $k$ 个 Bernstein 系数是
+\[
+                \sum_{j=0}^k a_j\,\binom{k}{j}/\binom{n}{j}.
+\]
+Bernstein 基函数在 $[0,1]$ 上非负且和为 $1$。只需每个系数区间的下端严格为正。
+用精确分数核验得到下列相邻分点；每段的七组系数都通过。
+\[
+ 0,\ \tfrac14,\ \tfrac12,\ \tfrac58,\ \tfrac34,\ \tfrac{13}{16},\
+ \tfrac78,\ \tfrac{29}{32},\ \tfrac{15}{16},\ \tfrac{31}{32},\ \tfrac{63}{64},\ 1 .
+\]
+因此 $0<t\le1$ 时，四个三角形严格成立且 $F<0$。由符号引理可实现。
+$t=0$ 由四阶 Walsh 矩阵除以 $2$ 实现。证毕。
+
+\textbf{复核范围。} 整个扰动盒的精确分数运算可用 \fpath{certify_open_set.py} 复算。
+对中心矩阵，Lean 从十六项原始数据重新证明七个多项式恒等式，并推出整个区间上的严格符号，
+见 \fpath{RayCertificate.lean}。介值引理与四阶整除的代数步骤见 \fpath{GeneralSigns.lean}。
+从共同 Gram 数据构造四列复振幅的形式化来源见第 2 页。
+
+\newpage
+\head{全局等价命题与真正的边界}
+在行和列和固定的仿射空间 $\mathcal A\simeq\R^9$ 中工作。记 $S=\U$。
+$U(4)$ 紧，故 $S$ 闭；它是实多项式映射下的半代数集。
+
+\textbf{稠密的正则端点。} Cayley 参数
+$U(H)=(I-iH)^{-1}(I+iH)$ 遍历没有特征值 $-1$ 的酉矩阵，$H$ 为 Hermitian 矩阵；
+这张坐标图在 $U(4)$ 稠密。有理 Hermitian 参数给出实部、虚部均有理的振幅。
+取第 1 页 $B_*$ 的所示实现 $U_*$，$\det(I+U_*)=(4-4i)/21$。
+用左乘的行旋转求模方映射的导数，取输出左上 $3\times3$ 的九项，
+一个九阶子式精确等于 $-2097152000/30270895108587$。
+在 Cayley 图上这个子式是参数的有理函数，非零集合开且稠密。因此正则点稠密，
+且其中有理正则点也稠密。由下沉映射定理，正则点的像是 $S$ 的内点。
+取极限得到 $S=\overline{\operatorname{int}S}$。
+
+若某个 $(U,t)$ 失败，$S$ 闭说明所有充分接近的参数对都失败。在其中取有理正则
+酉矩阵与有理 $t$，再用下沉映射定理，其像包含端点的开球。缩小这个球与 $t$ 的开区间
+即可得到定理 2。故只要能在所有有理 Cayley 端点和有理时间证明星形，就能推出全称结论。
+这条稠密性结论没有给有理数分母的上限。
+结合第 2 页的完备有理判定，按分母与分子高度依次枚举所有有理 Cayley 参数和时间，
+只要存在反例，枚举必会在有限步内找到一个。
+
+\textbf{外法向的等价性。} 选择上述开球内的端点并从 $J$ 作射线。单位方向构成
+$S^8$ 上的一个开集。取 $\partial S\setminus\{J\}$ 的光滑半代数分层，考虑径向投影
+$\pi(C)=(C-J)/\|C-J\|$。维数至多七的层之像维数至多七。
+对八维层，Sard 定理说明投影的临界值为零测集。由此可在所述开集中取一条射线，
+使其所有边界交点都是横截的光滑超曲面点。这里也可把各层的边界并入低维层。
+由于 $S$ 是内点的闭包，在这些点附近 $S$ 位于光滑边界的一侧。
+
+这条射线从失败的内点比例继续向外，最终进入端点所在的开球。某个交点 $C$ 必定是从外入内，
+所以 $\langle n_{\rm out},C-J\rangle<0$。反过来，任何满足此严格负号的光滑单侧边界点，
+其径向稍外处在 $S$ 内，稍内处在 $S$ 外，立即给出反例。这证明定理 3 的等价性。
+
+最后，满足所有行列四边形不等式的集合 $\Lfour$ 已知关于 $J$ 星形。把上述端点开球与
+$J$ 以固定的 $0<t<1$ 混合，得到 $\Lfour$ 内的一个开球。所以得到的 $C$ 属于
+$\operatorname{int}\Lfour$，且其条目全正。一条四边形不等式若取等，一个带正号的边长
+$\sqrt{a_i b_i}$ 可以通过增加 $a_i$、减少另一行的 $a_j$ 而使其超限，用第三列补偿以保持行列和。
+故等号不可能出现在这个开球内。对行对用转置作相同论证。
+
+\newpage
+\head{哪一种临界点能控制星形性}
+给定酉矩阵 $U$ 和反 Hermitian 生成元 $K$，考察 $e^{sK}U$ 的模方。一次、二次导数分别为
+\[
+ A_U(K)_{ij}=2\re(\overline U_{ij}(KU)_{ij}),\qquad
+ Q_U(K)_{ij}=2|(KU)_{ij}|^2+2\re(\overline U_{ij}(K^2U)_{ij}).
+\]
+令 $N$ 为概率仿射空间上的协向量，配对取逐项乘积求和。它消去全部一次导数当且仅当
+$(N\circ U)U^*$ 是 Hermitian。对每一对 $r<s$ 用两个生成元
+$E_{rs}-E_{sr}$ 和 $i(E_{rs}+E_{sr})$，把十二个二次导数相加，逐项有
+\[
+                  \sum_{\ell=1}^{12} Q_U(K_\ell)=-16\big(\Phi(U)-J\big).
+\]
+理由是每个行对共给第 $r$ 行贡献 $4(B_{sj}-B_{rj})$，用列和为 $1$ 求和即可。
+
+若 $C=\Phi(U)$ 是真实光滑边界，取外法向 $N$。若 $A_U(K)=0$，对局部定义函数沿该曲线
+求二阶导数得 $q=\langle N,Q_U(K)\rangle\le0$。若是非退化折叠，取横过折叠的核方向令 $q<0$。
+这时定理 3 所需的 $p=\langle N,C-J\rangle\ge0$ 等价于 $pq\le0$，乘积的符号与 $N$ 的定向无关。
+若有高阶退化，定理 3 的外法向陈述仍适用，二阶乘积本身可能为零。
+
+\textbf{一条更强的命题已经可以否定。} 若在所有秩八临界点上要求 $pq\le0$，会遇到下列酉矩阵：
+\[
+135U=\begin{pmatrix}
+35&-80&54-40i&-30+72i\\120&15&48i&36\\-10&100&54-4i&-3+72i\\
+-50&-40&27+88i&66+36i
+\end{pmatrix}.
+\]
+取 $N$ 的左上 $3\times3$ 块和 $K$ 如下，$N$ 其余条目为零。
+\[
+ N_{1:3,1:3}=\begin{pmatrix}64&35&0\\14&-140&0\\224&28&0\end{pmatrix},
+ \qquad K=i\begin{pmatrix}0&-3&4&0\\-3&0&3&0\\4&3&0&0\\0&0&0&0\end{pmatrix}.
+\]
+直接有 $N A_U=0,\ A_U(K)=0$，一个八阶子式为 $15032385536/176518460300625$。
+所有 $U_{ij}$ 均非零，去掉行列相位后定义域九维，故非零核方向的二次项给出通常的折叠。
+具体得到 $p=-1483/108,\ q=-6850/27,\ pq=5079275/1458>0$。
+
+然而，将 $C$ 的第二、三列交换后取 $x=1/16$，第 2 页的 $x,u$、四个三角形量、$-F$ 全部严格为正。
+这些严格不等式在概率空间的小邻域仍成立，所以 $C$ 实际位于 $\U$ 的内部。
+这给出一个可以复核的障碍：判别真正外边界必须看到同一概率表的其他实现。
+精确运算见 \fpath{verify_normal_test.py}；切向湮灭、两个配对值和严格可行符号在
+\fpath{CriticalExample.lean} 中由整数运算核验。
+
+\newpage
+\head{两行对换、四列成对对换的完整截面}
+固定行对换 $(34)$ 和列对换 $(12)(34)$。不变的非负双随机表恰可写成
+\[
+ M=\begin{pmatrix}
+ a&a&b&b\\ c&c&d&d\\
+ (w+p)/2&(w-p)/2&(s+k)/2&(s-k)/2\\
+ (w-p)/2&(w+p)/2&(s-k)/2&(s+k)/2
+ \end{pmatrix},
+\]
+其中 $a+b=c+d=1/2,\ w=b+d,\ s=a+c$。自由参数可以取 $a,c,p,k$。
+\[
+ \boxed{\qquad M\in\U\quad\Longleftrightarrow\quad p^2\le4bd,\qquad k^2\le4ac.\qquad}
+\]
+\textbf{必要性。} 前两列正交时，四个复平面向量之和为零，长度依次为
+$a,c,\sqrt{w^2-p^2}/2,\sqrt{w^2-p^2}/2$，故 $(a-c)^2\le w^2-p^2$。
+由 $a-c=d-b$ 化简得 $p^2\le4bd$。对后两列同理得到 $k^2\le4ac$。
+
+\textbf{充分性。} 写 $A=\sqrt a,B=\sqrt b,C=\sqrt c,D=\sqrt d$。
+选取单位复数 $\alpha,\beta$，使 $2BD\re\alpha=p,\ 2AC\re\beta=k$。
+若系数为零，右侧也为零，可任取相位。令 $\eta=\beta\overline{\alpha}$。先写下四个行向量
+\[
+\begin{array}{ll}
+ r_1=(A,A,B,B),&r_2=(C,-C,\eta D,-\eta D),\\
+ u=(B,B,-A,-A),&v=(\alpha D,-\alpha D,-\beta C,\beta C).
+\end{array}
+\]
+它们两两正交且已经归一化。取 $r_1,r_2,(u+v)/\sqrt2,(u-v)/\sqrt2$ 为新矩阵的四行。
+例如新第三行的第一项模方为 $(b+d+2BD\re\alpha)/2=(w+p)/2$。
+其余条目同理，得到 $M$。
+
+\textbf{整条线段。} 令 $r=(1-t)/4$。混合后四个基本条目成为
+$a_t=r+ta,\ b_t=r+tb,\ c_t=r+tc,\ d_t=r+td$，而 $p_t=tp,\ k_t=tk$。
+于是 $p_t^2\le4(tb)(td)\le4b_td_t$，同理 $k_t^2\le4a_tc_t$。取平方根和相位的构造包含零条目的端点。
+独立重排行列以及转置得到的各个截面同样适用。
+
+\textbf{形式化证明。} \fpath{MixedSymmetry.lean} 中 \fpath{FourState.mixedIff}
+从四列复数的正交归一性证明上述充要条件；\fpath{FourState.mixedStar} 的结论是对每个
+$t\in[0,1]$ 存在实现混合表的四列复振幅。四边形的必要性、零振幅、单位复相位的存在及全部十六项模方都在内核检查范围内。
+
+\newpage
+\head{先前结果与计算复核}
+\small
+\begin{tabular}{@{}p{.25\linewidth}p{.70\linewidth}@{}}
+\toprule
+研究对象&本包中可核验的结论\\
+\midrule
+五维 A 型块表&四个 $2\times2$ 对称块，模方偏差等价于四个 Bloch 单位向量的交叉内积。给出构造、必要性和整段证明。已知 bracelet 星形定理结合此截面的充分性也可推出整段结论。\\[3pt]
+五维单对换截面&行、列各作一个对换。单参数区间的上下边界随均匀混合向外扩张，得到整段可实现性。原稿给出退化端点处理。Lean 已复核消元恒等式和活动上界的关键符号。\\[3pt]
+固定一态的 $S_3$ 截面&以首行 $(1-3b,b,b,b)$、后三阶块的非对角元 $d$ 编码。充要条件为 $(b+3d)^2\le4d$ 或 $d\ge b,\ b+3d\le4/3$。两区域均凸且含均匀点。分母 120 的 2\,081 个格点与分类一致。\\[3pt]
+一般 Gram 可行域&对可实现端点，两块 Gram 谱域沿射线在 $\one^\perp$ 上存在共同下界 $(1-t)^2I/12$ 的可行对。严格可行排除分离；可实现性还要求两条边界相交。剩余阻碍是一个域严格包含另一个。\\[3pt]
+实反射与循环平方根&反射族整段有实实现的方向已有分类。绝对值至多 22 的 24\,596 个本原方向代表中，451 个整段有实实现，其余 24\,145 个排除所有实内点。循环移位平方根的碰撞概率，对 $n\le18$ 完整枚举；对二的幂至 128 作带上界的剪枝验证。支持大小的 FFT 栏是浮点诊断。\\
+\bottomrule
+\end{tabular}
+\normalsize
+
+\subh{九维数值搜索}
+用有理 Hermitian 参数经 Cayley 变换生成端点，兼顾一般位置、接近实正交矩阵和接近
+Hadamard 矩阵的样本。固定种子 20261126，8\,192 个端点分别测试 11 个内部混合比例，
+共 90\,112 个混合表。初筛留下 9\,290 个待查样本，改换配对并加密网格后还剩 17 个，
+对这些样本逐一用有理消元与实根隔离判为可实现。其余使用浮点变号筛选；未发现反例。
+三个正对照和一个已知负对照另用精确判定核验。定理 1 的全区间证书独立于这次搜索。
+
+另复跑了六个早期脚本。五维块表的 1\,680 次酉重建最大误差约
+$7.33\times10^{-15}$；另有 2\,100 次独立浮点变号检验。反射表达式的六种 Walsh
+符号表各有三条切向条件，本次重新逐项核对全部 18 个因子的具体配对。
+反射的孤立实返回在枚举范围外仍待判定。循环平方根与实反射的有限证据都不能推出四阶全星形猜想。
+
+\newpage
+\head{文献位置与形式化范围}
+\textbf{已发表的边界。} Bengtsson 等证明 $J$ 的每个邻域都有不可实现的四阶表，
+并在式 (32) 给出 A 型块结构。Rajchel 等明确提出四阶星形猜想并构造通向置换矩阵的射线。
+Rajchel-Mieldzioć 等的定理 14 证明所有阶数的 bracelet 集合关于均匀表星形，
+定理 17 给出四阶循环截面的精确结论；第 4 页只调用前者。
+\par\small
+\href{https://arxiv.org/abs/math/0402325}{Bengtsson 等，Commun. Math. Phys. 259 (2005)}\quad
+\href{https://link.springer.com/article/10.1007/s11786-018-0384-y}{Rajchel 等，Math. Comput. Sci. 12 (2018)}\par
+\href{https://arxiv.org/pdf/2101.11288}{Rajchel-Mieldzioć 等，J. Math. Phys. 63 (2022)，定理 14、17}\normalsize
+
+四阶模长重建与相位歧义已有较长历史。Auberson 的式 (6)–(7) 和后续工作给出连续歧义族，
+Masanes 刻画了相关二输入量子关联。2018 年论文附录给出 Haagerup 判别程序；
+Rajchel-Mieldzioć 的博士论文第 2.4 节也讨论四边形相位兼容，
+作者的 Mathematica 笔记本亦已公开。Bebiano 与 Nakazato 的 2025 年预印本研究四阶模方映射的临界集，
+并给出单张表的数值测试。这里的运行使用独立的 Python Gram 判别器。
+\par\small
+\href{https://cds.cern.ch/record/189243/files/198808208.pdf}{Auberson (1989)，式 (6)–(7)}\quad
+\href{https://link.springer.com/article/10.1007/BF02099133}{Auberson、Martin、Mennessier (1991)}\quad
+\href{https://arxiv.org/abs/quant-ph/0309137}{Masanes (2003)}\par
+\href{https://arxiv.org/pdf/2204.13008}{Rajchel-Mieldzioć 博士论文，第 2.4 节}\quad
+\href{https://github.com/anwlwp/Unistochasticity-N-4}{公开笔记本}\quad
+\href{https://www.mat.uc.pt/preprints/ps/p2503.pdf}{Bebiano、Nakazato，预印本 25-03}\normalsize
+
+截至本次检索，核读的一手来源中未找到一般四阶猜想的解答，也未找到本文这个有理端点的
+九维盒证书、这个内部折叠的有理数据、或第 6 页两个不等式的同一完整陈述。
+星形性与边界外法向的关系已有经典判据，见
+\href{https://cvgmt.sns.it/media/doc/paper/4090/Dragoni-Filali_final.pdf}{Dragoni、Filali 定理 2.1}。
+第 4 页用分层及横截性处理本题的奇异边界和边界上的中心 $J$。已知参数化可能隐含部分结论，首发仍待确认。
+
+\subh{证明的机器核验到哪一层}
+Lean 4.8.0 和 mathlib v4.8.0 已实际编译各模块。四维混合对换截面已从酉矩阵定义证毕。
+无对齐介值引理、中心射线的七个严格符号、折叠例的整数恒等式与严格见证、若干旧截面的代数核心、
+谱域插值系数、四阶酉随机集合的闭性、稠密检验和径向迹的标量恒等式均有 Lean 证明。
+内核输出列于 \fpath{logs/lean_build.txt}。本工程中 Sard 分层论证和两个旧五维族的完整矩阵证明由手稿给出；扰动盒的十一段证书用精确 Python 区间算术检查。
+
+资料包收录各截面的证明、复算脚本、Lean 源文件及运行记录。
+第 4 页给出一个全局证明目标，第 5 页排除了其中一个看似自然的加强。对真正外边界的法向符号仍待证明。
+\end{document}

@@ -1,0 +1,4 @@
+Symbolic elimination: the cubic factorization and all 12 inequalities agree.
+Rational grid: 2081 tables; first only 574 second only 259 both 862 neither 386
+Exact algebraic lift: all entries of U* U - I and |U|^2 - B vanish.
+Radial interpolation: all Gram constraints hold identically in t on a complex endpoint.

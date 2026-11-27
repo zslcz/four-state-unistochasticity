@@ -1,0 +1,295 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[top=21mm,bottom=22mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{18465A}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={四阶酉随机矩阵的禁区、切锥与六维星形截面}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{2em}\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 四阶酉随机矩阵}\rhead{\small 研究补记\quad 2026 年 11 月 26 日}
+\cfoot{\small\thepage}\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\head}[1]{\par{\LARGE\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\subh}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcommand{\U}{\mathcal U_4}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\adj}{\operatorname{adj}}\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\one}{\mathbf 1}\newcommand{\fpath}[1]{\texttt{\detokenize{#1}}}
+\hypersetup{pdfauthor={zslcz, GPT-6.2Astra, Deepseek-V4-Pro}}
+\AddToHookNext{shipout/foreground}{\put(0,-\paperheight){\raisebox{9mm}[0pt][0pt]{\hspace*{22mm}\normalfont\footnotesize 贡献者\enspace zslcz\enspace GPT-6.2Astra\enspace Deepseek-V4-Pro}}}
+\begin{document}
+\head{四阶酉随机矩阵的禁区、切锥与六维星形截面}
+两个四态正交测量基之间的转移概率为 $B_{ij}=|U_{ij}|^2$，其中 $U\in U(4)$。
+记所有这样的概率表为 $\U$，均匀表为 $J=\one\one^\top/4$。星形问题问的是，对每个可实现的 $B$，
+$J+t(B-J)$ 在 $0\le t\le1$ 上是否都能由四维复振幅实现。
+
+\subh{一个可以直接从概率表读取的必要条件}
+\textbf{定理 1.}\quad 对每个 $B\in\U$ 和每一个指定位置 $(r,c)$，存在一行 $i\ne r$ 及一列
+$j\ne c$，使
+\[
+                 B_{rc}+B_{rj}+B_{ic}+B_{ij}\ \geq\ 1 .
+\]
+因此，若穿过某一位置的九个 $2\times2$ 子表的和全部小于 $1$，整个表都不可实现。
+这是 Bengtsson 等在 2005 年定理 4 后提出的整个 $I_-$ 开区域问题。同一结论已有\href{https://github.com/the-omega-institute/trureturing/commit/eb74f0eb1df0be4abeb82aa4a595d7af416732cc}{trureturing 的公开证明}。第 2--3 页给出另一证明，以二阶子式及伴随矩阵比较排除全部 16 个开区域。
+
+\subh{均匀表旁的方向与一整个截面}
+固定下列长度为一的 Walsh 列向量。$W$ 的三列与 $\one/2$ 组成正交基。
+\[
+ W=\tfrac12\begin{pmatrix}1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1\end{pmatrix},
+ \quad B=J+WMW^\top,\qquad
+ P(M)=\max_{\pi\in S_3}\ \prod_{i=1}^3 M_{i,\pi(i)} .
+\]
+\textbf{定理 2.}\quad $\U$ 在 $J$ 的 Bouligand 切锥以 $M$ 表示恰为 $\{P(M)\ge0\}$。
+对每个固定的 $P(M)>0$ 的方向，存在 $\epsilon(M)>0$，使 $0<t<\epsilon(M)$ 时
+$J+tWMW^\top$ 是 $\U$ 的内点。除去九个坐标超平面，这包括 496 个开区域的每个方向。
+
+\textbf{定理 3.}\quad 若 $B\in\U$，且某两列在每行的和都是 $1/2$，则
+$J+t(B-J)\in\U$ 对所有 $0\le t\le1$ 成立。这是九维空间中的六维线性截面
+（以 $J$ 为原点）。允许没有任何非恒等行列置换对称的端点。
+
+第 6 页另给出定理 2 的显式长度和一批可一直延伸到 $t=1$ 的九维端点。
+一般四阶星形猜想仍待解决。本文为可复核的研究手稿，优先权有待进一步查证。
+
+\newpage
+\head{二阶子式怎样约束两组相位}
+以下固定参考位置 $(1,1)$。行列和为 $1$ 给出 $M=W^\top BW$ 及
+\[
+ M_{ij}=B_{11}+B_{1,j+1}+B_{i+1,1}+B_{i+1,j+1}-1,\qquad i,j=1,2,3.
+\]
+把 $B$ 的四列记作 $a,b,c,e$，写 $M=[d\ x\ y]$，并令
+$s=a+b,\ f=x+y,\ g=x-y$。则 $s=\one/2+Wd,\ a-b=Wf,\ c-e=Wg$。
+
+若有酉实现，令 $v_i=U_{i1}\overline{U_{i2}}$，
+$n_i=(2\Rea v_i,2\Ima v_i,a_i-b_i)$。这四个实三维向量之和为零，长度为 $s_i$。
+对后两列同样定义 $n'_i$，其长度为 $1-s_i$。取二阶子式的模方
+\[
+ p_{ij}=|U_{i1}U_{j2}-U_{j1}U_{i2}|^2,\quad
+ w_k=p_{1,k+1}+p_{\overline{1,k+1}},\quad z_k=1-2w_k .
+\]
+横线表示互补的两个行号。前两列正交归一给出 $\sum_{j\ne i}p_{ij}=s_i$ 和 $\sum_{i<j}p_{ij}=1$。
+因此 $\sum z_k=1$，且 $p_{1,k+1}-p_{\overline{1,k+1}}=s_1+s_{k+1}-1=d_k$。
+酉矩阵互补子式的模相等，故后两列的对应模方为 $p_{\overline{ij}}$。
+
+令 $A_+$ 是三个向量 $n_1+n_{k+1}$ 的 Gram 矩阵，$A_-$ 对应 $n'$。
+两组三维向量的第三坐标分别为 $f,g$。令 $D=\diag(z_1,z_2,z_3)$，则
+\[
+ A_\pm=D+dd^\top\pm Z(d),\qquad
+ Z(d)=\begin{pmatrix}0&d_3&d_2\\d_3&0&d_1\\d_2&d_1&0\end{pmatrix}.                 \tag{1}
+\]
+确实，$n_i\cdot n_j=s_is_j-2p_{ij}$ 对 $i\ne j$ 成立，故对角项为
+$E_k=(1+d_k)^2-4p_{1,k+1}=z_k+d_k^2$，两组相同。由 $\sum n_i=0$，
+例如 $2(A_+)_{23}=s_1^2+s_2^2-s_3^2-s_4^2=2(d_2d_3+d_1)$。
+其余非对角项由轮换得到；后两列以 $-d$ 代 $d$。去掉第三坐标得到两个平面 Gram 矩阵，故
+\[
+             A_+-ff^\top\succeq0,\qquad A_--gg^\top\succeq0,\qquad
+             \det(A_+-ff^\top)=\det(A_--gg^\top)=0 .                         \tag{2}
+\]
+另外，$n_1+n_{k+1}$ 等于另一对向量之和的负数。将正、反三角不等式分别用于两对，
+当 $\{i,j,k\}=\{1,2,3\}$ 时得
+\[
+           (|d_i|+|d_j|)^2\ \le E_k\le\ (1-|d_k|)^2.                         \tag{3}
+\]
+这里两组长度差的绝对值是 $|d_i+d_j|,|d_i-d_j|$，两组长度和是 $1+d_k,1-d_k$。
+
+\newpage
+\head{排除全部十六个负型区域}
+若参考位置违反定理 1，则 $M$ 九项都负。写 $d=-q,\ h=-x,\ k=-y$，
+三个向量均逐项严格正。此时 $f=-(h+k),\ g=-(h-k)$。令
+\[
+ A=D+qq^\top-Z(q),\qquad C=D+qq^\top+Z(q).
+\]
+二者为半正定 Gram 矩阵。直接取三阶行列式得到
+\[
+             \det A-\det C=4q_1q_2q_3(\tr D-1)=0 .                           \tag{4}
+\]
+令 $\Delta=\adj A,\ \Gamma=\adj C$。逐项展开二阶余子式有
+\[
+ \Delta_{ii}=\Gamma_{ii}+4q_1q_2q_3,\qquad \Gamma_{ii}\ge0 .
+\]
+后一个不等式来自 $C$ 的二阶主子式。对于 $i\ne j$，令 $l$ 为第三个指标，有
+\[
+ \Delta_{ij}=L+R,\qquad\Gamma_{ij}=L-R,\qquad
+ L=q_iq_j(1-z_l),\quad R=q_l(E_l-q_i^2-q_j^2).
+\]
+由 (3) 有 $1-z_l\ge 2q_l$，$E_l\ge(q_i+q_j)^2$，故 $L,R\ge0$。
+于是 $\Delta_{ij}\ge|\Gamma_{ij}|$，对角线上有严格不等式。由于
+$(h+k)_i>|(h-k)_i|$，逐项比较二次型便得
+\[
+              (h+k)^\top\Delta(h+k)>(h-k)^\top\Gamma(h-k).                   \tag{5}
+\]
+而恒等式 $\det(S-vv^\top)=\det S-v^\top\adj(S)v$ 和 (2)、(4) 要求 (5) 两边相等。
+这一矛盾证明了定理 1。奇异的 $A$ 或 $C$ 同样适用，整个证明没有对它们求逆。
+
+\subh{符号区域和原论文的对应}
+若 $P(M)<0$，则每个排列乘积都严格负，九项都非零。对只差一个换位的排列比较符号，
+可知每个 $2\times2$ 符号矩形四角的乘积为正。故 $\mathrm{sgn}(M_{ij})=\alpha_i\beta_j$，
+且 $\prod\alpha_i\prod\beta_j=-1$。等价地，它可写成 $-\epsilon_i\eta_j$，其中
+$\prod\epsilon_i=\prod\eta_j=1$。四个偶符号三元组就是 $2W$ 的四行。
+将四行以 $\mathbb F_2^2$ 的平移重排，等价于在 $W$ 的三列上作任一偶符号翻转，列同理。
+故这 $4\cdot4$ 种符号恰好是全负区域的重新标号。原论文 $-V_1=-vv^\top/4$，
+$v=(3,-1,-1,-1)^\top$；它的九个 Walsh 坐标全是 $-1$。
+因此这些区域正是 $I_-$。结论只排除开区域，$P(M)=0$ 的点另行处理。
+
+\newpage
+\head{从实 Hadamard 矩阵构造局部酉提升}
+置 $H=[\one/2\ W]$，$Z_i=\diag(2H_{\cdot i})$，$X_i=HZ_iH$。
+本页给 $H$ 的行和列从 $0$ 编到 $3$，$i,j,k,l$ 作为非零下标取 $1,2,3$。
+$X_i$ 是 $\mathbb F_2^2$ 的平移。$S_i=Z_iX_i$ 都是实对称对合，彼此交换，且对
+互异的 $j,k,l$ 有 $S_kS_l=-S_j$。$K_{ij}=Z_iX_j$ 在 $i\ne j$ 时实反对称。
+设 $K=\sum_{i\ne j}a_{ij}K_{ij}$，用实正交 Cayley 变换 $R(Y)=(I+Y/2)(I-Y/2)^{-1}$，构造
+\[
+ U(r,a,s)=R(r^2 K)\prod_{j=1}^3\frac{I+\mathrm i r s_j S_j}{\sqrt{1+r^2s_j^2}}\,H .    \tag{6}
+\]
+写 $M_{ij}(U)=\frac14\tr(Z_iUZ_jU^*)$。当 $K=0$ 时，$M$ 完全对角，且
+\[
+ M_{ii}=\frac{2rs_k}{1+r^2s_k^2}\frac{2rs_l}{1+r^2s_l^2},\qquad \{i,k,l\}=\{1,2,3\}.
+\]
+这可以直接相乘验证。例如展开三个因子的未归一化乘积，其模方表的 Walsh 变换为
+$\diag(4vw(1+u^2),4uw(1+v^2),4uv(1+w^2))$，其中 $(u,v,w)=rs$。
+归一化分母为 $(1+u^2)(1+v^2)(1+w^2)$。加入 Cayley 因子后，$r^2$ 阶上额外得到
+$\tr(Z_i[K,X_j])/4$。对 $K=K_{mn}$，这一系数为 $2\delta_{im}\delta_{jn}$，$m\ne n$：
+利用 $Z_m,X_n$ 的交换或反交换关系，或用上式的四阶实矩阵直接取迹即可。
+
+因此 $\Phi(r,a,s)=r^{-2}M(U(r,a,s))$ 在 $r=0$ 可实解析延拓。常数项和一次项对所有
+$(a,s)$ 恒为零，除去 $r^2$ 合法。延拓之后
+\[
+ \Phi_{ij}(0,a,s)=2a_{ij}\ (i\ne j),\qquad
+ (\Phi_{11},\Phi_{22},\Phi_{33})(0,a,s)=4(s_2s_3,s_1s_3,s_1s_2).
+\]
+若目标 $M$ 的对角乘积严格正，令 $s_1=\tfrac12\sqrt{M_{22}M_{33}/M_{11}}$，
+$s_2=M_{33}/(4s_1),\ s_3=M_{22}/(4s_1)$，并取 $a_{ij}=M_{ij}/2$。
+此处对九个参数的雅可比行列式按上述次序等于 $2^6\,128s_1s_2s_3\ne0$。
+隐函数定理给出 $\Phi(r,a(r),s(r))=M$。令 $t=r^2$，即得一段精确射线；
+取足够小的 $r\ne0$，对参数的导数仍满秩，故对应概率表为内点。
+重排三个 Walsh 列可把任意所选排列变为对角，这一重排由固定第一个标签的实际概率列置换实现。
+
+若 $P(M)=0$，选一个乘积为零的排列，微扰所选的零项，使该乘积为正，即得 $M_n\to M$。
+逐个选 $0<t_n<\min(\epsilon(M_n),1/n)$。此时 $(B_n-J)/t_n=WM_nW^\top\to WMW^\top$。
+反之由定理 1、$P(tM)=t^3P(M)$ 和连续性，切方向必须满足 $P\ge0$。这就证明了定理 2。
+切锥允许方向随 $n$ 变化；对 $P=0$ 不能仅据此推出某条固定射线的初段可行。
+
+\newpage
+\head{六维截面的全部混合比例}
+经列重排设 $a+b=\one/2$，即 $d=0$。此时 (1) 给出 $A_+=A_-=D$。这一截面的
+完整参数式为
+\[
+ f_i=h_i u_i,\qquad g_i=h_i v_i,\qquad h,u,v\in\R^3,\quad
+ \|h\|=\|u\|=\|v\|=1,\quad h_i\ge0.                                         \tag{7}
+\]
+为证明必要性，三个和向量现在两两正交，长度分别为 $h_i=\sqrt{z_i}$。
+取其单位方向与第三轴的内积得到 $u_i$；零向量所缺的方向可补成正交基。对后两列独立做同样的事得到 $v_i$。
+
+为证明充分性，令 $n_i$ 是 $W\diag(h)$ 的第 $i$ 行。它们长 $1/2$ 且和为零。
+用三个 Pauli 矩阵 $\sigma$ 写 $E_i=((1/2)I+n_i\cdot\sigma)/2$。
+各 $E_i$ 都是正半定秩一矩阵，且 $\sum E_i=I$。分解 $E_i=v_i^*v_i$，
+行 $v_i$ 组成一个 $4\times2$ 等距矩阵 $V$。沿 $u$ 选取正、负本征向量作为该二维空间的基，
+得到每行之和 $1/2$、差为 $(Wf)_i$ 的前两列。
+把它正交补成后两列，暂任选基，记补空间的行效应 Bloch 向量为 $n'_i$。
+令 $Q=VV^*$，由 Pauli 迹公式，
+\[
+ n_i\cdot n_j=2|Q_{ij}|^2-\tfrac14,\qquad
+ n'_i\cdot n'_j=2|(I-Q)_{ij}|^2-\tfrac14.
+\]
+$Q_{ii}=1/2$ 使这两个 Gram 矩阵相等。于是存在 $O\in O(3)$ 使 $n'_i=On_i$，
+即使张成空间降秩也可延拓。选择轴 $Ov$，所得后两列的差为 $n_i\cdot v=(Wg)_i$。
+轴的任意单位方向都对应两个实际复本征向量。故 (7) 确实构造了一个酉实现。
+
+现先设 $z_i=h_i^2>0$。取非零 $k\in\R^3$ 同时垂直于 $(u_i^2)$ 和 $(v_i^2)$。
+调整符号使它至少有一项为负，令 $\lambda_*=\min_{k_i<0}(-1/k_i)$。
+函数 $F(\lambda)=\sum_i z_i/(1+\lambda k_i)$ 在 $[0,\lambda_*)$ 连续，$F(0)=1$，
+且当 $\lambda\uparrow\lambda_*$ 时趋向 $+\infty$。对给定 $0<t\le1$ 取 $F(\lambda)=1/t^2$。令
+\[
+ \widetilde h_i=\frac{t h_i}{\sqrt{1+\lambda k_i}},\quad
+ \widetilde u_i=u_i\sqrt{1+\lambda k_i},\quad
+ \widetilde v_i=v_i\sqrt{1+\lambda k_i}.
+\]
+三者都是单位向量，逐项乘积正好是 $tf,tg$。若有 $h_i=0$，用严格正的单位向量近似 $h$，
+固定 $u,v$，再用 $U(4)$ 紧致、$\U$ 闭取极限。$t=0$ 由 $H$ 实现。定理 3 得证。
+因 $d=0$ 是三个独立线性条件，环境截面维数为六。其可实现部分也含有相对开集：
+取正且不平行的 $(u_i^2),(v_i^2),(h_i^2)$ 使三者线性独立，则 (7) 的微分满秩。
+事实上乘积微分的核满足 $\delta h_i/h_i=-\delta u_i/u_i=-\delta v_i/v_i$，
+三个单位球切条件迫使该三元组为零（取各分量非零）。
+
+\newpage
+\head{可计算的推进长度与九维端点}
+\textbf{定理 4.}\quad 重排后设 $M$ 的对角乘积为正。记 $m=\max_{ij}|M_{ij}|$，
+$\eta=\frac12\min_i|M_{ii}|$。则 $J+tWMW^\top$ 对每个
+$0\le t\le\eta/[144(m+\eta)^2]$ 均可实现。对于满足
+\[
+    \tfrac14\le |M_{ii}|\le\tfrac13,\qquad |M_{ij}|\le\tfrac1{400}\ (i\ne j)
+                                                                            \tag{8}
+\]
+的全部端点，可把区间延伸至 $0\le t\le1$。
+
+给定 $T>0$，让试探矩阵 $N$ 的对角和非对角条目分别在 $M$ 附近的半径 $\delta,\rho$ 内变化，
+$0<\delta<\min_i|M_{ii}|$。令 $d_i=N_{ii}$。取常数
+\[
+ D=\max_i |M_{ii}|+\delta,\quad \Omega=\max_{i\ne j}|M_{ij}|+\rho,\quad
+ \beta=\max_{\{i,k,l\}=\{1,2,3\}}\frac{(|M_{kk}|+\delta)(|M_{ll}|+\delta)}{|M_{ii}|-\delta},
+ \quad\gamma=1-T\beta .
+\]
+下证 $\gamma>0$ 且 $2T(1+TD)(3\Omega/\gamma)^2\le\min(\delta,\rho)$ 就足够。
+固定 $0<t\le T$。连续选择 $b_i$ 使 $b_kb_l=td_i$，$b_i^2=td_kd_l/d_i$；
+可取 $b_1>0$，再由其余两式定号。令 $c_i=\sqrt{1-b_i^2}$，故 $c_kc_l\ge\gamma$。
+取 $V=\prod_i e^{\mathrm i\theta_i S_i}$，其中 $2\theta_i=\arcsin b_i$。
+上文的交换关系或实部直接展开给出
+\[
+ \Rea(VX_jV^*)=c_kc_lX_j+b_kb_l Z_j,\qquad \{j,k,l\}=\{1,2,3\}.                  \tag{9}
+\]
+令 $K=\tfrac12\sum_{i\ne j}N_{ij}K_{ij}/(c_kc_l)$，分母按列 $j$ 取另外两个下标，
+$R=e^{tK}$，并置 $\Psi_t(N)=M(RVH)/t$。因 $\|K_{ij}\|_{\rm op}=1$，
+有 $\|K\|_{\rm op}\le3\Omega/\gamma$。对 $X_j,Z_j$，正交共轭 $e^{uK}Xe^{-uK}$ 的二阶导数范数
+至多为 $4\|K\|_{\rm op}^2$；取与 $Z_i$ 的归一化迹保留该上界。
+在 $u=0$，$X_j$ 项常数为零，导数为 $N_{ij}/(c_kc_l)$（$i\ne j$）或零（$i=j$）；
+$Z_j$ 项常数为 $\delta_{ij}$，导数为零。应用 (9) 及带余项的泰勒公式得到
+\[
+         \|\Psi_t(N)-N\|_{\max}\le 2t(1+tD)\|K\|_{\rm op}^2 .
+\]
+所以 $N\mapsto M+N-\Psi_t(N)$ 把上述闭长方体映入自身。Brouwer 不动点给出
+$\Psi_t(N)=M$，即得到所求酉矩阵。$t=0$ 由 $H$ 实现。
+
+对一般方向取 $\delta=\rho=\eta,\ D_0=m+\eta,\ T=\eta/(144D_0^2)$。
+有 $\beta\le D_0^2/\eta,\ \gamma\ge1/2,\ TD\le1,\ \Omega\le D_0$，故余量至多 $\eta$。
+对 (8) 取 $T=1,\ \delta=1/100,\ \rho=1/400$。取一致上界 $D=103/300$、
+$\beta=10609/21600$、$\Omega=1/200$，得到余量至多 $7050888/3020052025<1/400$。
+
+\newpage
+\head{精确算例、文献与核验范围}
+一个没有非平凡行列置换对称的六维截面端点是
+\[
+ B=\frac1{252}\begin{pmatrix}
+ 125&1&74&52\\5&121&68&58\\25&101&10&116\\97&29&100&26
+ \end{pmatrix}.
+\]
+在 (7) 中可取 $h=(2,3,6)/7,\ u=(1,4,8)/9,\ v=(4,-7,4)/9$。
+另一个例子说明了局部提升的限度。取
+\[
+ C=\begin{pmatrix}1/2&1/2&0&0\\0&1/2&1/2&0\\1/2&0&1/2&0\\0&0&0&1\end{pmatrix},\qquad
+ W^\top CW=\tfrac12\begin{pmatrix}1&0&-1\\1&1&0\\0&-1&1\end{pmatrix}.
+\]
+其对角乘积为 $1/8>0$，定理 4 保证 $0\le t\le1/324$ 可实现，而 $C$ 的前两行只有一个共同非零位置，
+任何复相位都无法使它们正交。星形猜想只约束可实现的端点。结合总报告中的开集归约，
+若存在反例，可选择九个 Walsh 坐标全非零、位于 $\U$ 内部的端点。
+此时两个端点旁都可行，仍须研究两端之间能否出现不可行开区间。
+
+\subh{复算与原问题}
+随包的 \fpath{python/verify_plucker_walsh.py} 展开 (4) 及全部余子式，精确核对 (6) 的完整三角参数公式、
+六个一次系数与二次系数的雅可比。另以旧包的独立一元实根判据复算，在 $t=1/65536$ 固定九个坐标绝对值为
+$\left(\begin{smallmatrix}2&5&3\\7&4&11\\6&13&8\end{smallmatrix}\right)$，
+测试 32 个代表，按 16 个合法重标号展开为全部 512 种符号。496 个可实现、16 个被排除。
+脚本还检查了 12 个精确酉框架、五个不同半径的负型表、六维例子的七个有理比例、
+恒等式 (9) 及九维区域 (8) 中 24 个有理样本。
+
+\fpath{lean/PluckerWalsh.lean} 在实数上核验三阶秩一行列式公式、两块行列式之差、
+余子式严格比较引起的矛盾、二次雅可比与两组共用权重的介值方程。
+\fpath{lean/WalshUnitary.lean} 中的 \fpath{typeIMinusEmpty} 从四列正交复振幅及模方定义
+证明九个任意严格负 Walsh 坐标所对应的表均不可实现。\fpath{blockThroughEveryCell}
+把结论还原到实际概率表，并对任意参考位置核验定理 1。
+切锥的隐函数论证、六维截面的复酉构造、Brouwer 定量延拓的完整论证见第 4--6 页。
+各项机器检查的命令与输出见资料包的 \fpath{README.txt} 和 \fpath{logs/}。
+
+Bengtsson、Ericsson、Kuś、Tadej 与 Życzkowski 原文第 319 页，定理 4 后讨论 $I_-$ 与星形问题。
+\href{https://chaos.if.uj.edu.pl/~karol/pdf/BEKTZ05.pdf}{Commun. Math. Phys. 259 (2005), 307--324}。
+Rajchel-Mieldzioć 等研究手链不等式与循环矩阵。\href{https://arxiv.org/abs/2101.11288}{J. Math. Phys. 63 (2022), 012202}。
+Bebiano 与 Nakazato 研究临界点并给出单表算法。\href{https://www.mat.uc.pt/preprints/ps/p2503.pdf}{DMUC 25-03 (2025)}。
+可对照 \href{https://github.com/anwlwp/Unistochasticity-N-4}{anwlwp 的 Mathematica 笔记本}。
+定理 1 的公开先例见第 1 页。定理 2--4 的文献对照见仓库的研究说明。
+\end{document}

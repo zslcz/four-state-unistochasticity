@@ -1,0 +1,12 @@
+Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
+mathlib v4.8.0
+
+RadialSections.lean
+'FourState.RadialSections.starIffInitialRadii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.RadialSections.cycleThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.RadialSections.boxRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.RadialSections.simpleSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+FourState.lean
+exit 0

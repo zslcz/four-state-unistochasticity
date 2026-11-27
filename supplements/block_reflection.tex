@@ -1,0 +1,173 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[margin=23mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{183C56}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={A 型块表的均匀混合与反射族的实振幅}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par{\LARGE\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\subh}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\U}{\mathcal U_4}
+\newcommand{\cc}{\mathcal C}
+\hypersetup{pdfauthor={zslcz, GPT-6.2Astra, Deepseek-V4-Pro}}
+\AddToHookNext{shipout/foreground}{\put(0,-\paperheight){\raisebox{9mm}[0pt][0pt]{\hspace*{22mm}\normalfont\footnotesize 贡献者\enspace zslcz\enspace GPT-6.2Astra\enspace Deepseek-V4-Pro}}}
+\begin{document}
+\head{A 型块表的均匀混合与反射族的实振幅}
+研究附录\hfill 2026 年 11 月 27 日
+
+\subh{五维子族上的星形定理}
+记 $J_{kl}=1/4$，$\U=\{(|U_{kl}|^2)_{kl}:U^\dagger U=I_4\}$，并令
+$B(t)=(1-t)J+tB$。一般星形猜想要求每个 $B\in\U$ 在全部 $0\le t\le1$ 上都有
+$B(t)\in\U$。本文证明下列受限版本。
+
+\textbf{定理 1.} 设 $B$ 在固定的行列重排后可写成四个 $2\times2$ 块，每块都是
+$\left(\begin{smallmatrix}a&b\\ b&a\end{smallmatrix}\right)$。若 $B\in\U$，则整条线段 $B(t)$ 均属于 $\U$。
+
+每块的行和记为 $w_{ij}$。双随机条件给出
+\[
+(w_{ij})=\begin{pmatrix}w&1-w\\1-w&w\end{pmatrix},\qquad
+B_{[ij]}=\frac{w_{ij}}{2}
+ \begin{pmatrix}1+c_{ij}&1-c_{ij}\\1-c_{ij}&1+c_{ij}\end{pmatrix}.
+\]
+$w$ 和四个 $c_{ij}$ 给出五个自由度。这是 Auberson、Martin、Mennessier 研究过的 A 型结构，见 Bengtsson 等人式 (32)。四阶循环表经重排落入这个子族。块权为零时，该块的偏差 $c_{ij}$ 可自由选取。
+
+\textbf{充要条件.} 在正块权的情况下，$B\in\U$ 当且仅当存在四个三维实单位向量，使
+$c_{ij}=x_i\cdot y_j$。记这些四元组的集合为 $\cc$。该条件只用概率就能判定。定义
+\[
+I(a,b)=\big[ab-\sqrt{(1-a^2)(1-b^2)},\
+              ab+\sqrt{(1-a^2)(1-b^2)}\big].
+\]
+则条件等价于 $I(c_{11},c_{21})\cap I(c_{12},c_{22})\ne\varnothing$。两个区间分别给出
+$s=x_1\cdot x_2$ 的允许范围，来自三向量 Gram 矩阵的正半定性。选定公共的 $s$ 后，两个
+$y_j$ 可分别在 $\mathbb R^3$ 中构造。推论是允许任意实维度也得到同一集合。
+
+\textbf{例.} 取 $w=2/3$，令 $x_1,x_2$ 为前两个标准基向量，
+$y_1=(3/5,4/5,0)$，$y_2=(0,3/5,4/5)$。所得概率表为
+\[
+B=\frac1{30}\begin{pmatrix}16&4&5&5\\4&16&5&5\\9&1&16&4\\1&9&4&16\end{pmatrix}.
+\]
+不同行的概率多重集不同，任何行列重排都不能把它变成循环表。定理适用于它的全部混合比例。
+
+\newpage
+\head{证明：概率偏差的单位向量表示}
+\textbf{实现的构造.} 对每个 $x_i,y_j$ 选择相应的二能级 Bloch 本征基矩阵 $A_i,D_j$，
+使 $|(A_i^\dagger D_j)_{11}|^2=(1+x_i\cdot y_j)/2$。定义
+\[
+U=\diag(A_1^\dagger,A_2^\dagger)
+\begin{pmatrix}\sqrt w\,I_2&-\sqrt{1-w}\,I_2\\
+                \sqrt{1-w}\,I_2&\sqrt w\,I_2\end{pmatrix}
+\diag(D_1,D_2).
+\]
+三因子皆酉。二阶酉矩阵的模方表由左上角唯一确定，故 $|U|^{\circ2}=B$。
+
+\textbf{一个缩放引理.} 若 $C\in\cc$，把其对角元同乘 $a$，非对角元同乘 $b$，
+其中 $0\le a,b\le1$，则结果仍在 $\cc$。事实上，令 $E=\diag(1,-1)$，结果为
+\[
+ \tfrac{a+b}{2}C+\tfrac{a-b}{2}ECE.
+\]
+$C,\pm ECE,0$ 均可由单位向量实现。两系数的绝对值之和为 $\max(a,b)\le1$；
+其余权重给零即可。集合 $\cc$ 的凸性来自单位向量的加权直和，再用前页的区间判据降回三维。
+
+\textbf{必要性.} 已知 $U$ 实现 $B$。将 $U$ 作标准余弦--正弦分解
+\[
+U=\diag(L_1,L_2)
+\begin{pmatrix}C_0&-S_0\\ S_0&C_0\end{pmatrix}\diag(R_1,R_2),
+\quad
+C_0=\diag(u,v),\quad S_0=\diag(\sqrt{1-u^2},\sqrt{1-v^2}).
+\]
+这里 $0\le u,v\le1$，$L_i,R_j$ 为二阶酉矩阵。若 $u=v$，各块都是标量乘 $L_iR_j$，
+直接取两个输出基和两个输入基的 Bloch 向量即得 $C\in\cc$。
+
+若 $u\ne v$，每个对角块的两行模方和相等，故
+$\diag(L_i C_0^2 L_i^\dagger)=(w,w)$。因 $u^2\ne v^2$，必有
+$|(L_i)_{kl}|^2=1/2$。同理由列和可得 $|(R_j)_{kl}|^2=1/2$。
+计算各块的左上振幅，它是两个等模系数乘奇异值后的和。设该块的两个奇异值为 $p,q$，
+则其偏差为
+\[
+ c_{ij}=\frac{2pq}{p^2+q^2}\cos(\alpha_i+\beta_j).
+\]
+其中 $\alpha_i$ 来自 $L_i$ 第一行的相位差，$\beta_j$ 来自 $R_j$ 第一列的相位差。
+余弦四元组是平面单位向量的内积。两对角块的系数相同，两非对角块的系数也相同，且均在
+$[0,1]$，故由缩放引理得 $C\in\cc$。
+
+\textbf{混合.} 记 $w_{ij}(t)=tw_{ij}+(1-t)/2$。混合后
+$c_{ij}(t)=tw_{ij}c_{ij}/w_{ij}(t)$，再次满足缩放引理。若 $w=0$ 或 $1$，
+只须给有正权的两块配偏差，零权的两项可取零使 $C\in\cc$（区间判据即证）。
+这覆盖边界并证明定理 1。
+
+\newpage
+\head{反射族：整条线可用实振幅的方向}
+令 $H=H_2\otimes H_2$，其中 $H_2=2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$。
+取 $v\ne0,\ S_v=I-2vv^\top/(v^\top v),\ O=S_vH,\ B=O^{\circ2}$。
+整个 $B(t)$ 都由酉矩阵 $\sqrt t\,O+i\sqrt{1-t}\,H$ 实现。
+
+\textbf{定理 2.} 全部 $B(t)$ 都有实正交实现，当且仅当 $v$ 至多有两个非零坐标，
+或四个坐标的绝对值可分成两对，各对内部相等。
+
+\textbf{必要性.} 靠近 $t=0$ 时，各项为正。任何实实现可通过翻转行列符号使首行首列为正；
+余下只有有限种符号表。若任意接近零都有实实现，则有一种符号表沿某列 $t_k\downarrow0$
+反复出现，且在 $t=0$ 给出归一化实 Hadamard 矩阵。四阶去相位 Hadamard 符号表仅六种，
+即任意排列 $2H$ 的后三行。记其一为 $E$。对第 1 列与第 $k$ 列的内积在零点求导，
+必须有 $\sum_i E_{i1}E_{ik}(B_{i1}+B_{ik})=0,\ k=2,3,4$。这是有限种切向条件。
+
+写 $v=(a,b,c,d)$，令 $m=(ab-cd,ac-bd,ad-bc)$，$p=(ab+cd,ac+bd,ad+bc)$，
+$s=(a^2+b^2-c^2-d^2,\ a^2+c^2-b^2-d^2,\ a^2+d^2-b^2-c^2)$。
+展开三条导数方程，去掉非零公因子，按后三行排列的共轭类型列出代表：
+\[
+\begin{array}{c|ccc}
+ \text{恒等}&m_1m_3&m_2m_3&m_1m_2\\
+ \text{对换}&p_2s_1&p_1s_2&m_1m_2\\
+ \text{三循环}&p_2s_1&p_1s_3&p_3s_2
+\end{array}
+\]
+其余情形只需重排后三个坐标。任意坐标排列、任意偶数个坐标变号均保持问题不变：
+坐标编号为 $\mathbb F_2^2$ 时，排列皆为仿射变换，偶数变号为带整体符号的 Walsh 字符。
+因此非零坐标情形可取全正或仅 $a<0$。全正时 $p_i>0$；表中的零条件迫使至少两个
+$m_i$ 或至少两个 $s_i$ 为零。仅 $a<0$ 时所有 $m_i\ne0$，只余三循环，而它迫使至少两个
+$p_i$ 或至少两个 $s_i$ 为零。任一结论均给出绝对值成对相等。恰有一个零时，所有
+$p_i,m_i$ 非零，三种情形都不可能。
+
+\textbf{充分性.} 归约到 $(0,0,a,b),(a,a,b,b),(-a,a,b,b)$。第一种仅混合 $H$ 的后两行，
+这两行的平方值各有两种且和为 $1/2$；沿线用 $2H$ 的符号乘以逐项正平方根仍然正交。
+第二种由 $B(Hv)=B(v)^\top$ 归到第一种。第三种直接计算给出行形
+$(p,r,q,r),(q,r,p,r),(r,p,r,q),(r,q,r,p)$；均匀混合保持此形。
+用 $2H$ 的第 $1,3,4,2$ 行作符号，逐项乘正平方根，六个内积均成对抵消。
+
+\newpage
+\head{计算记录与尚缺的推论}
+\subh{反射方向的孤立返回}
+定理 2 还说明其余方向在足够靠近 $J$ 的开区间上均须复振幅。孤立返回则问：
+较靠近另一个端点时，是否有某个 $0<t<1$ 恢复实正交实现？
+
+对各列对和各行对，把四个待相消项的模方记为 $A,B,C,D$。任何实正交实现都要求
+\[
+\big((A+B-C-D)^2-4AB-4CD\big)^2-64ABCD=0 .
+\]
+脚本用整数运算将 12 条必要条件中的非零多项式除去共同因子 $t^3(t-1)$，
+取最大公因式后在 $(0,1)$ 中精确计数实根。在 $J$ 处三个两正两负的抵消方式给出
+三重因子；另一端点来自已知实实现。若全部条件恒等为零，脚本再检查一个共同符号表是否
+对整条线有效。不同线性因子的平方根在 $\mathbb R(t)$ 上按平方类独立；
+相同的根式可合并，而两因子相同的项是线性函数，可直接检验其常数项与一次项。
+
+对绝对值至多 22 的本原整数方向，去掉坐标排列与偶数变号对称后共检验 24\,596 个代表。
+其中 451 个整段可用实振幅，其余 24\,145 个均已排除所有内点。没有遇到孤立返回。
+这个检索只对所枚举的方向完备，定理 2 未排除其他实方向的孤立返回。
+
+\subh{星形猜想的计算边界}
+对块结构定理，取不同的两个 CS 奇异值和随机的平坦二阶左右因子，生成 240 个端点。
+对每个端点在七个混合比例上从概率重建酉矩阵，1\,680 次重建的逐项模方或酉性最大误差
+小于 $8\times10^{-15}$。一般四阶单表的双 Gram 可行性可参见\href{https://github.com/the-omega-institute/trureturing/pull/34076}{trureturing 的 FourGram}。\par
+
+\subh{文献与复核}
+\small
+\href{https://doi.org/10.1007/s00220-005-1392-8}{Bengtsson 等，Birkhoff's polytope and unistochastic matrices，2005，式 (32) 与定理 4。}
+\par\href{https://doi.org/10.1007/s11786-018-0384-y}{Rajchel 等，Robust Hadamard matrices, unistochastic rays，2018。}
+\par\href{https://arxiv.org/abs/2101.11288}{Rajchel-Mieldzioć 等，Algebraic and geometric structures inside the Birkhoff polytope，定理 17。}
+\par\href{https://arxiv.org/abs/0707.1838}{Sutton，Computing the complete CS decomposition。}
+\quad\href{https://arxiv.org/abs/quant-ph/0309137}{Masanes，二输入二输出量子关联。}
+\par\href{https://arxiv.org/abs/2001.10691}{Chen 与 Dey，The $4\times4$ orthostochastic variety。}
+\quad\href{https://www.mat.uc.pt/preprints/ps/p2503.pdf}{Bebiano 与 Nakazato，四阶酉随机映射的临界点。}
+\par 独立脚本：\texttt{check\_unistochastic\_rays.py}；\texttt{scan\_reflection\_directions.py 22}。
+\end{document}

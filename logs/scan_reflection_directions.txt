@@ -1,0 +1,13 @@
+entire real line (0, 0, 0, 1)
+entire real line (0, 0, 1, 1)
+entire real line (0, 0, 1, 2)
+entire real line (0, 0, 1, 3)
+entire real line (0, 0, 1, 4)
+entire real line (0, 0, 1, 5)
+entire real line (0, 0, 1, 6)
+entire real line (0, 0, 1, 7)
+entire real line (0, 0, 1, 8)
+entire real line (0, 0, 1, 9)
+entire real line (0, 0, 1, 10)
+entire real line (0, 0, 1, 11)
+{'entire real line': 451, 'no interior candidate': 24145}

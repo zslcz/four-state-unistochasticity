@@ -1,0 +1,58 @@
+Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
+mathlib v4.8.0
+
+FiniteChecks
+'FourState.FiniteChecks.reflection_rows' does not depend on any axioms
+'FourState.FiniteChecks.mixed_unitary_rows' does not depend on any axioms
+'FourState.FiniteChecks.exact_probabilities' does not depend on any axioms
+'FourState.FiniteChecks.four_cycle_max' does not depend on any axioms
+exit 0
+
+AuditAlgebra
+'FourState.s3RegionStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.s3Elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.singleElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.upperSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.signedBranches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.gramDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.gramDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+GeneralSigns
+'FourState.noAlignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.divideFourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.gramFirstOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+MixedSymmetry
+'FourState.mixedNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.mixedSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.mixedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.mixedStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+RayCertificate
+'FourState.Ray.strictCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+GlobalReduction
+'FourState.denseClosedTest' depends on axioms: [Quot.sound, propext, Classical.choice]
+'FourState.traceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.foldSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+ClosedImage
+'FourState.closedUnistochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourState.denseMixTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+CriticalExample
+'FourState.CriticalExample.unitaryRows' does not depend on any axioms
+'FourState.CriticalExample.normalAnnihilates' does not depend on any axioms
+'FourState.CriticalExample.kernelDirection' does not depend on any axioms
+'FourState.CriticalExample.wrongSign' does not depend on any axioms
+'FourState.CriticalExample.strictInteriorWitness' does not depend on any axioms
+exit 0
+
+FourState
+exit 0

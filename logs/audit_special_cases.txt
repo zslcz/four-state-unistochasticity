@@ -1,0 +1,4 @@
+All 18 Walsh tangent products checked symbolically (six dephased signs).
+Mixed-involution unitary: all 16 row Gram and 16 probability entries exact.
+Disk slack along a radial mixture verified by a polynomial identity.
+Exact fixed-axis solver: zero/identical-polynomial controls passed; 97 rational S3 tables agree with the independent classification.

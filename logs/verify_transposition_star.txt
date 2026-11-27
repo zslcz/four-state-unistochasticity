@@ -1,0 +1,8 @@
+Seven Gram identities and the upper-endpoint derivative verified symbolically.
+Non-A endpoint scaled by 200: Matrix([[29, 11, 80, 80], [21, 99, 40, 40], [75, 45, 50, 30], [75, 45, 30, 50]])
+Unrestricted Gram determinants and minors certified at t = 1
+Unrestricted Gram determinants and minors certified at t = 3/4
+Unrestricted Gram determinants and minors certified at t = 1/2
+Unrestricted Gram determinants and minors certified at t = 1/4
+Extra upper endpoint strictly beyond both ordinary curves: certified at t = 1, 1/2.
+Known non-unistochastic control excluded by the unrestricted Grams.

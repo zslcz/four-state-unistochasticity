@@ -1,0 +1,8 @@
+Equal determinant on trace-one plane; all adjugate comparisons exact.
+Twelve exact complex-unitary frames: both real Grams, every length bound, and complementary minors checked.
+Walsh lift: exact three-angle formula, six independent linear coordinates, quadratic Jacobian 128*u*v*w.
+512 open sign patterns; 32 exact independent rational membership tests at t=1/65536, expanded by 16 valid relabellings: {True: 496, False: 16}
+Five asymmetric all-negative rational tables, at five distances from J, independently rejected.
+Six-dimensional balanced family: asymmetric rational endpoint; seven exact ray checks; deformation has an exact real root before its first pole.
+Quantitative nine-dimensional box: Brouwer error 7050888/3020052025 < 1/400; 24 exact membership checks.
+Positive-transversal direction with a nonunitary endpoint: explicit radius 1/324 verified.
