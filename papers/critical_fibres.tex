@@ -1,0 +1,273 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[top=22mm,bottom=22mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{164557}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={四阶酉随机矩阵的径向回返与 Hermite 判据},pdfauthor={zslcz, GPT-6.2Astra, Deepseek-V4-Pro}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\headheight}{15pt}\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 四阶酉随机矩阵}\rhead{\small 2026 年 12 月 1 日}
+\cfoot{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\head}[1]{\par{\LARGE\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\subh}[1]{\par{\bfseries\color{ink}#1}\quad}
+\newcommand{\sig}{\operatorname{sig}}\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\UU}{\mathcal U_4}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathcal E}
+\begin{document}
+\head{四阶酉随机矩阵的径向回返与 Hermite 判据}
+{\bfseries zslcz \quad GPT-6.2Astra \quad Deepseek-V4-Pro}\par
+{\small 接续 11 月 28 日提交的八稿归档（11 月 27 日版本）。随附手稿、程序和 Lean 引理。}
+
+若 $B_{ij}=|U_{ij}|^2$，其中 $U\in U(4)$，称 $B$ 为酉随机矩阵。令 $J_{ij}=1/4$。
+星形猜想问：对每个这样的 $B$，从 $J$ 到 $B$ 的整条线段是否都在 $\UU$ 中？
+沿射线向外，可实现的相位根数从零恢复到正数称为回返。
+
+\subh{定理 5 的全局归约}
+对严格正双随机表 $B$，记两块相位 Gram 矩阵为 $X,Y$。取
+\[
+ f_B(x)=\Res_y(\det X,\det Y).
+\]
+物理区间由前两行的边长决定：
+\[
+ \ell_i=B_{i1}B_{i2},\quad T_B(x)=4\ell_1\ell_2-(x-\ell_1-\ell_2)^2,\quad I_B=\{T_B>0\}.
+\]
+固定 $x$，把 $f_{J+s(B-J)}(x)$ 在 $s=1$ 的导数记作 $(\E f_B)(x)$。
+旧版定理 5 证明，只须考虑 $f_B=(x-\xi)^2q$ 恰为六次、$\xi\in I_B$ 恰二重且其余四根皆简单的表。
+全猜想等价于每张这样的表均满足 $q>0$ 于 $\overline I_B\ \Rightarrow\ (\E f_B)(\xi)\ge0$。
+
+\subh{定理 1　闭区间 Hermite 判据}
+在 $\R[x]/q$ 中置 $H_a=(\operatorname{Tr}(a x^{i+j}))_{0\le i,j\le3}$，
+$\sigma_a=\sig H_a$ 为正惯性指数减负惯性指数。则
+\[
+ \boxed{\ \UU\text{ 星形}\quad\Longleftrightarrow\quad
+ \sigma_1+\sigma_{T_B}>0\quad\text{对上述每张 }(\E f_B)(\xi)<0\text{ 的表成立。}\ }
+\]
+若需闭区间不同余根的精确数目，令 $e=\deg\gcd(q,T_B)$，答案是 $(\sigma_1+\sigma_{T_B}+e)/2$。
+
+\textbf{证明。} 设 $i,o,e$ 分别为区间内、区间外及端点的不同实余根数。
+每个实根给迹型签名贡献权重的符号，每对非实共轭根贡献零，故
+$\sigma_1=i+o+e,\ \sigma_{T_B}=i-o$。两者之和为 $2i+e$。
+原定号结式在两个物理端点均非负，且 $\xi$ 为内点。
+于是闭区间无余根时 $q$ 在全段严格正。用定理 5 即得。\hfill$\square$
+
+\smallskip
+{\small\itshape The full star-shapedness conjecture is equivalent to strict positivity of a sum
+of two order-four signatures at every negative-radial ordinary fold. An unweighted
+order-five test suffices on the specified reciprocal-kernel sector. Both universal
+inequalities remain open.}
+
+\newpage
+\head{全局反例可选在倒数核图上}
+\subh{存在性覆盖定理}
+若星形猜想失败，可取定理 5 的普通负导数见证，使相位核分别可用 $z,1/z$ 表示，
+四个 $z_i$ 互异、非零且乘积为正。这里允许倒数核图中的全部符号区。
+
+\textbf{证明。} 原稿的开集归约在八维单位方向空间给出一片开集；其中每个方向
+都存在内侧不可行、外侧可行的严格见证。避开定理 4 的真代数例外后，每条这样的射线
+都有普通的回返折叠。临界表具有酉实现，两相位块均秩二。导数满足
+\[
+   (\xi k-ug)(kA-gC)<0,\qquad \xi,A,C>0,\quad u\ge0 .
+\]
+这迫使 $gk>0$。如果前两列张成的平面可逐行调相为实，已证 $kA-gC=0$。
+故完整 Bloch Gram $M$ 及其互补块在 $\mathbf1^\perp$ 上均正定。
+
+模去常数和平凡尺度，每个相位核 $[r],[s]$ 属于
+$\mathbb P(\R^4/\langle\mathbf1\rangle)\simeq\mathbb{RP}^2$。
+五条独立边权 $p$ 与这两个方向至多确定有限张表。事实上，令 $w_i=\sum_{j\ne i}p_{ij}$，
+$M=ww^\top-2(p_{ij})$，取 $p_{ii}=0$。前两列的和为 $w$，
+差向量为 $\pm Mr/\sqrt{r^\top Mr}$。互补权和 $s$ 同样恢复后两列。
+这些映射均为半代数映射。
+
+写 $r_{ij}=r_i-r_j$。$gk\ne0$ 保证两套核的 $12,34$ 差均非零。
+相切给 $r_{13}r_{24}/(r_{12}r_{34})=s_{13}s_{24}/(s_{12}s_{34})$。
+若一套核有重合坐标，该比值为零或一，故另一套也有重合坐标；
+取一的情形用 $r_{13}r_{24}-r_{12}r_{34}=r_{14}r_{23}$。
+两核各在有限条射影直线之并上，故这些表的维数至多 $5+1+1=7$。
+若两套四元组各自互异，相同交比确定一个实射影变换。
+其中仿射变换给 $[r]=[s]$，这类表的维数也至多 $5+2=7$。
+
+径向投影保持半代数性且不增加维数，故上述两个例外集的方向不能覆盖八维开集。
+选取避开二者的好方向。将非仿射变换写成 $\alpha+\beta/(r_i-\gamma)$，
+平移缩放即得 $z,1/z$。因 $g,k$ 是各自 $2r_{12}r_{34}$ 型表达式的正倍数，
+而取倒数使此表达式除以 $\prod z_i$，由 $gk>0$ 得 $\prod z_i>0$。\hfill$\square$
+
+\subh{算法推论}
+取 $z_2=1$，固定五个独立边权与 $z_3,z_4$。第 1 页的 $q,T_B,\xi$ 及径向导数
+均由 $z_1$ 的有理函数给出。隔离分母、普通性与严格物理条件的分界、导数零点、
+$\Disc(q)$ 及 $\Res(q,T_B)$ 的零点后，每个开段的闭区间余根数固定。
+这给出全图的七参数加一元有限判定。后文的 37 与 19 是特定硬区的统一界。
+
+\newpage
+\head{实根与物理根何时可以用同一个判据}
+设 $z_i$ 为相切核的四个互异非零坐标，互补核取 $1/z_i$，$D=\prod_i z_i>0$。
+$p_{ij}$ 为前两列二阶子式的模平方，后两列用互补边权 $p^c_{ij}=p_{\overline{ij}}$。
+记 $E_p(z)=\sum_{i<j}p_{ij}(z_i-z_j)^2/4$，$\mathcal F=E_p(z)-D E_{p^c}(1/z)$。
+在非实、秩二普通接触处，两 Gram 行列式的纵向偏导为 $g,k$，$\lambda=k/g$；
+三种行配对的相位对角平方分别为 $\xi_j,u_j$。以下称
+\[
+ \lambda>1,\quad \mathcal F>0,\quad \lambda\xi_j-u_j<0\quad(j=1,2,3)
+\]
+的部分为硬区，要求 $g\ne0,\ \xi k-ug\ne0$，并保留前页的普通六次假设。
+
+\subh{物理步骤}
+两组奇异半正定矩阵有同一无迹对角增量。沿各方向消去弦参数得二元四次式
+$\widehat\Phi$。余四次式的简单根各自确定唯一的第二坐标，两组二次方程
+在固定方向至多有一个非零公共距离，从而 $q$ 的四根与 $\widehat\Phi$ 的四个射影根
+一一对应并保持复共轭。硬区给出一条严格负的参考弦长差方向；任一实方向根使弦长差非负，
+连续性给出一个实际的公共半正定端点。$\xi k-ug\ne0$ 保证其投影异于 $\xi$。
+因此 $q$ 在实轴上有根，当且仅当它在物理闭区间内有根。此处只需根的存在性，
+两者的根数可以不同。完整论证见附带的《两个 Gram 核的交比与径向符号的边权消去》。
+
+\subh{定理 2　五阶主子式}
+令 $\mu_k$ 为首一化六次式根的幂和，按重数计，$\mu_0=6$。
+置 $D_j=\det(\mu_{r+s})_{0\le r,s<j}$。在上述硬区，
+\[
+ \boxed{\quad \text{无回返}\ \Longleftrightarrow\
+    D_5>0\ \Rightarrow\ D_2,D_3,D_4>0\ \text{对区内所有普通表成立。}\quad}
+\]
+五个不同复根处的求值变换可逆。双根贡献权重为二的正平方，
+其余实根各贡献一个正平方，每对共轭非实根贡献一正一负。
+\begin{center}\begin{tabular}{@{}c c c@{}}\toprule
+$q$ 的实根数 & 五阶迹型的正、负惯性指数 & $D_5$ 的符号\\\midrule
+0 & $(3,2)$ & 正\\
+2 & $(4,1)$ & 负\\
+4 & $(5,0)$ & 正\\\bottomrule
+\end{tabular}\end{center}
+$D_1=6$，故 $D_5>0$ 时由 Sylvester 判据区分第一、三行。区内径向导数严格负，
+第一行恰给回返见证。此证明使用 Hermite 的经典计根公式；应用中的关键是前一段的物理根对应。
+区外可以继续使用定理 1。
+
+\subh{一个直接证明的障碍}
+在末页的中心边权取 $z=(-23/10,-1,1,2)$。第一投影的径向导数严格负，
+三个配对重新计算的 $q_j(\xi_j)$ 却全严格正。每个投影都有 $(\sigma_1,\sigma_T,e)=(4,0,0)$，
+给出两个物理余根。只读标记双根处的四次式值，会漏掉这两个根。
+
+\newpage
+\head{七个自由参数与至多 37 个代数候选值}
+将核归一为 $z=(v,1,z_3,z_4)$，取 $z_3z_4>0$，
+$v>v_0=\max(1,|z_3|,|z_4|)$。六个边权的和为一，严格物理域给五个独立参数，
+再加 $z_3,z_4$，共七个基参数。严格可行点中的最大模并列可在开域内扰开。
+
+\subh{配对区间}
+对 $1j|kl$ 记 $a=|z_j|,\ b=|z_kz_l|,\ c_{ij}=w_iw_j-p_{ij}>0$，其中 $w_i$ 为边权行和。
+对应配对差负恰好要求下列两因子异号：
+\[
+ a p_{1j}v-bp_{kl},\qquad b c_{1j}(v+a^2/v-2z_j)-a(z_k-z_l)^2 c_{kl}.
+\]
+二者在 $v>v_0$ 增长且最终都为正。三个异号条件取交得到有界开区间
+$(v_-,v_+)$ 或空集。端点由一次方程与二次方程求出。
+
+\subh{其余条件}
+在该区间，硬区严格见证的两个符号系统合写为
+\[
+ \kappa>0,\quad\bar F>0,\quad D_*>0,\qquad
+                  T<0\ \text{或}\ Z_*>0.
+\]
+其中 $\bar F=4D\mathcal F$，$\kappa=Dg_0-h_0$，$g_0,h_0$ 为完整 Bloch Gram 在核上的正二次型。
+对方向四次式 $a x^4+b x^3y+c x^2y^2+dxy^3+e y^4$，
+令 $I=c^2-3bd+12ae$、$T=3b^2-8ac$，
+$Z_*=(16a^2 I-T^2)/\kappa^2$，$D_*=27\Disc(\widehat\Phi)/\kappa^4$。
+在此 $D_*$ 是约化角向判别式；$D_5$ 是前页的五阶行列式。
+完平方给出 $4g_0\widehat\Phi=S^2-\kappa^2R$。$Z$ 在平方处消失，
+四次判别式及其全部一阶偏导也在平方处消失，得到所示除法。
+方向系数至多七次；相应次数界为
+\[
+ \deg_v(\kappa,\bar F,D_*,T,Z_*)\ \le\ (3,3,30,14,22).
+\]
+
+\subh{定理 3　纤维上的完整判定}
+记 $W=\kappa\bar F D_*$、$P=(v-v_-)(v_+-v)W$。
+若必正因子恒零，则严格系统无解。否则三个必正条件选出的每个区段的两端均为 $P$ 的零点。
+在区段内角向四次式无重根，且在参考轴上严格正，故其实根数以及严格正定性的真假固定。
+最后一个析取等价于该正定性。Rolle 定理给出段内一点 $P'=0$；由于 $\deg P\le38$，
+检验 $P'$ 的至多 \textbf{37 个}实根即足够。
+
+\textbf{更小的统一界。} $\deg W\le36$。在 $W>0$ 的相邻分支各取一点，二者之间的根
+总重数为偶且至少二。故 $k$ 个正分支满足 $2(k-1)\le36$，至多有 \textbf{19 个}
+正区段。每段上三个因子各自定号，保留全正者，各验一次析取即完成整条纤维。
+这同时处理偶重分界根。七个基参数仍连续变化。
+
+\newpage
+\head{把全部硬区写成七参数整数恒等式}
+固定物理基参数。取 $R$ 为 $P'$ 的无平方因子部分，再除去它与 $P$ 的最大公因式。
+对 $a=(v-v_-,v_+-v,\kappa,\bar F,D_*)$，记 $a_S=\prod_{j\in S}a_j$。
+令 $\tau_R(b)$ 表示 $\R[v]/R$ 中以 $b$ 为权的 Hermite 签名。
+$R$ 为常数时所有读数取零。定义两个非负整数
+\[
+ 64N_h=\sum_{S\subseteq\{1,\ldots,5\}}
+      \left(\tau_R(h^2a_S)+\tau_R(ha_S)\right),\qquad h\in\{-T,Z_*\}.
+\]
+这一定义在非空纤维、$P\not\equiv0$ 时使用。空纤维或必正因子恒零时取两个整数为零。
+所有迹型阶数至多 37。
+
+\subh{精确性}
+$R$ 的每个实根处，所有 $a_j$ 均非零。
+把 $\prod_j(1+\operatorname{sgn}a_j)\big(\operatorname{sgn}(h)^2+\operatorname{sgn}h\big)$
+展开后逐根求和，可见 $N_h$ 正好数满足所有 $a_j>0$ 且 $h>0$ 的候选值。
+即使 $h$ 在候选值上为零，公式也给出正确的零贡献。由定理 3，
+\[
+ \boxed{\text{硬区无回返}\quad\Longleftrightarrow\quad
+            N_{-T}+N_{Z_*}=0\quad\text{对所有七参数成立。}}
+\]
+若严格系统的一个点恰落在普通条件的例外层上，可在整个开参数图中扰动到普通点。
+由此得到的是见证存在性的等价。在指定例外纤维中断言同一个点是普通见证，须另验普通条件。
+
+\subh{开室的作用}
+保留排序界、三个一次与三个二次配对因子、$\kappa,\bar F,D_*,T,Z_*$。
+在七参数函数域上取两两互素的平方自由因子，投影其首项、判别式、两两结式，
+连同内容和清去的分母。避开投影多项式零集的每个开室内，实根有固定次序，
+区段测试符号保持。严格可行集的投影是开集，若有见证，必落入某个这样的室或可扰入其中。
+这一论证允许只处理开室来证明全硬区无解。开室总数及其覆盖证书仍待求出。
+
+\subh{有理纤维复算}
+在下一页的中心边权上，令 $(z_3,z_4)=(-1,-2)$。所得区间左端为 $2$，
+右端为 $850562/347281$。$W$ 的次数恰为 36，区间分为七段，
+仅两段三因子全正。有理代表 $55/24,267/112$ 都排除严格见证。
+公开代码以有理实根隔离完成判定，也可处理含二次无理端点的有理基参数。
+
+\subh{与全猜想的距离}
+上述整数消去的是 $v$。七参数恒等式对全部基参数的证明，以及用无权主子式覆盖硬区以外
+所有候选表的证明，均待完成。第 1 页带物理权的签名判据在全体普通表上有效。
+
+\newpage
+\head{已排除的族与可复算的证书}
+\textbf{等号与物理端点。} 在 $\mathbb Q(\sqrt{609})$ 有 $q>0$、径向导数等于零且根数
+$2\to2$ 的内点。对成对核 $(a,-a,b,-b)$，匹配投影上的普通接触总有额外闭物理根；
+有例子只能在右端取得该根。一般非实等号层上则确有 $4\to3\to2$ 个有效弦方向的碰撞。
+固定 $(1,2,3,5)$ 的核、让行质量从 $H_-$ 变到 $H_+$ 并遍历剩余两条自由边权时，
+每个普通点均在标记双根右侧还有物理根。
+
+\textbf{两个有内点的证书。} 边序为 $12,13,14,23,24,34$，置
+\[
+ (a_0,a_0,c_0,d_0,b_0,b_0)=p^0=(347281,347281,959038,615838,425281,425281)/3120000 .
+\]
+原核纤维证书允许五条独立边权及两个核参数各偏离中心 $1/20000000$，自由核变量遍历 $v>1$。
+八段共 88 个有理 Bernstein 界排除其中所有普通硬区回返。
+
+另一证书取 $p=(a+t+e,a-t-e,c,d,b-t+e,b+t-e)$，$d=1-2a-2b-c$，
+$z=(-v,-1,k,h)$。先固定 $(a,b,c,e,k,h)=(a_0,b_0,c_0,0,1,2)$。
+此时固定四行质量与 $p_{14},p_{23}$ 后，严格物理域恰为
+\[
+ t^2<147653010961/389376000000000 .
+\]
+因为其 Plücker 三角余量为 $cd(4ab-cd)-4((a+b)^2-cd)t^2$。对任意 $v>1$，
+第一配对把硬区限制于 $9/5<v<13/5$。在这个 $v$ 区间和 $|t|\le1/50$ 上，
+方向选择式 $H=(S_1+S_2-S_3)^2-4S_1 S_2$ 的双次数为 $(10,4)$。
+把 $v$ 区间等分八段，全部 440 个有理 Bernstein 系数均大于 $1/7$。
+若以上六个固定参数各自变动至多 $1/50000000000$，三角余量仍在 $t=0$ 为正，
+在 $\pm1/50$ 为负；$H$ 的绝对误差小于 $25957/10^6$，故仍有 $H>1/10$。
+将显式方向代入得 $g_0\kappa\psi=-S_1H<0$，参考轴提供相反弦长次序，
+从而整个变动后的物理边权区间都有额外物理根。
+
+\subh{核验与出处}
+完整公式及命令见仓库 \texttt{fold-sign/RESULTS.zh.md}。15 份 Python 程序以
+有理数或明确的代数数核验，7 份 Lean 文件核验所列代数与分析引理。全局普通化、
+几何对应和计根定理的应用有书面证明。
+Hermite 迹型及 FourGram 单表判据沿用既有工作。2025--2026 年 arXiv 五组元数据检索、
+相关全文与科英布拉临界轨迹预印本的差异详见随附检索记录。
+
+{\small \href{https://arxiv.org/abs/1804.10715}{四阶星形猜想}\quad
+\href{https://arxiv.org/abs/2101.11288}{循环酉随机矩阵}\quad
+\href{https://www.mat.uc.pt/preprints/ps/p2503.pdf}{Bebiano--Nakazato 的临界轨迹}\quad
+\href{https://arxiv.org/abs/2110.10313}{加权 Hermite 定理}\quad
+\href{https://github.com/zslcz/four-state-unistochasticity/commit/8f784facc3f297c2cda03bc718e599225c62063b}{上版手稿}}
+\end{document}

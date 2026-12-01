@@ -2,6 +2,10 @@
 
 **Research contributors** · zslcz · GPT-6.2Astra · Deepseek-V4-Pro
 
+### Critical folds and the star-shapedness conjecture · 2026-12-01
+
+The earlier Theorem 5 reduces the full conjecture to a radial sign at an ordinary double root. The new supplement detects physical residual roots, including endpoints, using two order-four Hermite signatures. A dimension argument shows that any global counterexample has a witness on the nonreal reciprocal-kernel chart. On the entire chart, fixing seven parameters leaves a univariate decision problem. In the specified sign sector an unweighted order-five criterion suffices, with at most 37 algebraic candidates per fibre, or at most 19 positive intervals to check. The uniform seven-parameter assertion and the full conjecture remain open. [Chinese summary and proofs](fold-sign/RESULTS.zh.md) · [Research note (PDF)](papers/critical_fibres.pdf) · [2025–2026 literature check](docs/literature-2026-12-01.zh.md)
+
 **[An alternative proof excluding all sixteen open Type I− sectors](docs/type-i-minus.md)** answers the region question asked by Bengtsson, Ericsson, Kuś, Tadej and Życzkowski after Theorem 4 in 2005. Every cell of a four-state unistochastic table belongs to a two-by-two subtable of mass at least one. This version uses complementary minors and adjugates. The same exclusion has a public Lean proof in trureturing. [Original question](https://arxiv.org/pdf/math/0402325) · [Earlier public proof](https://github.com/the-omega-institute/trureturing/commit/eb74f0eb1df0be4abeb82aa4a595d7af416732cc) · [Our Lean theorem](lean/WalshUnitary.lean)
 
 **[中文成果概要](docs/results.zh.md)** · [Comparison with public literature](docs/prior-art.zh.md)
@@ -26,6 +30,7 @@ The TeX sources sit beside their PDFs. The [research record](README.txt) maps th
 python -B checks/verify_fold_notation.py
 python -B python/verify_phase_count.py
 python -B python/certify_open_set.py
+python -B fold-sign/check_release.py
 ~~~
 
 For the full historical Python suite use **python -B verify.py**. For Lean, run the following from the **lean** directory with the pinned Lean 4.8.0 and mathlib v4.8.0 toolchain.
