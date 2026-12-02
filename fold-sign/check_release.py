@@ -8,7 +8,7 @@ PROGRAMS = (
     "verify", "zero_contact", "verify_tangent_weights", "six_tangencies",
     "matched_chords", "effective_double", "regular_loss", "pair_factors",
     "hplus_band", "direction_count", "general_direction", "hard_sector_sos",
-    "closed_fold", "fibre_decision", "edge_fibres",
+    "closed_fold", "fibre_decision", "edge_fibres", "edge_discriminant",
 )
 
 

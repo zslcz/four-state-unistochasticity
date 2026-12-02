@@ -256,5 +256,43 @@ theorem unique_common_displacement {𝕜 : Type*} [Field 𝕜] {l q r c lam t u 
         _ = 0 := by rw [hline t ht hxt,hline u hu hxu]; ring
     exact sub_eq_zero.mp ((mul_eq_zero.mp hzero).resolve_right (haxis hl))
 
+/-- Resultant of the two cleared chord quadratics in their common length. -/
+theorem edge_chord_resultant (c g h a b v l d : ℝ) :
+    (g*c*(d*v*l)-v*l*(h*c))^2 -
+      (g*c*b-a*(h*c))*(a*(d*v*l)-v*l*b) =
+    c*v*l*((h*a-g*b)*(d*a-b)+(d*g-h)^2*v*l*c) := by ring
+
+/-- The leading quadratic in the two trace-free directions is a square. -/
+theorem edge_direction_square (i j x y : ℝ) :
+    i^2*y*(-x-y)+j^2*x*(-x-y)+(-i-j)^2*x*y = -(i*y-j*x)^2 := by ring
+
+/-- Homogenizing the edge parameter extracts the twelfth power at infinity. -/
+theorem edge_discriminant_at_infinity (a b c d e u : ℝ) :
+    4*(invI (u^4*a) (u^3*b) (u^2*c) (u*d) e)^3 -
+      (invJ (u^4*a) (u^3*b) (u^2*c) (u*d) e)^2 =
+    u^12*(4*(invI a b c d e)^3-(invJ a b c d e)^2) := by
+  have hi : invI (u^4*a) (u^3*b) (u^2*c) (u*d) e = u^4*invI a b c d e := by
+    unfold invI
+    ring
+  have hj : invJ (u^4*a) (u^3*b) (u^2*c) (u*d) e = u^6*invJ a b c d e := by
+    unfold invJ
+    ring
+  rw [hi, hj]
+  ring
+
+/-- After removing the off-block column by congruence, taking away one height
+    changes the determinant by a square with coefficient the pivot minor. -/
+theorem secondary_schur_square (m n k u v e delta : ℝ) :
+    let a := m-u^2
+    let b := n-u*v
+    let c := -u*e
+    let d := k-v^2
+    let f := -v*e
+    let h := delta-e^2
+    a*d*h+2*b*c*f-a*f^2-d*c^2-h*b^2 =
+      (m*k-n^2-(k*u^2-2*n*u*v+m*v^2))*delta-(m*k-n^2)*e^2 := by
+  dsimp
+  ring
+
 end
 end GeneralDirection

@@ -2,6 +2,8 @@
 
 研究贡献者　zslcz · GPT-6.2Astra · Deepseek-V4-Pro
 
+**12 月 2 日续篇。** 固定行质量和倒数核，方向判别式在整个边权平面上的总次数至多 18，且可取到。一般位置下，剥去额外秩二完整 Gram 点给出的平方因子后，边权平面的剩余次数至多 12，七参数核纤维的剩余次数至多 18。排序硬区内每条一般纤维至多有 13 个正区段需要取代表。方向四次式的三阶 Hermite 主子式可以判别内部简单边界是否导致最后一对实根消失。全猜想仍待解决。[新补记](../papers/edge_discriminant.pdf) · [完整证明](tangent-kernels.zh.md#edge-discriminant) · [精确证书](edge_discriminant.py)
+
 2026 年 12 月 1 日，接续 [11 月 28 日提交的八稿归档（11 月 27 日版本）](https://github.com/zslcz/four-state-unistochasticity/commit/8f784facc3f297c2cda03bc718e599225c62063b)。[可打印短稿](../papers/critical_fibres.pdf) · [本次文献核对](../docs/literature-2026-12-01.zh.md)
 
 设 $J_{ij}=1/4$。星形猜想断言，若 $B_{ij}=|U_{ij}|^2$ 且 $U$ 酉，则 $J+t(B-J)$ 对每个 $0\le t\le1$ 都有酉实现。沿半径向外，从无实现重新变为有实现称为回返。本版给出全体普通临界表的闭区间判据，以及一个八维临界参数域上的有限纤维判定。一般四阶星形猜想仍待解决。
@@ -127,6 +129,6 @@ $$
 
 ## 核验与剩余问题
 
-从仓库根目录执行 `python -B fold-sign/check_release.py`，可复算本版 15 份精确程序。Lean 固定为 4.8.0、mathlib v4.8.0。在 `lean` 目录内对 `../fold-sign/*.lean` 的每个文件执行 `lake env lean 文件名`。七个文件核验了所列代数消元、弦方向、已知区段界、Rolle 代表步骤及端点计数的整数恒等式。新 Bernstein 下界由有理算术程序核验；Hermite 的逐根分解、物理对应和全局普通化采用书面证明。
+从仓库根目录执行 `python -B fold-sign/check_release.py`，可复算两期合计 16 份精确程序。Lean 固定为 4.8.0、mathlib v4.8.0。在 `lean` 目录内对 `../fold-sign/*.lean` 的每个文件执行 `lake env lean 文件名`。七个文件核验了所列代数消元、弦方向、已知区段界、Rolle 代表步骤及端点计数的整数恒等式。新 Bernstein 下界由有理算术程序核验；Hermite 的逐根分解、物理对应和全局普通化采用书面证明。
 
 对全猜想，尚待证明的是在任何普通负导数表上 $\sigma_1+\sigma_{T_B}>0$；一张读数为零的此类表便推翻猜想。对倒数核硬区，等价目标是在全七参数物理域证明 $N_{-T}+N_{Z_*}=0$。固定纤维的有限算法和局部无解证书均已给出，覆盖整个基参数域的符号证书仍缺。

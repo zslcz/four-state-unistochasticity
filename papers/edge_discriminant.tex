@@ -1,0 +1,212 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[top=24mm,bottom=24mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,booktabs,array,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{164557}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,
+  pdftitle={四阶酉随机矩阵的方向判别式与秩二接触},
+  pdfauthor={zslcz, GPT-6.2Astra, Deepseek-V4-Pro}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\headheight}{15pt}\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 四阶酉随机矩阵}\rhead{\small 方向判别式\quad 2026 年 12 月 2 日}
+\cfoot{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\head}[1]{\par{\LARGE\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\subh}[1]{\par{\bfseries\color{ink}#1}\quad}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Disc}{\operatorname{Disc}}\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\one}{\mathbf1}
+\begin{document}
+\head{四阶酉随机矩阵的方向判别式与秩二接触}
+{\bfseries zslcz \quad GPT-6.2Astra \quad Deepseek-V4-Pro}
+
+若 $B_{ij}=|U_{ij}|^2$，其中 $U\in U(4)$，称 $B$ 为酉随机矩阵。平坦矩阵为
+$J_{ij}=1/4$。星形猜想断言每个这样的 $B$ 与 $J$ 之间的整条线段仍由酉矩阵实现。
+前篇把径向回返归约到普通内点双根处的径向导数和物理余根计数。本篇研究方向四次式
+$\widehat\Phi$ 的判别式，找出不改变普通点实根数的秩二接触，并给出内部简单边界的符号判据。
+
+\subh{坐标}
+记 $p_{ij}$ 为前两列在第 $i,j$ 行的二阶子式模方，$w_i=\sum_{j\ne i}p_{ij}$，
+$S=\sum_i w_i^2$。互补边权给出后两列的数据。固定质量 $w$ 后，三个 Bloch 对角平方
+$E_j=(w_1+w_{j+1})^2-4p_{1,j+1}$ 满足 $\sum_j E_j=S$。写 $d_j=w_1+w_{j+1}-1$，
+定义对称块 $M_\pm$ 的对角元为 $E_i$，非对角元为 $d_i d_j\pm d_k$，
+其中 $\{i,j,k\}=\{1,2,3\}$。两者有共同的行列式 $V$。
+
+取互异非零实核条目 $z_i$，$D=\prod z_i>0$。倒数核的两个 Walsh 向量为
+\[
+ W=\begin{pmatrix}1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix},
+ \qquad r=Wz,\qquad s=W(D/z_i)_{i=1}^4 .
+\]
+令 $a=M_+r,\ b=M_-s,\ g=r^\top a,\ h=s^\top b,\ \kappa=Dg-h$。在标记点，
+相位块为 $X=M_+-aa^\top/g,\ Y=M_--bb^\top/h$。恒等式 $s_i^2-Dr_i^2=\omega$
+的右端与 $i$ 无关，因此固定 $w,z$ 后，$\kappa$ 在整个边权平面上恒定。
+
+\subh{结果}
+边权平面上的方向判别式 $\mathscr D$ 总次数至多 18，且可达到。其余结论在一般位置成立，
+即从固定的基参数中去掉一个真代数子集。表中次数仅指该行仍可变化的变量。
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+固定参数 & 因子分解 & 剩余次数\\ \midrule
+行质量及核 $w,z$ & $\mathscr D(E)=C_3(E)^2 R(E)$ & $\deg_E R\le12$\\
+边权及 $z_3,z_4$ & $D_*(v)=C_6(v)^2 R_{18}(v)$ & $\deg_v R_{18}\le18$\\ \bottomrule
+\end{tabular}
+\end{center}
+第二行取 $z=(v,1,z_3,z_4)$，$D_*=\mathscr D/\kappa^4$。在前篇的指定硬区，每条一般核纤维
+至多需取 13 个正区段代表。全参数上的符号以及一般星形猜想仍待证明。
+
+\newpage
+\head{共同的对角平移给出十八次上界}
+对无迹方向 $n$ 写 $N=\diag n,\ C=n_1n_2n_3,\ \ell=\sum r_i^2n_i$，再置
+\[
+ A=\sum_i(gE_i-a_i^2)n_jn_k,\qquad B_0=\sum_i(hE_i-b_i^2)n_jn_k
+ \qquad(\{i,j,k\}=\{1,2,3\}).
+\]
+沿同一方向移动两个相位块。从行列式除去标记交点、清去分母，得到两个弦长二次式，
+即 $g\det(X+\rho N)=\rho p_X(\rho)$ 及 $h\det(Y+\rho N)=\rho p_Y(\rho)$，其中
+\[
+ p_X=gC\rho^2+A\rho+V\ell,\qquad p_Y=hC\rho^2+B_0\rho+DV\ell .
+\]
+直接取二次结式有
+\[
+ \Res_\rho(p_X,p_Y)=CV\ell\,\widehat\Phi,\qquad
+ \widehat\Phi=(hA-gB_0)(DA-B_0)+\kappa^2 V\ell C.                  \tag{1}
+\]
+
+\subh{定理 1}
+在边权平面任意一条直线 $E=E^0+t\delta$ 上，取无迹平面的一组基 $\delta,k$，
+令 $\widehat\Phi(t,\delta+xk)=\sum_{j=0}^4 c_j(t)x^j$。则 $\deg_t c_j\le j+1$。
+
+\textbf{证明。} 同时取 $x=y/t$ 和 $\rho=\theta-t$。固定 $y,\theta$ 后，
+\[
+ H_\pm=M_\pm(E)+(\theta-t)N
+ =M_\pm(E^0)+\theta\diag\delta+(\theta/t-1)y\diag k
+\]
+在 $t\to\infty$ 时有界，秩一行列式恒等式给出
+\[
+ (\theta-t)p_X(\theta-t)=g\det H_+-a^\top\adj(H_+)a.
+\]
+由于 $g,a=O(t)$，得 $p_X(\theta-t)=O(t)$，第二块同理。在三个固定的 $\theta$ 上插值，
+两个平移后二次式的全部系数均为 $O(t)$，故结式为 $O(t^4)$。
+对 $C(\delta)\ell(\delta)\ne0$ 的一般方向，$V=C(\delta)t^3+O(t^2)$。
+由 (1) 得 $\widehat\Phi(t,\delta+(y/t)k)=O(t)$。再取五个互异的 $y$ 插值，
+得到各 $c_j$ 的次数界。高次系数消失为多项式恒等式，故界也延及特殊方向。\hfill$\square$
+
+四次判别式的单项式 $\prod c_j^{m_j}$ 满足 $\sum m_j=6$ 和 $\sum j m_j=12$，
+故每条直线上的次数至多 18。二维多项式的非零最高次齐次部分总能在某条直线上测到，这给出总次数界。
+把 $t=T/u$ 齐次化到五次，定理 1 等价于方向变量经过 $(\alpha,\beta)\mapsto(u\alpha,\beta)$；
+判别式带出 $u^{12}$。一般直线上，最高次方向项正比于
+$(\delta_1 n_2-\delta_2 n_1)^4$，四个根在边权无穷远处合并。最后一页的精确例子达到 18 次。
+
+\newpage
+\head{有限处的秩二零点为何给出平方}
+记 $E$ 为标记点，$E'$ 为待求的第二点，$M'_\pm=M_\pm(E')$。当 $V(E')=0$ 且两块秩均为二时，
+取各自零向量 $u_+,u_-$。两块扣除高度后也奇异，等价于 $u_+^\top a=u_-^\top b=0$。
+因 $M_\pm(E)-M_\pm(E')=\diag(E-E')$，这两个条件成为
+\[
+ (r\odot u_+)\cdot(E-E')=(s\odot u_-)\cdot(E-E')=\one\cdot(E-E')=0.       \tag{2}
+\]
+若 $E\ne E'$，三行必须线性相关。令
+\[
+ K=\diag(r)\begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix}\diag(s),
+ \qquad P(E')=\tr\big(\adj M'_+\,K\,\adj M'_-\,K^\top\big).
+\]
+在光滑秩二点，$P$ 沿 $V=0$ 是解析单位乘 $(u_+^\top K u_-)^2$。当两曲线没有公共分量时，
+三次曲线 $V=0$ 与四次曲线 $P=0$ 在复射影平面的总交数是 12。三个无穷远点
+均满足一项 $E'_i=0$、另两项互为相反数，两个核均为 $e_i$，且 $K_{ii}=0$。
+每点至少占两个交数。因此至多剩三个有限光滑秩二点。一般位置下每个点由 (2) 给出一条标记直线。
+
+\subh{普通物理接触的延拓}
+假设第二点的两个完整 Gram 块和两个相位块都秩二半正定，$V=0$ 在那里光滑。
+对一个完整块选取二阶正定主块 $H$，其余列与对角写为 $(b_0,c)$，归一化高度写为 $(u_0,s_0)$。
+置 $\alpha=1-u_0^\top H^{-1}u_0$，$e=s_0-b_0^\top H^{-1}u_0$。Schur 消元给出
+\[
+ \det\!\left(M'-\binom{u_0}{s_0}\binom{u_0}{s_0}^{\!\top}\right)
+     =\alpha V-\det(H)e^2 .
+\]
+在所述点 $e=0$、$\alpha>0$。两边分别取 $b_\pm=\sqrt{\det H_\pm/\alpha_\pm}\,e_\pm$，
+局部方程即
+\[
+                     V=b_+^2,\qquad (b_+-b_-)(b_++b_-)=0 .                 \tag{3}
+\]
+第一条曲线光滑。若第二接触的交重数恰为二，乘积的两个因子在这条曲线上各有一阶零点。
+由隐函数定理，每一支均延续；附近二阶主块仍正定，因此所得相位解仍物理可行。
+在复数上，非零主子式与 $\alpha_\pm\ne0$ 也允许局部取平方根。普通方向双根的判别式
+是单位乘两支方向之差的平方，因此一般标记平面上的三条直线各至少贡献二重因子。
+除去这些因子，边权总次数至多 $18-6=12$。一般位置的非空检验见最后一页。
+
+\newpage
+\head{核纤维上的十三段界与最后一对根}
+固定边权及 $z_3,z_4$，让 $z=(v,1,z_3,z_4)$。高度分子
+$a(v)=a_0+va_1,\ b(v)=b_0+vb_1$ 都是仿射式。第二点仍遍历整个边权平面。
+从 $u_+^\top a(v)=u_-^\top b(v)=0$ 消去 $v$，得 $u_+^\top K_0u_-=0$，其中
+\[
+                           K_0=a_0b_1^\top-a_1b_0^\top .
+\]
+上页的四次式换用 $K_0$。它的三个对角元一般非零，三个无穷远点均不满足该式。
+十二个交数一般给出六个不同的秩二第二点，每点唯一确定 $v=-u_+^\top a_0/(u_+^\top a_1)$。
+在 (3) 的普通条件下，其六个值各至少贡献二重因子。前篇得到
+$\deg_v D_*\le30$。除去六次平方即得 $\deg_v R_{18}\le18$。
+
+\subh{哪些区段需要取代表}
+前篇的严格硬区要求 $\lambda=Dg/h>1$、$\mathcal F>0$，且三个
+$\lambda X_{jj}-Y_{jj}$ 均负。这里
+$\mathcal F=\tfrac14\sum_{i<j}\big[p_{ij}(z_i-z_j)^2
+-D p_{\overline{ij}}(1/z_i-1/z_j)^2\big]$。
+按模排序后，三条轴向不等式共同给出一个开区间。在该区间取
+\[
+        W(v)=\kappa(v)\,\bar F(v)\,R_{18}(v),\qquad \bar F=4D\mathcal F .
+\]
+$W$ 次数至多 $3+3+18=24$。严格正集至多有 13 个连通区段，同一个开区间相交后也至多 13 个。
+只保留三个因子各自为正的区段。经过内部普通 $C_6$ 根时判别式同号，其余两根简单，
+故两侧实根数相同。每个保留区段可选一个普通代表执行原判定。严格见证在基参数上的投影为开集，
+所以关于见证的存在性可以取一般基参数。
+
+\subh{识别内部的简单边界}
+设 $R_{18}(v_*)=0$ 为简单实根，$C_6(v_*)\ne0$，其余物理和硬区约束严格满足。
+选一个非根方向为无穷远，将角向四次式首一化为 $(x-h_*)^2 Q_2(x)$。
+令 $s_k$ 为四根按重数计的 Newton 和，$s_0=4$。Vandermonde 行列式给出
+\[
+             H^{\rm ang}_3=\det(s_{i+j})_{0\le i,j<3}
+              =2\,Q_2(h_*)^2\Disc(Q_2).
+\]
+若 $H^{\rm ang}_3<0$，另两根持续非实，正判别式一侧没有实方向根，由硬区判据得到回返见证。
+若 $H^{\rm ang}_3>0$，另两根持续为实，正判别式一侧有四个实根。
+还需在整个物理域控制这个符号，并处理终止于 $\bar F=0$ 或轴向等号等边界的区段。
+
+\newpage
+\head{精确证书与已覆盖的参数族}
+取边序 $12,13,14,23,24,34$。固定质量平面的检验证书使用
+\[
+ p=(14,16,18,17,19,16)/100+(i,j,-i-j,-i-j,j,i),\qquad z=(4,1,2,7).
+\]
+消去第二点的 $j$，$\Res_j(V,P)$ 与下式只差非零常数
+\[
+ (10000i-1001)\big(4072052093750i^3+83372664375i^2
+                  -84258674475i+3452190568\big)^2.
+\]
+一次因子在该投影处没有有限公共 $j$。余下的不可约三次式在商域内唯一恢复 $j$，
+三条标记直线的范数恰是角向判别式中的三次平方因子。在 $(i,j)=(t,2t)$ 上，五个系数次数
+从常数项起依次为 $1,2,3,4,5$，判别式为 18 次。固定基准边权，取核 $(v,1,2,7)$，
+同样的消元得到不可约六次式的平方；所恢复的六个核值给出 $D_*$ 中的六次平方因子。
+
+两次商域运算逐一检验主余子式非零、有限交点光滑、方向双根普通及弦长恢复分母非零。
+去掉局部的平方后，各有限交都是简单交，连同无穷远贡献已用尽十二个交数。相异投影、
+秩及普通性由非零的系数、判别式与子结式保证；上述样例使这些代数开条件同时成立。
+这给出一般位置论证所需的非空开集。复共轭点计入交数。
+
+\subh{一个全区间排除}
+另取 $p^0=(347281,347281,959038,615838,425281,425281)/3120000$，
+置 $p=p^0+(t,-t,0,0,-t,t)$，$z=(1,2,3,v)$。遍历 $v>0$ 与全部严格物理 $t$。
+Plücker 三角条件给出 $|t|<1/50$，径向及第三轴的两个因子把严格硬区限定在
+$9/2<v<9$。前篇的选根判别式在该矩形上的 $11\times5$ 个有理 Bernstein 系数均大于
+24000。因此此族所有普通硬区点均有物理余根。$(v,t)=(5,0)$ 是含两个物理余根的严格例子。
+
+\subh{复算}
+从仓库根目录运行 \texttt{python -B fold-sign/edge\_discriminant.py} 可重现本页消元、
+商域及 Bernstein 检验。\texttt{fold-sign/GeneralDirection.lean} 中的四条新增引理核验
+弦长结式、无迹方向平方、判别式变换因子及 Schur 平方恒等式。
+次数、Bézout 交数、一般位置和解析延拓采用书面证明。
+
+{\small 相关文献\quad
+\href{https://www.dpmms.cam.ac.uk/~taf1000/papers/bq-ctp.pdf}{T. Fisher，二元四次式不变量，§2}；
+\href{https://www.jmilne.org/math/Books/ectext6.pdf}{J. S. Milne，平面曲线的 Bézout 定理，定理 1.18}。
+完整证明及证书索引见仓库的 \texttt{fold-sign/tangent-kernels.zh.md}。}
+\end{document}
