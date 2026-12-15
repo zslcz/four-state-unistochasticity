@@ -2,13 +2,44 @@
 
 **Research contributors** · zslcz · GPT-6.2Astra · Deepseek-V4-Pro
 
+## Star-shapedness in order four · 2026-12-15
+
+For every complex unitary matrix $U$ of order four and every real $t$ in $[0,1]$, there exists a unitary $V$ of the same order such that
+
+$$
+|V_{ij}|^2=\frac{1-t}{4}+t|U_{ij}|^2\qquad\text{for all }i,j.
+$$
+
+The [matrix theorem](lean-star/Audit.lean) uses $U^*U=I$ as its only matrix hypothesis. It covers zero entries and both endpoints. The proof combines a nearest-point argument, a simultaneous Gram realization for two pairs of columns, and three secant inequalities. It does not assume a smooth boundary.
+
+**[Download the Lean project](lean-star-2026-12-15.zip)** · [Single-file proof](lean-star/standalone/FourStateStar.lean) · [Verification record](lean-star/verification.txt) · [中文证明导读](lean-star/Proof.zh.md) · [复核步骤](lean-star/README.md)
+
+### Reproduce the proof
+
+The proof passed local Lean 4.8.0 checks with Mathlib v4.8.0. From a checkout with the matching Lean toolchain, run the following commands.
+
+```sh
+cd lean-star
+lake update
+lake exe cache get
+lake env lean --trust=0 standalone/FourStateStar.lean
+```
+
+The single file imports only Mathlib. The final axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. The [kernel replay](lean-star/Replay.lean) uses the same Lean kernel with a fresh environment. A separate DeepSeek Harness review was reported to have found the argument correct without running Lean. Independent reproduction and peer review are welcome.
+
+The [Chinese manuscript, v2](papers/four_state_secants_v2.pdf) ([TeX](papers/four_state_secants_v2.tex)) predates the formalization. The [proof guide](lean-star/Proof.zh.md) explains where the Lean argument uses different steps, including the normal construction and the tangent case.
+
+## Earlier research
+
+The dated notes below describe the results available at each stage.
+
 ### Discriminants of critical folds · 2026-12-02
 
-The angular discriminant has total degree at most **18** in the two free edge weights at fixed row masses and reciprocal kernel. The bound is attained. For generic fixed data it factors as $C_3^2 R$ on this plane, with $\deg R\le12$. On a generic kernel fibre the previously reduced discriminant factors as $C_6^2 R_{18}$. The square records secondary rank-two Gram completions. At an ordinary physical contact of this type the two real solutions persist. In the specified hard sector, at most **13 positive intervals per generic fibre** need a representative. A third Hermite minor distinguishes loss of the last pair of roots at a simple interior crossing. The sign over all base parameters and the general star-shapedness conjecture remain open. [December research note (PDF)](papers/edge_discriminant.pdf) · [Proofs in Chinese](fold-sign/tangent-kernels.zh.md#edge-discriminant) · [Exact algebraic checks](fold-sign/edge_discriminant.py)
+The angular discriminant has total degree at most **18** in the two free edge weights at fixed row masses and reciprocal kernel. The bound is attained. For generic fixed data it factors as $C_3^2 R$ on this plane, with $\deg R\le12$. On a generic kernel fibre the previously reduced discriminant factors as $C_6^2 R_{18}$. The square records secondary rank-two Gram completions. At an ordinary physical contact of this type the two real solutions persist. In the specified hard sector, at most **13 positive intervals per generic fibre** need a representative. A third Hermite minor distinguishes loss of the last pair of roots at a simple interior crossing. This approach left the uniform sign question unresolved. [December research note (PDF)](papers/edge_discriminant.pdf) · [Proofs in Chinese](fold-sign/tangent-kernels.zh.md#edge-discriminant) · [Exact algebraic checks](fold-sign/edge_discriminant.py)
 
 ### Critical folds and the star-shapedness conjecture · 2026-12-01
 
-The earlier Theorem 5 reduces the full conjecture to a radial sign at an ordinary double root. The new supplement detects physical residual roots, including endpoints, using two order-four Hermite signatures. A dimension argument shows that any global counterexample has a witness on the nonreal reciprocal-kernel chart. On the entire chart, fixing seven parameters leaves a univariate decision problem. In the specified sign sector an unweighted order-five criterion suffices, with at most 37 algebraic candidates per fibre, or at most 19 positive intervals to check. The uniform seven-parameter assertion and the full conjecture remain open. [Chinese summary and proofs](fold-sign/RESULTS.zh.md) · [Research note (PDF)](papers/critical_fibres.pdf) · [2025–2026 literature check](docs/literature-2026-12-01.zh.md)
+The earlier Theorem 5 reduces the full conjecture to a radial sign at an ordinary double root. The new supplement detects physical residual roots, including endpoints, using two order-four Hermite signatures. A dimension argument shows that any global counterexample has a witness on the nonreal reciprocal-kernel chart. On the entire chart, fixing seven parameters leaves a univariate decision problem. In the specified sign sector an unweighted order-five criterion suffices, with at most 37 algebraic candidates per fibre, or at most 19 positive intervals to check. The December 15 proof bypasses this seven-parameter test. [Chinese summary and proofs](fold-sign/RESULTS.zh.md) · [Research note (PDF)](papers/critical_fibres.pdf) · [2025–2026 literature check](docs/literature-2026-12-01.zh.md)
 
 **[An alternative proof excluding all sixteen open Type I− sectors](docs/type-i-minus.md)** answers the region question asked by Bengtsson, Ericsson, Kuś, Tadej and Życzkowski after Theorem 4 in 2005. Every cell of a four-state unistochastic table belongs to a two-by-two subtable of mass at least one. This version uses complementary minors and adjugates. The same exclusion has a public Lean proof in trureturing. [Original question](https://arxiv.org/pdf/math/0402325) · [Earlier public proof](https://github.com/the-omega-institute/trureturing/commit/eb74f0eb1df0be4abeb82aa4a595d7af416732cc) · [Our Lean theorem](lean/WalshUnitary.lean)
 
@@ -16,7 +47,7 @@ The earlier Theorem 5 reduces the full conjecture to a radial sign at an ordinar
 
 ### Other results
 
-Let $J_{ij}=1/4$ and $B_{ij}=|U_{ij}|^2$ for a unitary $U$. The broader star-shapedness conjecture asks whether $J+t(B-J)$ is unistochastic at every radius $0\le t\le1$. These manuscripts prove the following restricted results. The general conjecture remains open.
+Let $J_{ij}=1/4$ and $B_{ij}=|U_{ij}|^2$ for a unitary $U$. The broader star-shapedness conjecture asks whether $J+t(B-J)$ is unistochastic at every radius $0\le t\le1$. The earlier manuscripts establish the following restricted results.
 
 | Question | Manuscripts, proofs and data |
 | --- | --- |
@@ -47,4 +78,4 @@ lake env lean ../checks/FoldNotation.lean
 lake env lean ../fold-sign/GeneralDirection.lean
 ~~~
 
-The Lean project checks specific claims, including the forbidden-sector theorem, the mixed-symmetry theorem and algebraic steps in the phase count. The analytic branch argument, genericity reduction and global equivalence in the last manuscript have paper proofs. This edition lists BlockGap and PhaseCount explicitly in the Lake build configuration. The historical [verification logs](logs/) and [checksums for the research files](SHA256SUMS.txt) accompany the manuscripts. [RELEASE-SHA256.txt](RELEASE-SHA256.txt) also covers the material prepared for this edition.
+The earlier [Lean project](lean/) checks specific claims, including the forbidden-sector theorem, the mixed-symmetry theorem and algebraic steps in the phase count. The analytic branch argument, genericity reduction and global equivalence in the last manuscript have paper proofs. This edition lists BlockGap and PhaseCount explicitly in the Lake build configuration. The historical [verification logs](logs/) and [checksums for the research files](SHA256SUMS.txt) accompany the manuscripts. [RELEASE-SHA256.txt](RELEASE-SHA256.txt) also covers the material prepared for this edition.

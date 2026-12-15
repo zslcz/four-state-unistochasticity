@@ -1,0 +1,14 @@
+project declarations reached: 594
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.oriented_failure -> Star4.from_failure -> Star4.failure_iff_marked -> Star4.failure_iff_contact -> Star4.gap_contact
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.Oriented.impossible -> Star4.Oriented.model -> Star4.realization_scaled -> Star4.realization
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.Oriented.impossible -> Star4.Oriented.model -> Star4.Witness.boundary
+not reached as a named declaration: Star4.Witness.inclusion
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.oriented_failure -> Star4.from_failure -> Star4.Marked.order -> Star4.Sym.separation
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.oriented_failure -> Star4.from_failure -> Star4.Marked.order -> Star4.Sym.separation -> Star4.Sym.orient
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.Oriented.impossible -> Star4.Oriented.model -> Star4.Sym.from_order -> Star4.Sym.limit_block
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.Oriented.impossible -> Star4.finish -> Star4.three_secants -> Star4.Sym.secant
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.Oriented.impossible -> Star4.Sym.Model.weak_coordinates
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.Oriented.impossible -> Star4.finish -> Star4.terminal
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.Oriented.impossible -> Star4.radial_positive -> Star4.radial_identity
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.Oriented.impossible
+star_matrix_four -> four_by_four_star -> Star4.unistochastic_star -> Star4.Oriented.impossible -> Star4.Oriented.model -> Star4.Sym.from_order

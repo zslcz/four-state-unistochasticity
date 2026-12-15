@@ -1,0 +1,561 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,hyperref}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{152F45}
+\definecolor{sea}{HTML}{006F68}
+\definecolor{muted}{HTML}{47647B}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={四阶酉随机矩阵关于均匀矩阵的星形性（边界割线证明草稿）}}
+\newcommand{\ttl}[2]{\noindent{\color{sea}\large\bfseries #1}\enspace{\color{ink}\Large\bfseries #2}\par\vspace{3pt}}
+\newcommand{\hd}[1]{\par\smallskip\noindent{\bfseries\color{sea}#1}\enspace}
+\newcommand{\Sfour}{\mathcal{U}_4}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bfit}[1]{\textbf{\color{ink}#1}}
+\linespread{1.055}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{8mm}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}四阶酉随机矩阵\enspace / \enspace 边界割线法}
+\fancyhead[R]{\small\color{muted}修订稿 v2\quad 2026 年 12 月 14 日}
+\fancyfoot[L]{\small\color{muted}待独立审阅\quad ·\quad 尚未经同行评审}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\begin{document}
+{\color{ink}\LARGE\bfseries 四阶酉随机矩阵关于均匀矩阵的星形性}\par
+{\large\color{sea}一份基于两组 Gram 矩阵与边界割线的候选证明}\par
+\medskip
+\bfit{命题。} 记 $\Sfour=\{(|U_{ij}|^2)_{ij}:U\in U(4)\}$，令 $J_{ij}=1/4$。本文拟证明
+\begin{equation}
+ B\in\Sfour,\quad 0\le t\le1\qquad\Longrightarrow\qquad J+t(B-J)\in\Sfour . \tag{1}
+\end{equation}
+Bengtsson 等人在讨论四阶情形时提出了星形性问题
+\href{https://arxiv.org/pdf/math/0402325\#page=21}{[2004 年预印本，第 21 页]}。
+本文只处理四阶。关键步骤在第 5 页，利用完整 Gram 区域的两端得到内点核的严格不等式。第 7 页把它与接触点最小性合并。第 10 至 11 页单独证明割线引理，第 12 页用半正定域包含另证 (11)、(12)。
+
+\hd{1\quad 由一个缺口取得向内的外法向}
+假定 (1) 不成立。$\Sfour$ 是紧集，$J$ 由四阶离散 Fourier 矩阵实现。可选一个所有元素严格正的端点 $B_0\in\Sfour$，使 $x(t)=J+tD_0$，$D_0=B_0-J$，仍有不可实现的点。事实上，固定收缩比例时，不可实现性是开条件。在酉群中任一指定元素为零的闭集没有内点，混合该行与同列非零的一行即可破零。有限个开稠密集之交仍稠密。
+
+不可行参数构成开集。取其中一个连通区间的右端 $b$，则 $x(b)\in\Sfour$。在该区间内取充分靠近 $b$ 的 $a<b$，令
+\[
+ H(t)=\operatorname{dist}(x(t),\Sfour)^2,\qquad 0<c<H(a)/(b-a).
+\]
+函数 $H(t)+ct$ 在 $[a,b]$ 的最小点 $t_*$ 在内部。左端由 $c$ 的选择排除，右端由 $H(b-\varepsilon)\le\varepsilon^2\|D_0\|^2$ 排除。取 $x(t_*)$ 的任一最近点 $B\in\Sfour$，写 $R=x(t_*)-B$。令 $K(t)=\|x(t)-B\|^2+ct$。在 $[a,b]$ 上有 $K(t)\ge H(t)+ct\ge H(t_*)+ct_*=K(t_*)$。只对一元二次式 $K$ 求导，得
+\begin{equation}
+ 2\langle R,D_0\rangle=-c,\qquad
+ \eta=\langle R,J-B\rangle=\|R\|^2-t_*\langle R,D_0\rangle=\|R\|^2+ct_*/2>0.                       \tag{2}
+\end{equation}
+内积取 Frobenius 内积。由 $\|B-x(b)\|\le2(b-a)\|D_0\|$ 可保证 $B$ 严格正。对任意双侧可微曲线 $C(s)\in\Sfour$，$C(0)=B$，函数 $\|x(t_*)-C(s)\|^2$ 在零取极小，故 $-2\langle R,C'(0)\rangle=0$。这不要求最近点唯一或边界光滑。若 $\langle R,H\rangle>0$，则 $\|R-uH\|^2-\|R\|^2=u^2\|H\|^2-2u\langle R,H\rangle<0$ 对充分小的 $u>0$ 成立。故 $B+uH$ 在最近点开球内，不可行。
+
+\hd{从三种分对中选取一列}
+取 $W=\frac12\left(\begin{smallmatrix}1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1\end{smallmatrix}\right)$。它的列给出 $\one^\perp$ 的标准正交基。写
+$M=W^\top BW$，$N=W^\top RW$，则 $B=J+WMW^\top$，$R=WNW^\top$。下文称 $M$ 可行，指 $J+WMW^\top\in\Sfour$。保留 $M$ 的第 $i$ 列，另两列乘 $1-u$，记速度为 $H_i$。由于 $\sum H_i=-2M$，有 $\sum\langle N,H_i\rangle=2\eta$。$W$ 的行是乘积为正的四种符号各除以二。因此三坐标置换可由原表的列置换实现，故可设
+\begin{equation}
+ M=[d,b,c],\qquad \Gamma=\langle N,[0,-b,-c]\rangle>0 .            \tag{3}
+\end{equation}
+下文 $b,c$ 改指列向量。因 $\eta=-\langle N,M\rangle$，有 $\langle N,[d,0,0]\rangle=\Gamma-\eta$。由开球判据，$[d,ub,uc]$ 在 $u<1$ 充分靠近 1 时不可行。
+
+\newpage
+\ttl{2}{两组列的联合实现条件}
+记 $f=b+c,\ g=b-c$。$[d,ub,uc]$ 所对应表的前两列之和与后两列之和分别为
+$w=\one/2+Wd$ 和 $w'=\one/2-Wd$，两组列差依次是 $uWf,uWg$。
+两组列和都严格正，等价于 $\sum_i|d_i|<1$，因为 $2W$ 的四行连同反号遍历全部符号。记 $z_1+z_2+z_3=1$，定义
+\begin{equation}
+ A_\pm(z)=\diag z+dd^\top\pm Z(d),\qquad
+ Z(d)=\begin{pmatrix}0&d_3&d_2\\d_3&0&d_1\\d_2&d_1&0\end{pmatrix}.
+ \tag{4}
+\end{equation}
+\bfit{实现引理。} 在两组列和严格正的条件下，表可实现当且仅当存在同一个 $z$ 使
+\begin{equation}
+   A_+(z)-u^2ff^\top,\qquad A_-(z)-u^2gg^\top
+       \quad\text{均半正定且秩至多二。}                              \tag{5}
+\end{equation}
+
+\hd{两列的实向量}
+对一对正交单位列，设第 $i$ 行为 $(a_i,b_i)$，令
+\[
+ n_i=(2\Re(\bar a_i b_i),2\Im(\bar a_i b_i),|a_i|^2-|b_i|^2).
+\]
+则 $\sum n_i=0$，$|n_i|=w_i$。记 $G_+$ 为四向量的 Gram 矩阵，$P$ 为两列张成平面的正交投影。直接展开得
+\[
+ 2|P_{ij}|^2=w_iw_j+(G_+)_{ij}.
+\]
+对互补平面用 $I-P$，得到 $G_-$ 的对角元为 $(w_i')^2$，且当 $i\ne j$ 时
+$(G_-)_{ij}=(G_+)_{ij}+w_iw_j-w'_iw'_j$。
+
+\hd{形状平面}
+任一对称矩阵 $G_+$ 满足 $G_+\one=0$ 时，唯一写成 $WAW^\top$。其对角为 $w_i^2$ 等价于 $A=A_+(z)$。具体地，固定行号 $a$，令 $\varepsilon=2W_{a,:}^\top$，则
+\[
+ 4(WAW^\top)_{aa}=\tr A+2\sum_{\rm cyc}\varepsilon_i A_{jk},
+ \qquad 4w_a^2=(1+\varepsilon^\top d)^2.
+\]
+这里循环求和取 $(i,j,k)=(1,2,3),(2,3,1),(3,1,2)$，即线性项为
+$2(\varepsilon_1 A_{23}+\varepsilon_2 A_{13}+\varepsilon_3 A_{12})$。四个符号模式给出
+$\tr A=1+\|d\|^2$ 及 $A_{jk}=d_jd_k+d_i$。令 $h=Wd$，互补关系逐项给出
+\[
+ G_+-G_-=4\diag h-\one h^\top-h\one^\top,\qquad
+ W^\top(G_+-G_-)W=4W^\top(\diag h)W=2Z(d).
+\]
+故 $G_-=WA_-(z)W^\top$，与前一组共用 $z$。扣掉各自第三坐标的外积，即得 (5) 的必要性。
+
+\hd{充分性}
+从第一块的平面 Gram 分解恢复前两坐标，再添上第三坐标 $uWf$，就得到长度为 $w_i$、和为零的 $n_i$。矩阵
+$\frac12\left(\begin{smallmatrix}w_i+n_{i3}&n_{i1}+\mathrm i n_{i2}\\n_{i1}-\mathrm i n_{i2}&w_i-n_{i3}\end{smallmatrix}\right)$
+半正定、秩一，求和为 $I_2$。逐行分解为行向量的共轭外积即可恢复前两列。任取正交补基，所给向量的 Gram 已由互补关系固定。第二块保证它们有一组等距实现，其第三坐标是 $uWg$。故存在一个单位投影轴给出该列差。
+
+确实，对单位轴 $v$，将上面的二阶矩阵用 $v$ 所对应的无迹 Hermite 矩阵取迹配对，得到 $v\cdot n_i$。该无迹矩阵的特征值为 $\pm1$，选取其特征基就是所需的补基变换。即使向量只张成真子空间，等距映射仍能延伸到三维，因而也适用。
+
+\newpage
+\ttl{3}{同步缩小失败迫使一条完整的内椭圆}
+直接展开 (4) 得 $\det A_+-\det A_-=4d_1d_2d_3(1-\sum z_i)=0$。记
+\[
+ P=\det A_\pm,\quad F=f^\top\adj(A_+)f,\quad G=g^\top\adj(A_-)g,\quad Q=F-G .
+\]
+本稿的 $Q$ 相当于早先笔记的 $4Q$。记 $\Omega$ 为在形状平面上 $A_\pm$ 同时半正定的区域。它凸、闭，且由迹固定知有界。由 (5)，$B$ 至少有一个实现形状 $z_*$。该处两块完整矩阵必须正定。否则它们同时奇异，(5) 的两块从 $u=1$ 缩小到任意 $0<u<1$ 时仍半正定，并被各自奇异的完整矩阵控制，因而秩仍至多二，与 (3) 矛盾。
+
+从 $z_*$ 向外作射线，由相同的行列式，两个正定区同时到达边界。等价地，将任一块的半正定点与 $z_*$ 插值，开段上该块正定，另一块不能失去正定性。故 $\Omega$ 等于任一块的半正定域，其内部就是两块均正定的部分。对任意内点，由秩一扣除公式，(5) 对 $u>0$ 等价于
+\begin{equation}
+                   Q(z)=0,\qquad u^2=P(z)/F(z)=P(z)/G(z).             \tag{6}
+\end{equation}
+事实上 $F(z_*)=G(z_*)=P(z_*)>0$，故 $f,g$ 都非零，在内部两个分母均严格正。
+
+\hd{排除奇异点}
+以下梯度均限于形状平面。设在 $z_*$ 有 $\nabla Q=0$。则 $P/F$ 和 $P/G$ 的微分相同。令 $r=A_+^{-1}f$，沿迹零的 $\Delta=\diag\nu$，首个微分为 $r^\top\Delta r$，可对 $(f^\top A_+^{-1}f)^{-1}$ 求导验证。它不恒零，否则三个 $r_i^2$ 相等，故 $r$ 与某个 $W^\top e_j$ 平行。但 $X=A_+-ff^\top$ 消去 $r$，而 $(WXW^\top)_{jj}=4B_{j1}B_{j2}>0$，矛盾。
+
+沿微分非零的形状直线，将 $f,g$ 分别乘 $\sqrt{P/F},\sqrt{P/G}$。这由 (5) 给出双侧可行曲线，因为可从这两列差反求 $b,c$。两倍率在接触点的导数相等且非零，故速度为 (3) 中速度的非零倍，与最近点正交性矛盾。因此 $\nabla Q(z_*)\ne0$。
+
+\hd{用不可行倍率隔开整条边界}
+由 (3) 取任一充分接近 1 的不可行倍率 $0<u<1$，置
+\[
+ X_u=A_+-u^2ff^\top,\qquad Y_u=A_--u^2gg^\top,\qquad
+ K_u=\{z:X_u(z),Y_u(z)\succeq0\}.
+\]
+$K_u\subset\Omega$ 紧凸。$z_*$ 处两块皆正定，因为是 $u=1$ 时的半正定块同完整正定块的严格凸组合。故 $z_*\in K_u^\circ$。在 $\partial K_u$，至少一块奇异。若同时奇异，(5) 使 $u$ 可行，矛盾。因此恰一块奇异，且
+\[
+          u^2 Q=\det Y_u-\det X_u\ne0\qquad(z\in\partial K_u).
+\]
+平面紧凸体的边界连通（第 10 页给出证明），故 $Q$ 在其上严格同号。必要时按 $(3,4,1,2)$ 交换两对列，使该号为负。此举令 $d$ 反号、$f,g$ 互换，$Q$ 反号，且保持同步缩小方向与 $\Gamma$。
+
+沿过 $z_*$ 的任意直线写 $Q(z_*+tn)=t(L+Ht)$。该线与 $K_u$ 交于 $[t_-,t_+]$，其中 $t_-<0<t_+$。两端 $Q<0$ 给出
+$L+Ht_->0>L+Ht_+$，故 $H<0$，且闭区间外仍有 $Q<0$。因此二次部负定，全部零点都在 $K_u^\circ$。由 $\nabla Q(z_*)\ne0$，配方即知零集是光滑真椭圆。又 $\partial\Omega$ 不交 $K_u^\circ$，于是
+\begin{equation}
+                         G>F\ge0\qquad\text{在 }\partial\Omega\text{ 上。}   \tag{7}
+\end{equation}
+对其余趋于 1 的不可行倍率重复论证。负定的二次部已经固定，故无需再次换号。椭圆上 $X_u,Y_u\succeq0$，令 $u\uparrow1$ 即得 $X_1,Y_1\succeq0$，亦即 $P/F\ge1$。
+
+\newpage
+\ttl{4}{由边界上的严格正性确定固定列的符号}
+只用 (7) 中 $G>0$ 即可推出
+\begin{equation}
+                        d_1d_2d_3>0.                               \tag{8}
+\end{equation}
+在 $\partial\Omega$ 上，$A_-$ 必有秩二且核向量不与 $g$ 正交。否则 $G=0$。对 $d$ 施加偶数个坐标变号由原表的行置换实现，$A_\pm$ 同时作对应的对角合同。下文可自由使用这种变号与坐标置换。
+
+\hd{有零坐标的情形}
+若 $d_1d_2d_3=0$，可设 $d=-(0,b,c)^\top$，其中 $b,c\ge0$。此时 $A_-$ 可以取为 $(1,c,b)^\top(1,c,b)$，因为非对角和迹都吻合。该形状在 $\partial\Omega$ 上，与秩二矛盾。
+
+\hd{负乘积的情形}
+若乘积为负，可设 $d=-(a,b,c)^\top$，其中 $a,b,c>0$，$a+b+c<1$。令
+$e_1=a+bc,\ e_2=b+ac,\ e_3=c+ab$，选 $h_i=\sqrt{e_je_k/e_i}>0$。
+于是 $A_-=hh^\top+\diag\rho$，其中 $\sum_i\rho_i=\Delta_0$。直接相乘得
+\begin{align*}
+ \Delta_0&=1+a^2+b^2+c^2-\|h\|^2,\\
+ e_1e_2e_3\Delta_0
+ &=abc(1-a-b-c)(1-a+b+c)(1+a-b+c)(1+a+b-c)>0.
+\end{align*}
+三点 $\rho=\Delta_0 e^{(i)}$ 均在边界，$e^{(i)}$ 为第 $i$ 个标准单位向量。如果 $g_j/h_j=g_k/h_k$，在第 $i$ 个点即有核向量与 $g$ 正交。故三比值互异。令 $g_i/h_i$ 为中间值。
+
+在另两个顶点间构造一条闭弧。取 $0\le t\le1$，记
+\[
+ u=t(1-t),\qquad B_t=(1-t)h_j^2+t h_k^2>0 .
+\]
+令 $L$ 是 $(L-\Delta_0)(B_t+uL)=h_i^2uL$ 的正根。对 $0<t<1$，二次式首项正、常数负，故正根唯一。对 $t=0,1$，方程为一次式，$L=\Delta_0$。由 $L-\Delta_0=h_i^2uL/(B_t+uL)$ 知所有正根都在 $[\Delta_0,\Delta_0+h_i^2]$ 内，任意收敛子列的极限仍解相应方程，因此唯一性给出连续性。
+
+置 $D_t=B_t+uL$，令 $\rho_i=\Delta_0-L,\ \rho_j=tL,\ \rho_k=(1-t)L$。取
+\[
+ n_i=1,\qquad n_j=-h_i h_j(1-t)/D_t,\qquad n_k=-h_i h_k t/D_t .
+\]
+直接得 $h^\top n=h_i uL/D_t$，从而 $(hh^\top+\diag\rho)n=0$。对任意向量 $v$，置 $w=v-v_i n$，则 $w_i=0$，且
+\[
+        v^\top A_-v=\rho_j w_j^2+\rho_k w_k^2+(h_j w_j+h_k w_k)^2 .
+\]
+右边非负，为零必有 $w_j=w_k=0$。即使在端点也有一项 $\rho_j,\rho_k$ 严格正，且两个 $h$ 均正。故整弧半正定且秩恰二，位于 $\partial\Omega$。
+
+在 $t=0,1$，$g^\top n$ 依次为 $g_i-h_i g_j/h_j$ 与 $g_i-h_i g_k/h_k$，由中间值的选择严格异号。连续性给出弧内的一个 $G=0$ 点，违反 (7)。这就证明了 (8)。
+
+\bfit{从此固定 $d_i>0$。} 由 (8) 作偶数次变号即可实现。至此没有要求其余两列在 Walsh 坐标下逐项为正。
+
+\newpage
+\ttl{5}{同一条割线的两端}
+在接触点 $z_*$ 处记 $E_i=z_i+d_i^2$，$v=A_-^{-1}g$。固定互异的 $i,j,k$，记
+\begin{equation}
+ \begin{aligned}
+ A&=E_i-(d_j+d_k)^2,& B&=E_i-(d_j-d_k)^2,\\
+ C&=(1-d_i)^2-E_i,& D&=(1+d_i)^2-E_i .
+ \end{aligned}                                                       \tag{9}
+\end{equation}
+本页和下两页的 $A,B,C,D$ 为随指标变化的标量。它们满足 $0<A<B,\ 0<C<D$。事实上 $WA_+W^\top$ 表示四个和为零的向量，长度为 $\one/2+Wd$。第 1 个与第 $i+1$ 个之和长度平方为 $E_i$。两者长度差为 $d_j+d_k$，另两个长度和为 $1-d_i$。完整矩阵正定保证任意两向量线性无关，故两边都是严格三角不等式。边界上相应的弱不等式仍成立。
+
+\bfit{割线引理。} 可取 $g$ 的整体符号，使 $v$ 各分量严格正。对三个指标分别有
+\begin{equation}
+             \boxed{\quad BD(v_j-v_k)^2<AC(v_j+v_k)^2 .\quad}       \tag{10}
+\end{equation}
+\hd{证明}
+在整个边界取 $H=\adj A_-$。以相应形状代入 $E_i,z_i$，有
+\[
+ H_{jk}=d_i(E_i-d_j^2-d_k^2)+d_jd_k(1-z_i)>0
+\]
+因为 $E_i\ge(d_j+d_k)^2$ 且 $1-z_i\ge2d_i$。故 $H=ww^\top$，可唯一选取 $w$ 各项正，且 $w_l=\sqrt{H_{ll}}$ 连续。由 (7)，$g^\top w$ 处处非零。$\Omega$ 是有内点的平面紧凸集，边界连通，故可整体选择符号使 $g^\top w>0$。若需要反号，这对应于后两列互换，保持同步缩小和 $\Gamma$。
+
+过 $z_*$ 取割线 $z(t)=z_*+t(e^{(j)}-e^{(k)})$，两端参数 $t_-<0<t_+$。沿线取 $H(t)=\adj A_-(z(t))$。其中 $H_{jj}$ 以斜率 $-E_i$ 下降，$H_{kk}$ 以 $E_i$ 上升，$H_{jk}$ 不变。两端 $H_{jj}H_{kk}=H_{jk}^2$，且两对角元之和相同，故两端的 $(w_j,w_k)$ 依次为 $(m,n)$ 和 $(n,m)$，这里 $m>n>0$。
+
+利用 $g=A_-(z_*)v$ 和端点核方程，在任一端有
+$0<w^\top g=-t(w_jv_j-w_kv_k)$。在 $t_-$ 和 $t_+$ 处分别代入，得到
+\[
+                  mv_j-nv_k>0,\qquad mv_k-nv_j>0 .
+\]
+反解可得 $v_j,v_k>0$。两式相乘再乘四，得
+$(m-n)^2(v_j+v_k)^2>(m+n)^2(v_j-v_k)^2$。
+另一方面，在割线任一端都有
+\[
+ (m-n)^2=H_{jj}+H_{kk}-2H_{jk}=AC,\qquad
+ (m+n)^2=H_{jj}+H_{kk}+2H_{jk}=BD .
+\]
+末两式见第 8 页。(10) 得证。第 10 至 11 页给出显式端点及另一份无根号证明。\hfill$\square$
+
+\newpage
+\ttl{6}{接触点给出的三个弱不等式和一个严格不等式}
+以下省略标记点 $z_*$，记
+\[
+ X=A_+-ff^\top,\quad Y=A_--gg^\top,\quad
+ r=A_+^{-1}f,\quad v=A_-^{-1}g.
+\]
+由 $P/F\ge1$，在整条椭圆上都有 $X,Y\succeq0$。矩阵关于 $z$ 仿射，故在闭椭圆盘内也成立。在 $z_*$ 两块的秩都是二，且
+\[
+ Xr=Yv=0,\quad r^\top f=v^\top g=1,\quad
+ \adj X=Prr^\top,\quad \adj Y=Pvv^\top .
+\]
+后两式可由秩一扣除公式求导得到。在形状平面，$\det X$ 在椭圆上非负且接触点取零，故其梯度与 $\nabla Q$ 平行。由第 3 页的严格正表论证，该梯度非零。沿 $\nabla Q$ 走正小步进入盘内，$\det X$ 的方向导数非负，故 $\nabla\det X=\theta\nabla Q$，$\theta>0$。由 $\det Y-\det X=Q$，取 $\alpha=\theta/(1+\theta)\in(0,1)$ 得
+\begin{equation}
+ \nabla\det X=\alpha\nabla\det Y,\quad s=\sqrt\alpha\,v,\quad
+                 r_i^2-s_i^2=\mu\quad(i=1,2,3).                    \tag{11}
+\end{equation}
+最后一式由对所有迹零对角变分求导得到。特别地，$s$ 也满足 (10)。
+
+\hd{三个坐标方向}
+令 $\ell_i=\alpha Y_{ii}-X_{ii}$。对椭圆上的位移 $\sum\nu_i=0$，$\Delta=\diag\nu$，展开行列式，用 (11) 消去一次项，得到
+\[
+ (1-\alpha)\det(X+\Delta)
+     =\det(X+\Delta)-\alpha\det(Y+\Delta)
+     =-\sum_{\rm cyc}\ell_i\nu_j\nu_k+(1-\alpha)\nu_1\nu_2\nu_3.
+\]
+令 $Q(z_*+tn)=t(L_n-tH_n)$，$H_n>0$ 对 $n\ne0$ 成立。若 $L_n\ne0$，第二交点对应 $t=L_n/H_n$。代入上式，除以 $t^2$ 再乘 $H_n$，得
+\[
+ -H_n\sum_{\rm cyc}\ell_i n_jn_k+(1-\alpha)L_n n_1 n_2 n_3\ge0 .
+\]
+这是方向上的连续多项式。由 $\nabla Q(z_*)\ne0$，$L_n\ne0$ 的方向稠密，故切向也成立。代入 $n_i=0,\ n_j=1,\ n_k=-1$ 得 $H_n\ell_i\ge0$，即
+\begin{equation}
+          \ell_i=f_i^2-(\sqrt\alpha\,g_i)^2-(1-\alpha)E_i\ge0.      \tag{12}
+\end{equation}
+
+\hd{径向不等式}
+把 $d$ 替换成 $td$。由 $\nabla Q\ne0$，在 $t=1$ 两侧有光滑形状曲线 $z(t)$，经过 $z_*$ 且满足 $Q_t(z(t))=0$。沿它取 $u(t)=\sqrt{P_t/F_t}$，用 (6) 得到可行曲线 $[td,u(t)b,u(t)c]$。设 $m=(u^2)'(1)$。由最近点正交性，
+\[
+ 0=\langle N,[d,0,0]\rangle-\Gamma u'(1)=\Gamma-\eta-\Gamma m/2,
+       \qquad m<2 .
+\]
+写 $L=\sum_{\rm cyc}d_i(r_jr_k+s_js_k)$，$T=(d^\top r)^2-(d^\top s)^2$。沿曲线对 (5) 两个零行列式求导，记 $D_z=\diag z'(1)$。除以 $P$，将第二个等式再乘 $\alpha$，得到
+\[
+ r^\top(D_z+2dd^\top+Z)r=m,\qquad s^\top(D_z+2dd^\top-Z)s=\alpha m .
+\]
+两式相减，形状项为 $\mu\sum z_i'=0$，其余给 $(1-\alpha)m=2T+2L$。又
+$1-\alpha=r^\top A_+r-s^\top A_-s=\mu+T+2L$。所以
+\begin{equation}
+             (1-\alpha)(m-2)=-2(\mu+L),\qquad \boxed{\mu+L>0}.        \tag{13}
+\end{equation}
+\newpage
+\ttl{7}{直接比较两核，完成反证}
+对任意互异的 $i,j,k$，定义
+\begin{equation}
+ \begin{aligned}
+ x&=\frac{E_i-d_j^2-d_k^2}{2d_jd_k}>1,\qquad
+ y=\frac{1-z_i}{2d_i}>1,\qquad \lambda=\frac{\ell_i}{4d_id_jd_k}\ge0,\\
+ R_0&=r_jr_k,\qquad S=s_js_k>0,\qquad T_0=s_j^2+s_k^2,\\
+ p_i&=R_0+S+y\mu,\qquad q_i=S-R_0+x\mu .
+ \end{aligned}                                                       \tag{14}
+\end{equation}
+这些量均依赖于 $i$。由于 $(A,B)=2d_jd_k(x-1,x+1)$，$(C,D)=2d_i(y-1,y+1)$，把 (10) 用在 $s$ 上，展开便是
+\begin{equation}
+                \mathcal G=2(xy+1)S-(x+y)T_0>0.                    \tag{15}
+\end{equation}
+由 $x>1$，$(xy+1)/(x+y)<x$，故 $T_0<2xS$。
+
+\hd{两个恒等式}
+由 (11)、(12) 展开可得下式，计算见第 8 页。
+\begin{equation}
+ \boxed{\begin{aligned}
+      p_iq_i&=-\mu\lambda,\\
+      (x^2-1)p_i+(y^2-1)q_i+(x+y)\lambda&=-\mathcal G.
+ \end{aligned}}                                                      \tag{16}
+\end{equation}
+第二式左侧的三个系数都严格正，右侧严格负。由于 $\lambda\ge0$，$p_i,q_i$ 不能同时非负。
+
+\hd{先证 $\mu<0$}
+若 $\mu\ge0$，在三个实数 $r_1,r_2,r_3$ 中总能选一对 $r_jr_k\ge0$。对该对有 $p_i>0$。另一方面，$R_0^2=(s_j^2+\mu)(s_k^2+\mu)$，故
+\[
+          (S+x\mu)^2-R_0^2=\mu(2xS-T_0)+\mu^2(x^2-1)\ge0 .
+\]
+因 $S+x\mu>0$，有 $S+x\mu\ge R_0$，即 $q_i\ge0$，矛盾。这一步包含 $\mu=0$，也允许 $r$ 有零坐标。
+
+\hd{逐项相加}
+现在 $\mu<0$，(16) 第一式给出 $p_iq_i\ge0$。若某个 $p_i>0$，则 $q_i\ge0$，仍然矛盾。因此 $p_i\le0$ 对每个 $i$ 成立。按正权 $d_i$ 求和，用 $\sum z_i=1$ 得
+\begin{equation}
+          0\ \ge\ \sum_i d_i p_i
+          =L+\frac{\mu}{2}\sum_i(1-z_i)=L+\mu .                    \tag{17}
+\end{equation}
+这与 (13) 的严格反向不等式冲突。于是按以上推导，缺口不存在，(1) 成立。\hfill$\square$
+
+\medskip
+\bfit{依赖关系。} 这一反证允许同一张表有多个实现，也允许接触点退化。真正使用全局性的两步是 (7) 和 (12)。第 9 页给出另一种核坐标下的检验，可独立复核本页的代数结论。
+
+\newpage
+\ttl{8}{割线与接触恒等式的展开}
+\hd{边界二阶余子式}
+置 $a=d_i,b=d_j,c=d_k$，$E=E_i$。当 $E$ 固定时，
+\[
+ \begin{aligned}
+  H_{jk}&=(ab-c)(ac-b)-E(bc-a),\\
+  H_{jj}+H_{kk}&=E(1-z_i+b^2+c^2)-(ab-c)^2-(ac-b)^2 .
+ \end{aligned}
+\]
+将第一式的两倍从第二式中减去，或加到第二式中，分别得到
+\[
+ \begin{aligned}
+ H_{jj}+H_{kk}-2H_{jk}
+   &=E\big[(1-a)^2-E+(b+c)^2\big]-(1-a)^2(b+c)^2=AC,\\
+ H_{jj}+H_{kk}+2H_{jk}
+   &=E\big[(1+a)^2-E+(b-c)^2\big]-(1+a)^2(b-c)^2=BD .
+ \end{aligned}
+\]
+这里 $A,B,C,D$ 由 (9) 定义。由此在 (10) 代入 $s$，有
+\[
+ AC(s_j+s_k)^2-BD(s_j-s_k)^2=8abc\,\mathcal G .
+\]
+
+\hd{接触差}
+把 $X_0=E-b^2-c^2=2bcx$ 与 $Y_0=1+a^2-E=2ay$ 代入 (12)。先用
+\[
+ \begin{aligned}
+ f_i &= E r_i+(ab+c)r_j+(ac+b)r_k,\\
+ \sqrt\alpha\,g_i &= E s_i+(ab-c)s_j+(ac-b)s_k,\\
+ 1-\alpha&=\mu+2L+(ar_i+br_j+cr_k)^2-(as_i+bs_j+cs_k)^2.
+ \end{aligned}
+\]
+前两式平方作差，再减去第三式乘 $E$。交叉项中含 $r_i$ 或 $s_i$ 的项全部抵消，以 $r_l^2=s_l^2+\mu$ 替换平方项，得
+\[
+ \ell_i=(4abc-X_0Y_0)\mu+4abcT_0
+         -2aX_0(R_0+S)+2bcY_0(R_0-S).
+\]
+故
+\[
+          \lambda=(1-xy)\mu+T_0-x(R_0+S)+y(R_0-S).
+\]
+将其代入，有
+\[
+ \begin{aligned}
+ p_iq_i+\mu\lambda
+     &=S^2-R_0^2+\mu T_0+\mu^2=0,\\
+ (x^2-1)p_i+(y^2-1)q_i+(x+y)\lambda
+     &=(x+y)T_0-2(xy+1)S .
+ \end{aligned}
+\]
+这就给出 (16)。所有等式均在实数上成立，没有对 $\mu$ 或 $r_l$ 作除法。
+
+\hd{为什么需要严格性}
+(15) 的严格正性来自两端都有 $G>0$，两端核的符号又由完整边界连通性统一。若只知道接触点处 $G>0$，无法据此确定两端的符号。相反，(12) 允许取等，故坐标割线与小椭圆相切不产生额外例外。
+
+\newpage
+\ttl{9}{附录　用倒数核坐标复核末步}
+这里从 (10) 至 (13) 重新推导矛盾。本页字母均为局部记号。
+\hd{非零核差}
+若 $\mu\ne0$，令 $x_i=r_i+s_i$，$\rho=-x_1x_2x_3/\mu$，$\xi_i=x_i/\rho$。由 $x_i(r_i-s_i)=\mu$，
+\[
+ r_i=\tfrac{\rho}{2}(\xi_i-\xi_j\xi_k),\qquad
+ s_i=\tfrac{\rho}{2}(\xi_i+\xi_j\xi_k).
+\]
+置 $P_i=B(\xi_j-\xi_k)^2,\ Q_i=A(\xi_j+\xi_k)^2,\ H_i=D(1-\xi_i)^2,\ K_i=C(1+\xi_i)^2$。由 $2(s_j\pm s_k)=\rho(\xi_j\pm\xi_k)(1\pm\xi_i)$，(10) 给 $P_i H_i<Q_i K_i$。另有
+\begin{equation}
+ 16\ell_i=\rho^2(P_i-Q_i)(H_i-K_i),\qquad
+ 8(\mu+L)=\rho^2\sum_{\rm cyc}\xi_j\xi_k(H_i-K_i).                   \tag{18}
+\end{equation}
+验证时，令 $\pi=\xi_1\xi_2\xi_3,\ u_i=d_i\xi_i,\ v_i'=d_i/\xi_i,\ K=\sum u_i,\ J'=\sum v_i'$。有
+\[
+ \mu=-\rho^2\pi,\quad T=\mu KJ',\quad 2L=-\mu(K+J'),\quad
+ 1-\alpha=\mu(1-K)(1-J').
+\]
+令 $\widehat g=\sqrt\alpha\,g$。直接将核代入 $f=A_+r$ 与 $\widehat g=A_-s$，得
+\[
+ \begin{aligned}
+ f_i+\widehat g_i&=\rho\xi_i(z_i+u_i-K+Kv_i'),\\
+ f_i-\widehat g_i&=\rho\xi_j\xi_k(J'-z_i-v_i'-J'u_i).
+ \end{aligned}
+\]
+令 $U=(K-u_i)(J'-v_i')-E_i$，$V=z_i-1+u_i+v_i'$。两括号的积加上
+$(1-K)(1-J')E_i$，利用 $E_i=z_i+u_iv_i'$ 展开即为 $UV$。由 (12) 得 $\ell_i=\rho^2\pi UV$。又 $P_i-Q_i=4\xi_j\xi_k U$，$H_i-K_i=4\xi_i V$，且 $\sum_i V=K+J'-2$，故 (18) 成立。
+
+由于四因子非负，$P_i H_i<Q_i K_i$ 和 $(P_i-Q_i)(H_i-K_i)\ge0$ 给出 $H_i\le K_i$。因 $D>C>0$，这迫使每个 $\xi_i>0$。于是 (18) 第二式给 $\mu+L\le0$，违反 (13)。
+
+\hd{零核差}
+若 $\mu=0$，可选 $j,k$ 并在代数式中必要时同时将 $r,f$ 反号，使 $r_j=s_j,\ r_k=s_k$。此时 $R_0=S$。由第 8 页的接触差展开，或直接代入 $r_i=\pm s_i$，均得
+\[
+      \ell_i=d_i\big[B(s_j-s_k)^2-A(s_j+s_k)^2\big]<0 .
+\]
+严格号来自 (10) 及 $0<C<D$，与 (12) 矛盾。
+
+\hd{核验说明}
+随稿 \texttt{boundary\_secants.py} 用 SymPy 展开 69 个标量等式，
+\texttt{BoundarySecants.lean} 与 \texttt{GeometryAudit.lean} 分别核验 18 与 23 个引理。后者涉及接触上界、边界符号、弧、割线和集合包含等。整体几何构造及各引理的衔接尚未完整形式化。本稿供独立审阅，未作优先权判断。
+\newpage
+\ttl{10}{独立引理　正核与割线两端的精确坐标}
+\hd{条件及结论}
+设 $d_i>0$，$\sum d_i<1$。在 $\sum z_i=1$ 的实平面上取对称矩阵 $M(z)$，其元素为
+\[
+ M_{ii}=E_i=z_i+d_i^2,\qquad M_{jk}=d_jd_k-d_i\quad(\{i,j,k\}=\{1,2,3\}).
+\]
+令 $\Omega=\{z:M(z)\succeq0\}$，$H(z)=\adj M(z)$。假设 $M(z_0)\succ0$，且同一个实向量 $g$ 满足 $G(z)=g^\top H(z)g>0$ 对所有 $z\in\partial\Omega$ 成立。置 $v=M(z_0)^{-1}g$。则 $v$ 的三个分量严格同号。对任一排列 $i,j,k$，取 $E=E_i(z_0)$，有
+\[
+\begin{gathered}
+ A=E-(d_j+d_k)^2,\quad B=E-(d_j-d_k)^2,\quad
+ C=(1-d_i)^2-E,\quad D=(1+d_i)^2-E,\\
+ \boxed{\,AC(v_j+v_k)^2-BD(v_j-v_k)^2>0\,}.
+\end{gathered}
+\]
+
+\hd{边界连通}
+$\Omega$ 凸且闭，由非负对角元及固定迹知有界。正定点为内点。奇异点沿从 $z_0$ 出发的射线再前进一步，在该点的核方向上二次型就为负，故是边界点。一般地，对任一有内点 $o$ 的平面紧凸集，每条从 $o$ 出发的射线恰有一个边界点。因为将 $o$ 附近的小球与末点插值，开段均为内点。方向收敛时，末点的每个收敛子列都落在极限射线及闭边界上，故极限唯一。由紧性，末点连续依赖方向。边界是单位圆的连续像，因而连通。
+
+\hd{核向量的符号}
+取 $W$ 的四行为 $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ 各除以二。$WMW^\top$ 是四个向量的 Gram 矩阵。直接代入，首行和第 $i+1$ 行对应的向量长度为 $(1-d_i\mp(d_j+d_k))/2$，它们之和的长度平方为 $E_i$。因此
+\[
+ (d_j+d_k)^2\le E_i\le(1-d_i)^2,\qquad
+ H_{jk}=d_i(E_i-d_j^2-d_k^2)+d_jd_k(1-z_i)>0 .
+\]
+两侧在正定点均严格，因为 $W$ 对应的两行独立。故 $A,B,C,D>0$。边界上 $H$ 半正定，以上严格正的非对角元使其秩恰为一。于是 $H=ww^\top$，其中 $w_l=\sqrt{H_{ll}}>0$ 连续。由 $G>0$ 及连通性，统一选择 $g$ 的整体符号使 $w^\top g>0$。
+
+\hd{割线参数}
+沿 $z(t)=z_0+t(e_j-e_k)$ 写 $M(t),H(t)$。置 $a=H_{jj}(0)$，$b=H_{kk}(0)$，$c=H_{jk}(0)>0$，$P=\det M(0)>0$。展开余子式与行列式得
+\[
+ \begin{gathered}
+ H_{jj}(t)=a-Et,\quad H_{kk}(t)=b+Et,\quad H_{jk}(t)=c,\\
+ ab-c^2=EP,\qquad \det M(t)=P+(a-b)t-Et^2 .
+ \end{gathered}
+\]
+割线的两个端点必奇异，一负一正，因而恰为该二次式的两个根
+\[
+ t_\pm=\frac{a-b\pm\sqrt{\Delta}}{2E},\qquad
+ \Delta=(a-b)^2+4EP=(a+b)^2-4c^2 .
+\]
+
+\newpage
+\ttl{11}{端点互换与不取平方根的第二种证明}
+\hd{第一种证明的收尾}
+令 $m,n>0$ 满足
+\[
+ m^2=\frac{a+b+\sqrt{\Delta}}2,\qquad
+ n^2=\frac{a+b-\sqrt{\Delta}}2 .
+\]
+由 $a,b,c>0$ 及 $0<\Delta<(a+b)^2$，有 $m>n>0,\ mn=c$。将 $t_\pm$ 直接代入 $H_{jj},H_{kk}$ 得
+\[
+\begin{array}{c|ccc|c}
+    & H_{jj} & H_{kk} & H_{jk} & (w_j,w_k)\\ \hline
+ t_-& m^2 & n^2 & mn & (m,n)\\
+ t_+& n^2 & m^2 & mn & (n,m)
+\end{array}
+\]
+这里 $w$ 的尺度由 $ww^\top=H$ 固定，不能在两端分别任意归一化。由 $M(t)w=0$ 和 $g=M(0)v$，在两端都有 $w^\top g=-t(w_jv_j-w_kv_k)>0$，即
+\[
+ mv_j-nv_k>0,\qquad mv_k-nv_j>0 .
+\]
+第一式乘 $m$ 加第二式乘 $n$ 得 $(m^2-n^2)v_j>0$，互换得 $v_k>0$。两式相乘再乘四给出
+\[
+  (m-n)^2(v_j+v_k)^2-(m+n)^2(v_j-v_k)^2>0 .
+\]
+为核对系数，写 $p=d_i,\ q=d_j,\ r=d_k$，则
+\[
+\begin{aligned}
+ a+b &= E(1-z_{0,i}+q^2+r^2)-(pq-r)^2-(pr-q)^2,\\
+ c &=(pq-r)(pr-q)-E(qr-p),\\
+ a+b-2c &= [E-(q+r)^2][(1-p)^2-E]=AC,\\
+ a+b+2c &= [E-(q-r)^2][(1+p)^2-E]=BD .
+\end{aligned}
+\]
+由 $m^2+n^2=a+b$、$mn=c$ 即得断言。\hfill$\square$
+
+\hd{第二种证明}
+也可直接使用伴随矩阵的一行。对整个边界置 $h(z)=(H(z)g)_j$。因 $H$ 秩一且半正定，有
+\[
+ h(z)^2=H_{jj}(z)G(z)>0 .
+\]
+边界连通即得 $h(t_-)h(t_+)>0$。在两端 $H(t)M(t)=0$，故
+\[
+ h(t)=-t\big[(a-Et)v_j-cv_k\big] .
+\]
+记 $U=a-Et_-,\ V=a-Et_+$。用根的和与积得 $U+V=a+b$、$UV=c^2$。直接相乘即有
+\[
+\begin{aligned}
+ 4h(t_-)h(t_+)
+ &=4(-t_-)t_+c\,[ (a+b)v_jv_k-c(v_j^2+v_k^2)]\\
+ &=(-t_-)t_+c\,[AC(v_j+v_k)^2-BD(v_j-v_k)^2] .
+\end{aligned}
+\]
+因 $(-t_-)t_+c>0$，括号严格为正。又 $BD>AC>0$，所以 $(v_j+v_k)^2>(v_j-v_k)^2$，即 $v_jv_k>0$。遍历三对即得同号，无需沿边界选取核向量。\hfill$\square$
+\newpage
+\ttl{12}{另证式 (11) 与 (12)　两块半正定域的包含}
+这里沿用第 3 页的取向和第 6 页的核记号。以下只用 $Q$ 在 $\partial K_u$ 上的严格负号及 $\nabla Q(z_*)\ne0$，不使用 $P/F$ 在整条椭圆上的最小性。
+
+\hd{包含引理}
+对充分接近 1 的 $u<1$，设
+\[
+ \mathcal X_u=\{z:X_u(z)\succeq0\},\qquad
+ \mathcal Y_u=\{z:Y_u(z)\succeq0\}.
+\]
+则在同一取向下
+\[
+             K_u=\mathcal Y_u\subseteq\mathcal X_u,\qquad
+             \mathcal Y_1\subseteq\mathcal X_1 .                      \tag{19}
+\]
+事实上，$\det Y_u-\det X_u=u^2 Q<0$ 在 $\partial K_u$ 上成立，故在那里奇异的一定是 $Y_u$。若有 $y\in\mathcal Y_u\setminus\mathcal X_u$，从 $z_*$ 到 $y$ 的线段在到达 $y$ 以前先遇到 $\partial K_u$。该处 $Y_u$ 是正定矩阵与半正定矩阵的严格凸组合，矛盾。最后，对 $y\in\mathcal Y_1$ 有 $Y_u(y)=Y_1(y)+(1-u^2)gg^\top\succeq0$，由包含性及闭性令 $u\uparrow1$ 即可。
+
+\hd{法向比例}
+记 $D_X=\det X_1,\ D_Y=\det Y_1$。在 $z_*$ 两块的秩均为二，附近各有两个严格正的特征值，故半正定性由行列式非负刻画。两个梯度均非零，可对两对列分别用第 3 页的严格正表论证。由 (19)，$D_X$ 在 $D_Y=0$ 的局部光滑曲线上取极小值零，且沿 $\nabla D_Y$ 的方向导数非负。所以 $\nabla D_X=\alpha\nabla D_Y$，$\alpha>0$。
+
+若 $\alpha>1$，选取形状平面内的方向 $w$ 使 $\nabla D_Y\cdot w=-(1+\alpha)P$。令 $z=z_*+\varepsilon w$、$u^2=1-2\alpha\varepsilon$，此处 $P=P(z_*)>0$。由 $F(z_*)=G(z_*)=P$，有
+\[
+ \det Y_u(z)=\varepsilon P(\alpha-1)+O(\varepsilon^2),\qquad
+ \det X_u(z)=\varepsilon P\alpha(1-\alpha)+O(\varepsilon^2).
+\]
+对充分小的 $\varepsilon>0$ 这违反 (19)。$\alpha=1$ 又违反 $\nabla Q\ne0$，故 $0<\alpha<1$。用 $\adj X=Prr^\top,\ \adj Y=Pvv^\top$ 即得 (11)。
+
+\hd{坐标割线与切向}
+令 $n=e_j-e_k$。因 $\ker Y=\R v$ 且 $v$ 各分量非零，$Y_{ii}>0$。沿 $z_*+tn$ 对 $Y_{ii}$ 取 Schur 补，得到
+\[
+ \begin{pmatrix} a+t & c\\ c & b-t\end{pmatrix}.
+\]
+在 $t=0$ 此矩阵半正定且奇异。在 $t=b-a$ 互换两行再互换两列，仍半正定且奇异。若 $b\ne a$，代入该端点，由 (19) 和 (11) 得
+\[
+ 0\le D_X(z_*+tn)-\alpha D_Y(z_*+tn)
+       =t^2(\alpha Y_{ii}-X_{ii}).
+\]
+若 $b=a$，则 $D_Y(z_*+tn)=-Y_{ii}t^2$，方向 $n$ 为切向。在局部曲线 $D_Y=0$ 上取位移 $\nu=tn+O(t^2)$。因差式 $D_X-\alpha D_Y$ 的常数项及一次项均为零，在曲线上此差为 $t^2(\alpha Y_{ii}-X_{ii})+O(t^3)\ge0$。除以 $t^2$ 取极限，同样得到 (12)。\hfill$\square$
+\end{document}

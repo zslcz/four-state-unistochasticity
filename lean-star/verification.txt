@@ -1,0 +1,179 @@
+Order-four unistochastic star-shapedness | Local verification | 2026-12-15
+Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
+Lean commit: df668f00e6c08cb63661aacc43d0e83388e2c60d
+Mathlib v4.8.0, precompiled external dependencies.
+Source bundle only. The local cache is not part of this archive.
+
+1. Modular check
+In a separate project output directory, each proof module was compiled in
+dependency order from its source with lean -j 3 -o <module.olean> <module.lean>.
+LEAN_PATH contained this output directory and Mathlib plus its packages.
+No earlier project's build directory was included. lakefile.lean was also
+typechecked. No network download or Lake build was used for this record.
+44 proof modules, including Star4 and Audit. 0 errors. 0 warnings.
+113 printed axiom reports, counting repeated checks.
+Every reported set was exactly {propext, Classical.choice, Quot.sound}.
+
+2. Single-file source check
+lean --trust=0 -j3 -o <temporary-output> standalone/FourStateStar.lean
+LEAN_PATH contained only Mathlib and its packages. No project .olean imported.
+4736 lines, 20 Mathlib imports. Exit 0. No errors or warnings.
+The axiom-report names, counts and sets match the modular build.
+SHA256 of standalone/FourStateStar.lean:
+a2071feb69b1cc06f2f8b46634d633c48449884b4049b9156f09794d5f33ec70
+
+3. Kernel replay of project declarations
+lean -j3 --run Replay.lean
+Local modules: 44. Safe non-partial declarations: 738.
+Omitted unsafe/partial declarations: 263. Local safe axioms: 0.
+External imports only. Kernel trust level: 0.
+Replayed theorem: four_by_four_star
+Replayed theorem: star_matrix_four
+Replayed theorem: Star4.feasible_star
+
+Replay excludes unsafe/partial compiler declarations before submitting
+the local safe declarations. Every submitted name was checked to be absent
+from the base and present after replay. External dependencies are imported.
+This uses the same Lean kernel, not a second implementation of type theory.
+
+4. Exact compiler output for Audit.lean
+four_by_four_star (U : Fin 4 → Fin 4 → ℂ)
+  (hu : ∀ (j k : Fin 4), ∑ i : Fin 4, U i j * (starRingEnd ℂ) (U i k) = if j = k then 1 else 0) (t : ℝ) (ht : 0 ≤ t)
+  (ht' : t ≤ 1) :
+  ∃ V,
+    (∀ (j k : Fin 4), ∑ i : Fin 4, V i j * (starRingEnd ℂ) (V i k) = if j = k then 1 else 0) ∧
+      ∀ (i j : Fin 4), Complex.normSq (V i j) = (1 - t) / 4 + t * Complex.normSq (U i j)
+'four_by_four_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+star_matrix_four (U : Matrix (Fin 4) (Fin 4) ℂ) (hU : Uᴴ * U = 1) (t : ℝ) (ht : t ∈ Set.Icc 0 1) :
+  ∃ V, Vᴴ * V = 1 ∧ V * Vᴴ = 1 ∧ ∀ (i j : Fin 4), ‖V i j‖ ^ 2 = (1 - t) / 4 + t * ‖U i j‖ ^ 2
+'star_matrix_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.feasible_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+5. Full compiler output from the single-file proof
+'Star4.target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Ortho.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.compact_feasible' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Star4.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Body.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.touching_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.ball_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.normal_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.same_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.forbidden_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.outside_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.no_zero_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.arc_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.median_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.cut_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.endpoint_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.secant_on_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.transverse_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.tangent_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.outside_on_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.arc_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.row_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.positive_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.nested_domain' depends on axioms: [Classical.choice, propext, Quot.sound]
+'GeometryAudit.nested_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.schur_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometryAudit.nested_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Cut.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Cut.with_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.sylvester' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.PSD.pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.PSD.det_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.det_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.block_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.interior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.equal_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.make_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.common_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.shape_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.gram_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.lift_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.shared_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.first_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.realize_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Contact.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Contact.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.positive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.failure_iff_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.failure_iff_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Marked.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.realization_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Marked.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.from_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.endpoint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.two_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.one_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.zero_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.radial_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.oriented_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.negative_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.exceptional_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.contact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.slope_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.unscaled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.diagonal_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.square_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.pair_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.one_nonnegative_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundarySecants.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Spec.cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Spec.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.three_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.impossible_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Witness.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.oriented_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Oriented.secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.Kernel.adj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.Kernel.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.Jet.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.normal_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Oriented.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.Model.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Oriented.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Sym.Model.weak_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.positive_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.scaled_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.contact_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.radial_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.Oriented.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.unistochastic_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.feasible_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+four_by_four_star (U : Fin 4 → Fin 4 → ℂ)
+  (hu : ∀ (j k : Fin 4), ∑ i : Fin 4, U i j * (starRingEnd ℂ) (U i k) = if j = k then 1 else 0) (t : ℝ) (ht : 0 ≤ t)
+  (ht' : t ≤ 1) :
+  ∃ V,
+    (∀ (j k : Fin 4), ∑ i : Fin 4, V i j * (starRingEnd ℂ) (V i k) = if j = k then 1 else 0) ∧
+      ∀ (i j : Fin 4), Complex.normSq (V i j) = (1 - t) / 4 + t * Complex.normSq (U i j)
+'four_by_four_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+four_by_four_star (U : Fin 4 → Fin 4 → ℂ)
+  (hu : ∀ (j k : Fin 4), ∑ i : Fin 4, U i j * (starRingEnd ℂ) (U i k) = if j = k then 1 else 0) (t : ℝ) (ht : 0 ≤ t)
+  (ht' : t ≤ 1) :
+  ∃ V,
+    (∀ (j k : Fin 4), ∑ i : Fin 4, V i j * (starRingEnd ℂ) (V i k) = if j = k then 1 else 0) ∧
+      ∀ (i j : Fin 4), Complex.normSq (V i j) = (1 - t) / 4 + t * Complex.normSq (U i j)
+'four_by_four_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+star_matrix_four (U : Matrix (Fin 4) (Fin 4) ℂ) (hU : Uᴴ * U = 1) (t : ℝ) (ht : t ∈ Set.Icc 0 1) :
+  ∃ V, Vᴴ * V = 1 ∧ V * Vᴴ = 1 ∧ ∀ (i j : Fin 4), ‖V i j‖ ^ 2 = (1 - t) / 4 + t * ‖U i j‖ ^ 2
+'star_matrix_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Star4.feasible_star' depends on axioms: [propext, Classical.choice, Quot.sound]
