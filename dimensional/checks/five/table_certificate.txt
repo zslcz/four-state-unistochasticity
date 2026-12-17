@@ -1,0 +1,8 @@
+python -B -X utf8 table_certificate.py
+An exact unitary realizes B. C is the prescribed mixture. Both tables are positive.
+Q13: error divided by u < 6001 / 10^9
+Q15: error divided by u < 6001 / 10^9
+Q34: error divided by u < 9001 / 10^9
+Q35: error divided by u < 9001 / 10^9
+Q12: error divided by u < 1 / 10^9
+All five bounds force the incompatible phase constraints in Section 4.

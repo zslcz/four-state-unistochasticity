@@ -1,0 +1,5 @@
+python -B -X utf8 exact_checks.py
+Rank-one radius: both branches and endpoint identities verified.
+Mixing: symbolic sign factors and the rational example verified.
+Block inequality: matrix transport identity verified.
+All checks passed. Symbolic equalities only. SymPy 1.14.0

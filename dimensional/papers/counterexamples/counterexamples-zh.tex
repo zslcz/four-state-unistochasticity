@@ -1,0 +1,268 @@
+\documentclass[UTF8,fontset=fandol,12pt,a4paper]{ctexart}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=16pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,fancyhdr,xcolor}
+\usepackage{newtxtext,newtxmath}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{142E43}\definecolor{teal}{HTML}{00685F}\definecolor{quiet}{HTML}{425D70}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\U}{\mathcal U}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\quad}
+\newcommand{\leaf}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{s#1}\noindent{\Large\bfseries\color{navy}#1\quad #2\par}\medskip}
+\newcommand{\audit}[1]{\par\vfill\noindent\textcolor{teal}{\rule{\linewidth}{.5pt}}\par\nobreak\noindent{\small\color{quiet}\textsf{Lean 4}\ \ $\cdot$\quad\texttt{#1}}\par}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}{高阶酉随机矩阵的星形反例}
+\newcommand{\ttl}{五阶及以上酉随机矩阵的星形反例}
+\fancyhead[R]{\small\color{quiet}相位约束与循环对称性}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={zslcz},pdftitle={\ttl}}
+\fancyhead[L]{\small\color{quiet}\running}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.4em}\setlength{\parskip}{3pt plus .5pt}
+\setlength{\emergencystretch}{2.5em}\raggedbottom
+\begin{document}
+\pdfbookmark[0]{\ttl}{main}
+\pdfbookmark[1]{1. \running}{s1}
+\begin{center}
+{\LARGE\bfseries\color{navy}\ttl\par}\medskip
+{\large 五个指标上的局部障碍与九阶循环构造\par}
+\medskip zslcz\quad $\cdot$ \quad 2026 年 12 月 18 日\quad $\cdot$ \quad 预印本
+\end{center}
+\tagline{摘要}一张由酉矩阵实现的转移概率表，掺入任意微小的均匀噪声后，有可能失去全部酉实现。本文在每个 $n\ge5$ 的阶数给出这种构造。第二个构造保留循环对称性，适用于九的所有正整数倍。两个循环酉矩阵产生的概率表相乘后，即使允许任意酉矩阵，也无法实现所得的表。两个构造都从正反向转移概率之差的恒等式出发。主要结论已用 Lean 形式化。
+\[
+ \Phi(U)_{ij}=|U_{ij}|^2,\qquad \U_n=\Phi(U(n)),\qquad
+ J_n=\mathbf1\mathbf1^\top/n,\qquad C_\lambda=(1-\lambda)B+\lambda J_n .
+\]
+\tagline{1\quad 记号}其中 $\mathbf1$ 是全一列向量。若集合内一点与集合中每一点之间的整条线段都在集合内，称其为星心。四阶配套论文的参数是原表 $B$ 的权重，两文的换算为 $t=1-\lambda$。
+\tagline{定理 1}对每个 $n\ge5$，$\U_n$ 没有星心。具体地，第 4 节构造 $B\in\U_n$ 及 $0<\lambda<1$，使 $C_\lambda\notin\U_n$。当 $n=9m$、$m\ge1$ 时，第 5、6 节另给出一个 $B$ 具有循环酉实现的反例。两种构造都满足 $C_\lambda=BD$，其中 $D=(1-\lambda)I+\lambda J_n\in\U_n$，且 $D$ 有循环酉实现。
+\tagline{参数}取 $0<h\le u^2$、$u>0$、$\lambda=nh^2u^2$。末栏给出两族各一个精确实例，均取 $h=u^2$。
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cccc@{}}\toprule
+阶数 & $u$ 上界 & $n^2u$ 上界 & 实例 $(n,u,\lambda)$\\
+\midrule
+$n\ge5$ & $10^{-6}$ & $1/20000$ & $(5,10^{-6},5\cdot10^{-36})$\\
+$n=9m$ & $10^{-8}$ & $1/200000$ & $(9,10^{-10},9\cdot10^{-60})$\\
+\bottomrule\end{tabular}\end{center}
+两个上界须同时满足。固定 $n$ 后可以让 $u$ 任意小，此时反例趋于置换点。固定一个允许的 $h$，改变 $u$ 不改变原表 $B$。只要 $\sqrt h$ 严格小于允许的 $u$ 上界，就能在同一条射线上排除一整段。
+\tagline{证明路线}先对任意酉实现提取必要的相位约束，再分别用五个等式或九个符号导出矛盾。置换点处的独立论证排除其他星心。第 8 节列出进一步推论及验证范围。
+\audit{Gap.failure\_ge\_five\quad Gap.no\_center\_ge\_five\quad Gap.circular\_multiples}
+\leaf{2}{任意酉实现必须满足什么条件}
+设 $H=H^*$ 的对角线为零，各元素模长为零或一。两个构造统一取
+\begin{equation}
+ A=I-\ii h H/2,\qquad U=A^{-1}A^*,\qquad B=\Phi(U),\qquad M=A^{-1}H .
+\end{equation}
+记 $\norm{X}_\infty=\max_{ij}|X_{ij}|$。由于 $nh\le nu^2\le u\le10^{-6}$，任意 $x\in\ker A$ 满足 $\max_i|x_i|\le(nh/2)\max_i|x_i|$，故 $A$ 可逆。由 $A$ 与 $A^*$ 交换可知 $U$ 酉。利用 $U=I+\ii h M$ 及 $M=H+(\ii h/2)HM$ 得
+\[
+ \norm M_\infty\le (1-nh/2)^{-1}\le2,\qquad
+ \norm{M-H}_\infty\le nh,\qquad \norm M_\infty\le 1+nh.
+\]
+\tagline{一个精确恒等式}对任意复矩阵 $X$，定义沿有向三角形取积、再取虚部的实数和
+\[
+ q_{ij}(X)=\sum_k\im(X_{ij}X_{jk}\overline{X_{ik}}).
+\]
+若 $I+\ii hX$ 酉，将其与伴随矩阵相乘得 $X-X^*=\ii hXX^*$。令 $Y=XX^*$。对 $\overline{X_{ji}}=X_{ij}-\ii hY_{ij}$ 取模方，并用 $\im(X_{ij}\overline{Y_{ij}})=q_{ij}(X)$，得到
+\begin{equation}
+ |X_{ij}|^2-|X_{ji}|^2=2h q_{ij}(X)-h^2|Y_{ij}|^2 .
+\end{equation}
+\tagline{未知实现}假设存在酉矩阵 $V$ 满足 $\Phi(V)=C_\lambda$。逐行乘上相位因子，使对角元均为非负实数，全部概率保持不变。将所得酉矩阵写成 $I+\ii hL$。当 $i\ne j$ 时，
+\begin{equation}
+ |L_{ij}|^2=(1-\lambda)|M_{ij}|^2+u^2\le (1+nh)^2+u^2\le4 .
+\end{equation}
+利用行归一化，$h|L_{ii}|=1-|V_{ii}|\le1-|V_{ii}|^2\le4nh^2$，故 $\norm L_\infty\le2$。每个可能的实现都单独服从此界，无需为它们选取连续或可微的参数化。
+\tagline{比较}在两个方向上将式 (3) 相减，消去 $u^2$，再用两次式 (2)。令 $R=|(MM^*)_{ij}|^2$，$S=|(LL^*)_{ij}|^2$，得到
+\[
+ 2(q_{ij}(L)-q_{ij}(M))=hS-(1-\lambda)hR-2\lambda q_{ij}(M).
+\]
+这里 $R,S\le16n^2$。又有 $|q_{ij}(M)|\le 8n$，$\lambda\le nh$，$h\le u^2$。因此
+\begin{equation}
+ |q_{ij}(L)-q_{ij}(M)|\le24 n^2u^2 \qquad (i\ne j).
+\end{equation}
+\audit{Gap.src\quad Gap.ident\quad Gap.dephase\quad Gap.candidates\quad Gap.qclose}
+
+\leaf{3}{保留额外通道影响的分块估计}
+选出含 $k$ 个指标的集合 $S$，其中 $k=5$ 或 $9$。要求 $i\in S$、$j\notin S$ 时 $H_{ij}=0$。记 $H_S$ 为对应主块。下面证明，任意假想实现都给出一个零对角的 $k\times k$ 厄米矩阵 $G$。对所有不同的 $i,j\in S$，它满足
+\begin{equation}
+ |G_{ij}|=\begin{cases}1,& |H_{ij}|=1,\\ u,&H_{ij}=0,\end{cases}
+ \qquad |q_{ij}(G)-q_{ij}(H_S)|\le 200n^2u^2 .
+\end{equation}
+\tagline{调整模长}令 $d=nu^2$。由 $nh\le d$、$\lambda=nh^2u^2\le u^2$ 以及式 (3)，分两种情形。
+\begin{align*}
+ |H_{ij}|=1:\quad &\big||L_{ij}|-1\big|\le\big||L_{ij}|^2-1\big|
+ \le 3nh+4\lambda+u^2\le8d,\\
+ H_{ij}=0:\quad & u\le |L_{ij}|\le\sqrt{u^2+(nh)^2}\le u+d .
+\end{align*}
+第一行用到 $\big||M_{ij}|^2-1\big|\le(1+|M_{ij}|)nh$。在主块上三角保留 $L$ 的相位，并把模长改成式 (5) 的指定值。下三角取共轭。因为 $|L_{ij}-\overline{L_{ji}}|\le4nh$ 且 $|L_{ii}|\le4nh$，得到 $\norm{G-L_S}_\infty\le12d$。
+\tagline{缺项的贡献}两个 $a\times a$ 矩阵的元素模长至多为二，逐项之差的模长至多为 $b$，则每个 $q_{ij}$ 的变化至多为 $12ab$。这是因为逐个替换因子时，每个三角积的总变化至多为 $3\cdot 2^2 b$。此外，当 $i\in S$、$\ell\notin S$ 时，$|L_{i\ell}|\le u+d\le2u$。删去的每个 $L$ 三角积至多贡献 $8u^2$，而删去的 $H$ 三角积全部为零。结合式 (4) 得到式 (5) 的估计
+\[
+ \abs{q_{ij}(G)-q_{ij}(H_S)}
+ \le 144k nu^2+8nu^2+24n^2u^2+12n^2h\le200 n^2u^2 .
+\]
+\tagline{两档精度}第一页两个参数范围分别使误差至多为 $u/100$ 和 $u/1000$。这是三角积之和的绝对误差。遇到模长为 $u$ 的弱边时，即使将等式除以 $u$，仍能提取有效信息。
+\par 分块假设只施加在 $H$ 上。候选矩阵 $V$ 在主块外可以具有任意相位。仅在小阶构造旁拼接单位块，还不足以排除额外通道重新实现目标表的可能。这里对删去的三角积逐项估计，才使升阶成立。
+\audit{Gap.len\quad Gap.outside\quad Gap.Model\quad Gap.bridge\quad Gap.excluded}
+\leaf{4}{从五阶开始，五个指标已经足够}
+在 $H$ 的前五个指标上放入下列主块，其他元素全部取零。
+\[
+ H_5=\begin{pmatrix}
+ 0&0&1&1&1\\0&0&1&\ii&1\\1&1&0&\ii&\ii\\
+ 1&-\ii&-\ii&0&\ii\\1&1&-\ii&-\ii&0
+ \end{pmatrix}.
+\]
+假设式 (5) 成立。把 $G_{ij}$ 改为 $\alpha_i G_{ij}\overline{\alpha_j}$，其中 $|\alpha_i|=1$，不改变任何三角积。边 $13,14,15,23$ 构成生成树，因此可以从顶点 1 开始逐个选择相位，将这四项都化为 1。记
+\[
+ (G_{12},G_{24},G_{25},G_{34},G_{35},G_{45})=(uz,b,c,x,y,w),\qquad
+ |z|=|b|=|c|=|x|=|y|=|w|=1.
+\]
+以下用 $\simeq$ 表示绝对误差至多为 $u/100$。展开 $q(G)$ 的五个指定分量得到
+\begin{equation}
+\begin{aligned}
+ 13:\quad &\im(x+y)-u\im z &&\simeq 2,\\
+ 15:\quad &-\im(y+w)-u\im(zc)&&\simeq -2,\\
+ 34:\quad &\im\big[x(1+\bar b+w\bar y)\big]&&\simeq 2,\\
+ 35:\quad &\im\big[y(1+\bar c+\bar w\bar x)\big]&&\simeq 1,\\
+ 12:\quad &u\im\big[z(1+b+c)\big]&&\simeq 0 .
+\end{aligned}
+\end{equation}
+\tagline{逼近极值}前两式迫使 $\im z\le .01$ 且 $\im(zc)\ge-.01$。对 $v=x,y,w$ 都有 $1-\im v\le1.01u$。由 $|v-\ii|^2=2(1-\im v)$ 及 $u\le10^{-6}$ 得 $|v-\ii|\le .002$。
+\tagline{实部限制}在第三、四式中把 $x,y,w$ 换成 $\ii$，左端分别变成 $2+\re b$ 与 $\re c$。逐个替换因子可知每式的改变量至多为 $5\cdot .002$。于是 $|\re b|\le .02$，$\re c\ge .98$，从而 $|\im b|\ge .99$ 且 $|c-1|\le .2$。
+\tagline{弱边矛盾}由 $|zc-z|\le.2$ 和 $\im z,\im(zc)$ 的界得 $|\im z|\le.21$，进而 $|\re z|\ge.97$。因此
+\[
+ \abs{\im[z(1+b+c)]}
+ \ge |\re z|\,|\im b|-3|\im z|-|c-1|
+ \ge .97\cdot .99-3\cdot .21-.2=.1303 .
+\]
+而式 (6) 最后一行给出同一量的上界 $.01$，矛盾。定理 1 对所有 $n\ge5$ 的一般反例得证。
+\audit{Gap.H5\quad Gap.five\_absurd\quad Gap.no5\quad Gap.high\_family\quad Gap.example5}
+
+\leaf{5}{保留循环对称性的另一种障碍}
+取 $n=9m$。所有指标模 $n$。对每一行 $j$，令 $H_{j,j+dm}$ 按 $d=0,\ldots,8$ 依次取值
+\[
+ \boxed{(0,\ 1,\ -\ii,\ -1,\ 0,\ 0,\ -1,\ \ii,\ 1)} .
+\]
+其他元素均为零。行列同时循环平移不改变 $H$，因而也不改变式 (1) 的 $U$。指标集 $\{0,m,\ldots,8m\}$ 满足第 3 节的分块假设。用 $\mathbb Z/9\mathbb Z$ 给该块编号。对式 (5) 中未施加循环对称性的 $G$，记
+\[
+ (G_{j,j+1},G_{j,j+2},G_{j,j+3},G_{j,j+4})=(X_j,Y_j,Z_j,u W_j)
+\]
+其中四个变量的模长均为一。下表每个符号代表对应乘积的虚部，指标均模九。
+\[
+\begin{array}{cl@{\qquad}cl}
+ a_j& X_jX_{j+1}\overline Y_j & c_j&Z_j Z_{j+3}Z_{j+6}\\
+ b_j& X_jY_{j+1}\overline Z_j & b'_j&Y_jX_{j+2}\overline Z_j\\
+ d_j& X_jZ_{j+1}\overline W_j & d'_j&Z_jX_{j+3}\overline W_j\\
+ e_j& Y_jY_{j+2}\overline W_j & g_j&X_jW_{j+1}W_{j+5}\\
+ f_j& W_j Y_{j+4} Z_{j+6} & f'_j&W_jZ_{j+4}Y_{j+7}
+\end{array}
+\]
+令 $Q_r(j)=q_{j,j+r}(G)$。将每行七个非平凡的三角积展开得到
+\begin{equation}
+\begin{aligned}
+ Q_1(j)&=a_j+a_{j-1}+b_j+b'_{j-2}+u(d_j+d'_{j-3})+u^2 g_j,\\
+ Q_2(j)&=-a_j+b'_j+b_{j-1}+u(e_j+e_{j-2}+f_{j-4}+f'_{j+2}),\\
+ Q_3(j)&=-b_j-b'_j+c_j+u(d'_j+d_{j-1}+f_{j+3}+f'_{j-4}),\\
+ Q_4(j)&=u(-d_j-d'_j-e_j+f_j+f'_j)+u^2(g_{j-1}+g_{j+4}).
+\end{aligned}
+\end{equation}
+模板对应 $u=0$、$X_j=1$、$Y_j=-\ii$、$Z_j=-1$，得到 $(4,1,-2,0)$。由式 (5)，$Q$ 的每个分量与目标值相差至多 $\eps u$，其中 $\eps=10^{-3}$。记 $\avg{v}=\frac19\sum_j v_j$。对式 (7) 求平均，移位不影响求和，得到
+\begin{align*}
+ \avg{Q_1}&=2\avg a+\avg b+\avg{b'}+u\avg{d+d'}+u^2\avg g,\\
+ \avg{Q_1-Q_2+Q_4}&=3\avg a-3u\avg e+3u^2\avg g .
+\end{align*}
+上表每项都在 $[-1,1]$ 内。将左侧分别用下界估计，推出
+\begin{equation}
+ \avg{d+d'}\ge-\eps-u,\qquad \avg e\le\eps+u .
+\end{equation}
+\audit{Gap.H9\quad Gap.Arc.alg1--alg4\quad Gap.Arc.mean1\quad Gap.Arc.mean2}
+\leaf{6}{九个符号无法平衡}
+由式 (7) 第一行，$a_j,b_j,b'_j$ 各自至少为 $1-3u$。事实上，不含 $u$ 的四项之和至少为 $4-\eps u-2u-u^2$，且每项至多为一。第三行于是给出 $|c_j|\le11u$。对单位复数 $x,y$ 有
+\[
+ |y+\ii x|^2=2(1-\im(x\bar y)).
+\]
+先对 $a_j$，再对 $b_j$ 使用此式。因 $\sqrt{6u}\le\eps$，得到
+\[
+ |Y_j+\ii X_jX_{j+1}|\le\eps,\qquad
+ |Z_j+ X_jX_{j+1}X_{j+2}|\le2\eps .
+\]
+引入两个单位相位及其虚部
+\[
+ T_j=-\overline W_j\prod_{\ell=0}^3 X_{j+\ell},\qquad
+ K_j=\ii W_j\prod_{\ell=4}^8 X_{j+\ell},\qquad
+ s_j=\im T_j,\quad t_j=\im K_j .
+\]
+在乘积表中替换 $Y,Z$ 时，各因子的误差直接相加给出上界，故
+\begin{align*}
+ |d_j-s_j|,\ |d'_j-s_j|,\ |e_j-s_j|&\le2\eps,\\
+ |f_j-t_j|,\ |f'_j-t_j|&\le3\eps .
+\end{align*}
+利用 $c_j$ 中的三个 $Z$ 项得 $|c_j-\im(-\prod X_\ell)|\le6\eps$。又因 $T_j K_j=-\ii\prod X_\ell$，故 $|\re(T_jK_j)|\le 11u+6\eps\le7\eps$。将式 (7) 第四行除以 $u$ 得 $|3s_j-2t_j|\le \eps+12\eps+2u\le14\eps$。
+\tagline{远离零点}暂省下标 $j$，写 $T=r+\ii s$、$K=p+\ii t$。由两者模长为一得
+\begin{align*}
+ |1-s^2-t^2|&=|(rp-st)(rp+st)|\le .014,\\
+ |9s^2-4t^2|&=|(3s-2t)(3s+2t)|\le .070.
+\end{align*}
+所以 $|13s^2-4|\le .126$，特别地，每个位置都满足 $.52\le|s_j|\le .58$。另一方面，式 (8) 给出
+\[
+ -(\eps+u)/2-2\eps\le\avg s\le\eps+u+2\eps,\qquad
+ \abs{\sum_j s_j}\le .04 .
+\]
+将每个 $s_j$ 就近取为 $\pm.55$ 之一。九是奇数，取整后的和的绝对值至少为 $.55$。取整总误差不超过 $9\cdot .03$，故原来和的绝对值至少为 $.28$，矛盾。这样便排除了全部酉实现，循环反例得证。
+\audit{Gap.Arc.align\quad Gap.Arc.spaced\quad Gap.Arc.odd9\quad Gap.no9\quad Gap.example9}
+
+\leaf{7}{星心与矩阵乘法}
+\tagline{星心的刚性}设 $n\ge3$，并假设 $C$ 是星心。对任意置换 $p$，将从相应置换矩阵到 $C$ 的线段左乘逆置换矩阵，就得到从 $I$ 到 $D$ 的可行线段，其中 $D_{ij}=C_{p(i),j}$。这一步只重排酉实现的行。
+\par 对 $0<r\le1$，将 $(1-r^2)I+r^2D$ 的一个实现调成对角元非负，再写成 $I+\ii r L$。当 $i\ne j$ 时，$|L_{ij}|^2=D_{ij}\le1$。实现的对角元 $v_i$ 满足 $1-v_i\le1-v_i^2\le r^2$，故 $|L_{ii}|\le r$。由式 (2) 和 $|q_{ij}(L)|\le8n$ 得
+\[
+ D_{ij}-D_{ji}=2r q_{ij}(L)-r^2|(LL^*)_{ij}|^2\le16nr.
+\]
+让 $r$ 趋于零，再交换 $i,j$，可知每个这样的 $D$ 都对称。取 $p(i)=a$、$p(j)=b$，则只要 $a\ne b$ 且 $i\ne j$，就有 $C_{aj}=C_{bi}$。要比较同一列中的两个元素，只需选第三行及另一列，原来两个元素都等于该新位置的元素。再用列和为一得 $C=J_n$。第 4 节已在每个 $n\ge5$ 排除了这个可能。
+\tagline{两个可实现的因子}令 $E=\mathbf1\mathbf1^\top$。选取的参数满足 $n\lambda\le nu^2\le u<4$。定义
+\[
+ z=-\lambda/2+\ii\sqrt{\lambda/n-\lambda^2/4},\qquad W=I+z E .
+\]
+此时 $|z|^2=\lambda/n$ 且 $E^2=nE$，故 $WW^*=I+(2\re z+n|z|^2)E=I$。进一步有
+\[
+ D=\Phi(W)=(1-\lambda)I+\lambda J_n,\qquad
+ BD=(1-\lambda)B+\lambda J_n=C_\lambda\notin\U_n.
+\]
+这里 $BJ_n=J_n$ 来自行和为一。两个因子均有酉实现，并且在第 5 节的构造中，两个实现都与循环移位交换。至此定理 1 得证。
+\tagline{循环结论的范围}对文献 [3] 讨论的两类表，在 $9m$ 阶，上述乘积同时排除了循环酉随机表及具有循环酉实现的表这两个类的乘法封闭性。两者也都不关于 $J_n$ 星形。事实上，任何阶的 $J_n$ 都有循环酉实现。取首行 $n^{-1/2}\exp(\pi\ii k(k+\eta)/n)$，偶数阶取 $\eta=0$，奇数阶取 $\eta=1$。此序列以 $n$ 为周期，每个非平凡循环自相关都是和为零的等比数列。本文未断言九是最小反例阶数。
+\audit{Gap.unique\_center\quad Gap.product\_ge\_five\quad Gap.nineFamily}
+\leaf{8}{从反例进一步推出什么}
+\tagline{同一条线段上重新可行}以下固定 $n$，并取充分小的 $h$。在射线缺口之后还可以找到一个内点。这里的内部相对于行和、列和均为一的实矩阵仿射空间而言。
+\par 记 $\mathcal S,\mathcal A$ 为行列和均为零的对称与反对称矩阵空间。对零对角厄米矩阵 $K$，令 $P_\tau=\Phi(\exp(\ii\tau K))$。用矩阵与其转置的半和及半差定义 $\mathrm{sym}$ 和 $\mathrm{skew}$。泰勒展开给出实解析延拓
+\[
+ F_\tau(K)=\left(\frac{\mathrm{sym}\,P_\tau-I}{\tau^2},
+             \frac{\mathrm{skew}\,P_\tau}{\tau^3}\right),\qquad
+ F_0(K)=(S(K),q(K)),
+\]
+其中非对角元 $S(K)_{ij}=|K_{ij}|^2$，对角元由行和确定。事实上，$\ii\tau K_{ij}$ 与 $-\tau^2(K^2)_{ij}/2$ 的交叉项正是 $\tau^3 q_{ij}(K)$。
+\par 在所有非对角元 $K_{ij}=1$ 处，实部变化给出 $\mathcal S$ 的全部方向，且 $q$ 的一阶变化为零。对 $\theta\in\mathcal A$，相位变化 $K_{ij}(s)=\exp(\ii s\theta_{ij})$ 保持 $S$ 不变，并给出
+\[
+ (Dq\,\theta)_{ij}=\sum_{k\ne i,j}(\theta_{ij}+\theta_{jk}+\theta_{ki})=n\theta_{ij}.
+\]
+故由带参数的逆函数定理，对所有充分小的 $\tau$，缩放后像集都包含 $(n(J_n-I),0)$ 的一个固定邻域。取 $\tau=\sqrt h$。因 $B=I+O(h^2)$，$C_{nh}$ 的缩放坐标趋于上述点，所以它是内点，且位于取 $u=\sqrt h$ 时得到的禁点 $C_{nh^3}$ 之后。这一论证没有给出具体数值实例的首次再进入位置。
+\tagline{微小的经典操作}令 $\mathcal P_n$ 为所有满足 $AB\in\U_n$ 对每个 $B\in\U_n$ 成立的双随机矩阵 $A$ 的集合。它是闭集，对乘法封闭，且在置换共轭下不变。若该集合中存在 $A_k\ne I$ 趋于 $I$，记 $\delta_k=n-\operatorname{tr}A_k>0$。则 $A_k-I$ 的各项绝对值之和为 $2\delta_k$。按固定顺序将全部置换共轭相乘得
+\[
+ M_k=\prod_P PA_kP^\top=I+t_k(J_n-I)+O(t_k^2),\qquad
+ t_k=\frac{n!\delta_k}{n-1}.
+\]
+一次项由平均后对角元相等、非对角元相等以及迹确定。在 $I$ 附近取矩阵对数，得到对每个 $s>0$，$M_k^{\lfloor s/t_k\rfloor}\to\exp(s(J_n-I))=J_n+e^{-s}(I-J_n)$。闭性于是给出全部均匀混合，与定理 1 矛盾。故当 $n\ge5$ 时，$I$ 在 $\mathcal P_n$ 内孤立。
+\par\vfill{\small\color{quiet}本节为解析推论，未包含在 Lean 形式化中。}
+\leaf{9}{结论的意义与复核范围}
+\tagline{阶数分界}一阶只有一个点。二阶可以用实旋转实现每张双随机表，因此每一点都是星心。三阶的正面结论见文献 [1] 定理 3，四阶见配套证明 [2]。结合第 7 节，三阶和四阶都以 $J_n$ 为唯一星心。五阶起没有星心。九的倍数这一条件只用于本文额外的循环构造。
+\tagline{逐对检验}若概率表有酉实现，任意两行的长度 $\sqrt{C_{ij}C_{kj}}$ 必须能闭合为多边形，列对也一样。九阶实例的 72 对行列全部严格通过该检验。附带脚本通过整数平方根把每个长度向下取到 $10^{-150}$ 的整数倍。对每个可能的最长边，其上界严格小于其余边下界之和。这项有限计算与排除全体相位同时兼容的证明相互独立。
+\tagline{一个代数解释}对严格正表 $C$，考虑可逆复矩阵方程 $X\circ X^{-\top}=C$，其中 $\circ$ 为逐项相乘。按左右可逆对角缩放取等价类。两个对合 $[X]\mapsto[X^{-\top}]$ 与 $[X]\mapsto[\bar X]$ 在某个类上取值相同，当且仅当该类包含一个酉实现。事实上，取值相同给出 $X^{-\top}=D_1\bar X D_2$。两侧对角因子的乘积为 $C_{ij}/|X_{ij}|^2>0$，利用公共缩放可使两个对角阵均为正。此时 $D_1^{1/2}XD_2^{1/2}$ 即为概率表 $C$ 的酉实现。反向取酉代表元即可。因此本文禁点都没有这样的等价类。这个论证无需假设纤维有限，也没有计算整个伽罗瓦群。
+\tagline{复核界限}五指标与九指标的相位矛盾、两组具体参数、全阶推广、星心限制以及乘积结论由 \texttt{AllDimensions.lean} 检查。四阶主定理另有单文件证明。第 7 节末的循环首行构造、第 8 节、本页的解释及 JSON 文件序列化不在这些形式化命题内。精确算术脚本复核数表，避免浮点舍入的影响。本文为供独立审阅的预印本。
+\tagline{项目贡献者}zslcz、GPT-6.3Astra、GPT-6.2Astra、Deepseek-V4-Pro。人工智能系统参与数学探索、撰稿与复核。
+\par\bigskip\hrule\medskip
+{\small\noindent
+[1] I. Bengtsson, Å. Ericsson, M. Kuś, W. Tadej and K. Życzkowski.
+\href{https://arxiv.org/abs/math/0402325}{Birkhoff's polytope and unistochastic matrices, $N=3$ and $N=4$}. Commun. Math. Phys. \textbf{259} (2005), 307--324.\par
+\noindent [2] zslcz. \href{https://github.com/zslcz/four-state-unistochasticity}{Star-shapedness of the unistochastic set of order four}. Companion preprint and Lean proof, 15 December 2026.\par
+\noindent [3] G. Rajchel-Mieldzio\'c, K. Korzekwa, Z. Pucha{\l}a and K. \.Zyczkowski.
+\href{https://arxiv.org/abs/2101.11288}{Algebraic and geometric structures inside the Birkhoff polytope}. J. Math. Phys. \textbf{63} (2022), 012202, Sections IV--V.}
+\end{document}

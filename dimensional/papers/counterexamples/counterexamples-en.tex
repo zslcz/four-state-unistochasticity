@@ -1,0 +1,268 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=16pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,fancyhdr,xcolor}
+\usepackage{newtxtext,newtxmath}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{142E43}\definecolor{teal}{HTML}{00685F}\definecolor{quiet}{HTML}{425D70}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\U}{\mathcal U}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\quad}
+\newcommand{\leaf}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{s#1}\noindent{\Large\bfseries\color{navy}#1\quad #2\par}\medskip}
+\newcommand{\audit}[1]{\par\vfill\noindent\textcolor{teal}{\rule{\linewidth}{.5pt}}\par\nobreak\noindent{\small\color{quiet}\textsf{Lean 4}\ \ $\cdot$\quad\texttt{#1}}\par}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}{Unistochastic counterexamples}
+\newcommand{\ttl}{Failure of star-shapedness in orders five and above}
+\fancyhead[R]{\small\color{quiet}Phase constraints and cyclic symmetry}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={zslcz},pdftitle={\ttl}}
+\fancyhead[L]{\small\color{quiet}\running}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.4em}\setlength{\parskip}{3pt plus .5pt}
+\setlength{\emergencystretch}{2.5em}\raggedbottom
+\begin{document}
+\pdfbookmark[0]{\ttl}{main}
+\pdfbookmark[1]{1. \running}{s1}
+\begin{center}
+{\LARGE\bfseries\color{navy}\ttl\par}\medskip
+{\large A five-index obstruction and a cyclic construction in order nine\par}
+\medskip zslcz\quad $\cdot$ \quad 18 December 2026\quad $\cdot$ \quad Preprint
+\end{center}
+\tagline{Abstract.} An array of transition probabilities can have a unitary realization and lose every realization after an arbitrarily small addition of uniform noise. We prove this in every order $n\ge5$. A second construction preserves cyclic symmetry in every multiple of nine. Two circulant unitary matrices yield probability tables whose product admits no unitary realization, even if symmetry is dropped. Both constructions use an identity for the difference of opposite transition probabilities. The main results are formalized in Lean.
+\[
+ \Phi(U)_{ij}=|U_{ij}|^2,\qquad \U_n=\Phi(U(n)),\qquad
+ J_n=\mathbf1\mathbf1^\top/n,\qquad C_\lambda=(1-\lambda)B+\lambda J_n .
+\]
+\tagline{1\quad Setting.} Here $\mathbf1$ is the column of ones. A star centre of a set is a point joined to every member by a segment in that set. In the companion paper on order four the parameter is the weight of $B$, hence $t=1-\lambda$.
+\tagline{Theorem 1.} For $n\ge5$, $\U_n$ has no star centre. In particular the construction in Section 4 gives $B\in\U_n$ and $0<\lambda<1$ with $C_\lambda\notin\U_n$. When $n=9m$, $m\ge1$, Sections 5--6 give a second example in which $B$ has a circulant unitary lift. In both examples $C_\lambda=BD$ for $D=(1-\lambda)I+\lambda J_n\in\U_n$. The lift of $D$ is circulant.
+\tagline{Parameters.} Use $0<h\le u^2$, $u>0$, $\lambda=nh^2u^2$. The last column gives a single exact instance of each family, with $h=u^2$.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cccc@{}}\toprule
+Order & Bound on $u$ & Bound on $n^2u$ & Example $(n,u,\lambda)$\\
+\midrule
+$n\ge5$ & $10^{-6}$ & $1/20000$ & $(5,10^{-6},5\cdot10^{-36})$\\
+$n=9m$ & $10^{-8}$ & $1/200000$ & $(9,10^{-10},9\cdot10^{-60})$\\
+\bottomrule\end{tabular}\end{center}
+The bounds are simultaneous. For fixed $n$ one may take $u$ arbitrarily small. The examples then approach a permutation. For a fixed admissible $h$, varying $u$ leaves $B$ unchanged and excludes an interval whenever $\sqrt h$ lies strictly below the allowed upper bound.
+\tagline{Proof plan.} First we derive a necessary phase constraint for every lift. We then contradict it by five equations, or by nine signs. A separate argument at permutations excludes every alternative centre. Section 8 records further deductions and their verification status.
+\audit{Gap.failure\_ge\_five\quad Gap.no\_center\_ge\_five\quad Gap.circular\_multiples}
+\leaf{2}{What an arbitrary lift would imply}
+Let $H=H^*$ have zero diagonal and entries of modulus zero or one. For both templates set
+\begin{equation}
+ A=I-\ii h H/2,\qquad U=A^{-1}A^*,\qquad B=\Phi(U),\qquad M=A^{-1}H .
+\end{equation}
+Write $\norm{X}_\infty=\max_{ij}|X_{ij}|$. Since $nh\le nu^2\le u\le10^{-6}$, any $x\in\ker A$ satisfies $\max_i|x_i|\le(nh/2)\max_i|x_i|$, so $A$ is invertible. Commutation of $A$ and $A^*$ gives unitarity. The identities $U=I+\ii h M$ and $M=H+(\ii h/2)HM$ imply
+\[
+ \norm M_\infty\le (1-nh/2)^{-1}\le2,\qquad
+ \norm{M-H}_\infty\le nh,\qquad \norm M_\infty\le 1+nh.
+\]
+\tagline{An exact identity.} Define a real sum of oriented triangle products, for any complex matrix $X$, by
+\[
+ q_{ij}(X)=\sum_k\im(X_{ij}X_{jk}\overline{X_{ik}}).
+\]
+If $I+\ii hX$ is unitary, multiplication by its adjoint gives $X-X^*=\ii hXX^*$. Put $Y=XX^*$. Taking the squared modulus of $\overline{X_{ji}}=X_{ij}-\ii hY_{ij}$ and using $\im(X_{ij}\overline{Y_{ij}})=q_{ij}(X)$ yields
+\begin{equation}
+ |X_{ij}|^2-|X_{ji}|^2=2h q_{ij}(X)-h^2|Y_{ij}|^2 .
+\end{equation}
+\tagline{The unknown matrix.} Suppose $\Phi(V)=C_\lambda$ for a unitary $V$. Multiply rows by phases so that the diagonal is real and nonnegative. This preserves all probabilities. Write the resulting matrix as $I+\ii hL$. For $i\ne j$,
+\begin{equation}
+ |L_{ij}|^2=(1-\lambda)|M_{ij}|^2+u^2\le (1+nh)^2+u^2\le4 .
+\end{equation}
+Row normalization gives $h|L_{ii}|=1-|V_{ii}|\le1-|V_{ii}|^2\le4nh^2$, so $\norm L_\infty\le2$. This bound holds separately for every lift. There is no continuity or differentiability hypothesis on a choice of lifts.
+\tagline{Comparison.} Apply (2) twice. Taking the difference of (3) in the two directions cancels $u^2$. With $R=|(MM^*)_{ij}|^2$ and $S=|(LL^*)_{ij}|^2$ this gives
+\[
+ 2(q_{ij}(L)-q_{ij}(M))=hS-(1-\lambda)hR-2\lambda q_{ij}(M).
+\]
+Both $R$ and $S$ are bounded by $16n^2$. Now $|q_{ij}(M)|\le 8n$, $\lambda\le nh$ and $h\le u^2$. Consequently
+\begin{equation}
+ |q_{ij}(L)-q_{ij}(M)|\le24 n^2u^2 \qquad (i\ne j).
+\end{equation}
+\audit{Gap.src\quad Gap.ident\quad Gap.dephase\quad Gap.candidates\quad Gap.qclose}
+
+\leaf{3}{Restricting to a block without losing other channels}
+Fix a set $S$ of $k$ indices, $k=5$ or $9$, such that $H_{ij}=0$ when $i\in S$ and $j\notin S$. Write $H_S$ for the principal block. We show that every hypothetical lift yields a Hermitian $k\times k$ matrix $G$ with zero diagonal and, for distinct $i,j\in S$,
+\begin{equation}
+ |G_{ij}|=\begin{cases}1,& |H_{ij}|=1,\\ u,&H_{ij}=0,\end{cases}
+ \qquad |q_{ij}(G)-q_{ij}(H_S)|\le 200n^2u^2 .
+\end{equation}
+\tagline{Adjusting lengths.} Set $d=nu^2$. The estimates $nh\le d$, $\lambda=nh^2u^2\le u^2$ and (3) yield two cases.
+\begin{align*}
+ |H_{ij}|=1:\quad &\big||L_{ij}|-1\big|\le\big||L_{ij}|^2-1\big|
+ \le 3nh+4\lambda+u^2\le8d,\\
+ H_{ij}=0:\quad & u\le |L_{ij}|\le\sqrt{u^2+(nh)^2}\le u+d .
+\end{align*}
+The first line uses $\big||M_{ij}|^2-1\big|\le(1+|M_{ij}|)nh$. On the upper triangle of the block retain the phases of $L$ and set the moduli as in (5). Fill the lower triangle by conjugation. Since $|L_{ij}-\overline{L_{ji}}|\le4nh$ and $|L_{ii}|\le4nh$, we get $\norm{G-L_S}_\infty\le12d$.
+\tagline{Counting the missing terms.} Two $a\times a$ matrices of maximum entry modulus at most two, differing by at most $b$ per entry, have $q_{ij}$ differing by at most $12ab$. Indeed each triple product changes by at most $3\cdot 2^2 b$ by changing one factor at a time. Also, $|L_{i\ell}|\le u+d\le2u$ when $i\in S$, $\ell\notin S$. Each omitted triple for $L$ contributes at most $8u^2$. Each omitted triple for $H$ vanishes. Combining these estimates with (4) proves (5).
+\[
+ \abs{q_{ij}(G)-q_{ij}(H_S)}
+ \le 144k nu^2+8nu^2+24n^2u^2+12n^2h\le200 n^2u^2 .
+\]
+\tagline{Two tolerances.} The first parameter range gives an error at most $u/100$ and the second at most $u/1000$. These are absolute errors in the triangle sums. Division by $u$ on a weak edge still leaves useful information.
+\par The block hypothesis concerns $H$ alone. The complementary entries of $V$ may have arbitrary phases. In particular, simply adjoining an identity block to a failed lift would not establish the result for larger orders. The bound on the omitted triples is what permits the extension.
+\audit{Gap.len\quad Gap.outside\quad Gap.Model\quad Gap.bridge\quad Gap.excluded}
+\leaf{4}{Five indices suffice in every order from five on}
+Put the following block in the first five coordinates of $H$ and set every other entry to zero.
+\[
+ H_5=\begin{pmatrix}
+ 0&0&1&1&1\\0&0&1&\ii&1\\1&1&0&\ii&\ii\\
+ 1&-\ii&-\ii&0&\ii\\1&1&-\ii&-\ii&0
+ \end{pmatrix}.
+\]
+Suppose (5) holds. Replacing $G_{ij}$ by $\alpha_i G_{ij}\overline{\alpha_j}$, $|\alpha_i|=1$, preserves every triangle product. The edges $13,14,15,23$ form a spanning tree. Starting at vertex 1 we can therefore set all four entries to 1. Write
+\[
+ (G_{12},G_{24},G_{25},G_{34},G_{35},G_{45})=(uz,b,c,x,y,w),\qquad
+ |z|=|b|=|c|=|x|=|y|=|w|=1.
+\]
+In the following display $\simeq$ means absolute error at most $u/100$. Expanding the five indicated entries of $q(G)$ gives
+\begin{equation}
+\begin{aligned}
+ 13:\quad &\im(x+y)-u\im z &&\simeq 2,\\
+ 15:\quad &-\im(y+w)-u\im(zc)&&\simeq -2,\\
+ 34:\quad &\im\big[x(1+\bar b+w\bar y)\big]&&\simeq 2,\\
+ 35:\quad &\im\big[y(1+\bar c+\bar w\bar x)\big]&&\simeq 1,\\
+ 12:\quad &u\im\big[z(1+b+c)\big]&&\simeq 0 .
+\end{aligned}
+\end{equation}
+\tagline{Saturation.} The first two equations force $\im z\le .01$ and $\im(zc)\ge-.01$. Each of $v=x,y,w$ satisfies $1-\im v\le1.01u$. Hence $|v-\ii|^2=2(1-\im v)$ gives $|v-\ii|\le .002$ since $u\le10^{-6}$.
+\tagline{Real parts.} Replace $x,y,w$ by $\ii$ in the next two equations. The new left sides are $2+\re b$ and $\re c$. The change in either is bounded by $5\cdot .002$, by replacing one factor at a time. Thus $|\re b|\le .02$ and $\re c\ge .98$. In particular $|\im b|\ge .99$ and $|c-1|\le .2$.
+\tagline{The weak edge.} Since $|zc-z|\le.2$, the bounds on $\im z$ and $\im(zc)$ imply $|\im z|\le.21$, so $|\re z|\ge.97$. It follows that
+\[
+ \abs{\im[z(1+b+c)]}
+ \ge |\re z|\,|\im b|-3|\im z|-|c-1|
+ \ge .97\cdot .99-3\cdot .21-.2=.1303 .
+\]
+The last line of (6) bounds the same number by $.01$. This proves the unrestricted obstruction in Theorem 1 for all $n\ge5$.
+\audit{Gap.H5\quad Gap.five\_absurd\quad Gap.no5\quad Gap.high\_family\quad Gap.example5}
+
+\leaf{5}{A different obstruction with cyclic symmetry}
+Take $n=9m$. Work modulo $n$ and set $H_{j,j+dm}$ for $d=0,\ldots,8$ to the successive values
+\[
+ \boxed{(0,\ 1,\ -\ii,\ -1,\ 0,\ 0,\ -1,\ \ii,\ 1)} .
+\]
+All other entries vanish. Simultaneous cyclic shifts of rows and columns fix $H$ and hence $U$ in (1). The block $\{0,m,\ldots,8m\}$ meets the hypothesis of Section 3. Label it by $\mathbb Z/9\mathbb Z$. For the matrix $G$ of (5), with no symmetry imposed, write
+\[
+ (G_{j,j+1},G_{j,j+2},G_{j,j+3},G_{j,j+4})=(X_j,Y_j,Z_j,u W_j)
+\]
+with all four variables of unit modulus. In the next table each entry denotes the imaginary part of the displayed product. Indices are taken modulo nine.
+\[
+\begin{array}{cl@{\qquad}cl}
+ a_j& X_jX_{j+1}\overline Y_j & c_j&Z_j Z_{j+3}Z_{j+6}\\
+ b_j& X_jY_{j+1}\overline Z_j & b'_j&Y_jX_{j+2}\overline Z_j\\
+ d_j& X_jZ_{j+1}\overline W_j & d'_j&Z_jX_{j+3}\overline W_j\\
+ e_j& Y_jY_{j+2}\overline W_j & g_j&X_jW_{j+1}W_{j+5}\\
+ f_j& W_j Y_{j+4} Z_{j+6} & f'_j&W_jZ_{j+4}Y_{j+7}
+\end{array}
+\]
+Let $Q_r(j)=q_{j,j+r}(G)$. The seven nontrivial summands in each row give
+\begin{equation}
+\begin{aligned}
+ Q_1(j)&=a_j+a_{j-1}+b_j+b'_{j-2}+u(d_j+d'_{j-3})+u^2 g_j,\\
+ Q_2(j)&=-a_j+b'_j+b_{j-1}+u(e_j+e_{j-2}+f_{j-4}+f'_{j+2}),\\
+ Q_3(j)&=-b_j-b'_j+c_j+u(d'_j+d_{j-1}+f_{j+3}+f'_{j-4}),\\
+ Q_4(j)&=u(-d_j-d'_j-e_j+f_j+f'_j)+u^2(g_{j-1}+g_{j+4}).
+\end{aligned}
+\end{equation}
+Evaluating the template with $u=0$, $X_j=1$, $Y_j=-\ii$, $Z_j=-1$ gives $(4,1,-2,0)$. By (5) each component of $Q$ differs from its target by at most $\eps u$ with $\eps=10^{-3}$. Write $\avg{v}=\frac19\sum_j v_j$. Summing (7) cancels the shifted indices and gives
+\begin{align*}
+ \avg{Q_1}&=2\avg a+\avg b+\avg{b'}+u\avg{d+d'}+u^2\avg g,\\
+ \avg{Q_1-Q_2+Q_4}&=3\avg a-3u\avg e+3u^2\avg g .
+\end{align*}
+All entries of the table lie in $[-1,1]$. Applying lower bounds to the left sides implies
+\begin{equation}
+ \avg{d+d'}\ge-\eps-u,\qquad \avg e\le\eps+u .
+\end{equation}
+\audit{Gap.H9\quad Gap.Arc.alg1--alg4\quad Gap.Arc.mean1\quad Gap.Arc.mean2}
+\leaf{6}{Nine signs cannot balance}
+The first line of (7) forces each of $a_j,b_j,b'_j$ to be at least $1-3u$. Indeed the four terms without $u$ sum to at least $4-\eps u-2u-u^2$ and each is at most one. The third line then gives $|c_j|\le11u$. For unit complex numbers $x,y$ we have
+\[
+ |y+\ii x|^2=2(1-\im(x\bar y)).
+\]
+Use this first with $a_j$, then with $b_j$. Since $\sqrt{6u}\le\eps$, we obtain
+\[
+ |Y_j+\ii X_jX_{j+1}|\le\eps,\qquad
+ |Z_j+ X_jX_{j+1}X_{j+2}|\le2\eps .
+\]
+Define two unit phases and their imaginary parts by
+\[
+ T_j=-\overline W_j\prod_{\ell=0}^3 X_{j+\ell},\qquad
+ K_j=\ii W_j\prod_{\ell=4}^8 X_{j+\ell},\qquad
+ s_j=\im T_j,\quad t_j=\im K_j .
+\]
+Replacing $Y$ and $Z$ in the product table incurs the sum of the individual errors. In particular
+\begin{align*}
+ |d_j-s_j|,\ |d'_j-s_j|,\ |e_j-s_j|&\le2\eps,\\
+ |f_j-t_j|,\ |f'_j-t_j|&\le3\eps .
+\end{align*}
+The three $Z$ terms in $c_j$ give $|c_j-\im(-\prod X_\ell)|\le6\eps$. Since $T_j K_j=-\ii\prod X_\ell$, we have $|\re(T_jK_j)|\le 11u+6\eps\le7\eps$. Divide the fourth equation in (7) by $u$ to obtain $|3s_j-2t_j|\le \eps+12\eps+2u\le14\eps$.
+\tagline{Separation from zero.} Drop $j$ and write $T=r+\ii s$, $K=p+\ii t$. The two unit norms imply
+\begin{align*}
+ |1-s^2-t^2|&=|(rp-st)(rp+st)|\le .014,\\
+ |9s^2-4t^2|&=|(3s-2t)(3s+2t)|\le .070.
+\end{align*}
+Thus $|13s^2-4|\le .126$, in particular $.52\le|s_j|\le .58$ at all nine sites. On the other hand (8) implies
+\[
+ -(\eps+u)/2-2\eps\le\avg s\le\eps+u+2\eps,\qquad
+ \abs{\sum_j s_j}\le .04 .
+\]
+Round each $s_j$ to the nearer of $\pm.55$. The nine rounded numbers have sum of magnitude at least $.55$ by parity. Rounding changes the sum by at most $9\cdot .03$, so its original magnitude was at least $.28$. This contradiction excludes every lift and proves the cyclic obstruction.
+\audit{Gap.Arc.align\quad Gap.Arc.spaced\quad Gap.Arc.odd9\quad Gap.no9\quad Gap.example9}
+
+\leaf{7}{Star centres and multiplication}
+\tagline{The centre is forced.} Let $n\ge3$ and suppose $C$ is a star centre. For every permutation $p$, left multiplication by the inverse permutation takes the segment from its permutation matrix to $C$ to a segment from $I$ to $D$, where $D_{ij}=C_{p(i),j}$. This operation permutes rows of the unitary lift.
+\par For $0<r\le1$, dephase a lift of $(1-r^2)I+r^2D$ and write it as $I+\ii r L$. Then $|L_{ij}|^2=D_{ij}\le1$ for $i\ne j$. For diagonal entries $v_i$ of the lift, $1-v_i\le1-v_i^2\le r^2$, so $|L_{ii}|\le r$. By (2) and the bound $|q_{ij}(L)|\le8n$,
+\[
+ D_{ij}-D_{ji}=2r q_{ij}(L)-r^2|(LL^*)_{ij}|^2\le16nr.
+\]
+Let $r$ decrease to zero and exchange $i,j$. Every such $D$ must be symmetric. In particular $C_{aj}=C_{bi}$ whenever $a\ne b$ and $i\ne j$, by choosing $p(i)=a$, $p(j)=b$. To compare two entries of one column choose a third row and another column. Both entries equal the entry at this new position. Column sums now give $C=J_n$. Section 4 rules this out in every order $n\ge5$.
+\tagline{Two realizable factors.} Set $E=\mathbf1\mathbf1^\top$. Our parameters satisfy $n\lambda\le nu^2\le u<4$. Define
+\[
+ z=-\lambda/2+\ii\sqrt{\lambda/n-\lambda^2/4},\qquad W=I+z E .
+\]
+We have $|z|^2=\lambda/n$, $E^2=nE$, so $WW^*=I+(2\re z+n|z|^2)E=I$. Moreover
+\[
+ D=\Phi(W)=(1-\lambda)I+\lambda J_n,\qquad
+ BD=(1-\lambda)B+\lambda J_n=C_\lambda\notin\U_n.
+\]
+Here $BJ_n=J_n$ follows from the row sums. Both factors have unitary lifts, and in Section 5 both lifts commute with the cyclic shift. This completes Theorem 1.
+\tagline{Scope of the cyclic result.} For the two classes discussed in [3], in orders $9m$ the same product disproves closure both for circulant unistochastic tables and for tables admitting a circulant lift. Neither class is star-shaped about $J_n$. Indeed $J_n$ itself has a circulant lift in all orders. Take the first row $n^{-1/2}\exp(\pi\ii k(k+\eta)/n)$, where $\eta=0$ for even $n$ and $\eta=1$ for odd $n$. It is periodic, and every nontrivial cyclic autocorrelation is a vanishing geometric sum. No minimality of order nine is asserted.
+\audit{Gap.unique\_center\quad Gap.product\_ge\_five\quad Gap.nineFamily}
+\leaf{8}{Further deductions from the obstruction}
+\tagline{A later feasible point.} The following argument concerns fixed $n$ and sufficiently small $h$. A gap may be followed by an interior point on the same segment. Here the interior is taken in the affine space of real matrices with all row and column sums equal to one.
+\par Write $\mathcal S,\mathcal A$ for the symmetric and skew-symmetric matrices with zero row and column sums. For Hermitian $K$ with zero diagonal put $P_\tau=\Phi(\exp(\ii\tau K))$. Use half the sum and half the difference with the transpose for $\mathrm{sym}$ and $\mathrm{skew}$. Taylor expansion gives the analytic extension
+\[
+ F_\tau(K)=\left(\frac{\mathrm{sym}\,P_\tau-I}{\tau^2},
+             \frac{\mathrm{skew}\,P_\tau}{\tau^3}\right),\qquad
+ F_0(K)=(S(K),q(K)),
+\]
+where $S(K)_{ij}=|K_{ij}|^2$ off the diagonal and row sums fix its diagonal. Indeed the cross term of $\ii\tau K_{ij}$ and $-\tau^2(K^2)_{ij}/2$ gives $\tau^3 q_{ij}(K)$.
+\par At $K_{ij}=1$ for $i\ne j$, real variations span $\mathcal S$ without changing $q$ to first order. Phase variations $K_{ij}(s)=\exp(\ii s\theta_{ij})$ with $\theta\in\mathcal A$ preserve $S$ and give
+\[
+ (Dq\,\theta)_{ij}=\sum_{k\ne i,j}(\theta_{ij}+\theta_{jk}+\theta_{ki})=n\theta_{ij}.
+\]
+Thus the inverse function theorem with parameter $\tau$ supplies a fixed neighbourhood of $(n(J_n-I),0)$ in the scaled image for all sufficiently small $\tau$. Take $\tau=\sqrt h$. Since $B=I+O(h^2)$, the scaled coordinates of $C_{nh}$ converge to that pair. Consequently $C_{nh}$ is interior, after the excluded point $C_{nh^3}$ obtained by setting $u=\sqrt h$. This does not locate the first return for the numerical examples.
+\tagline{Small classical operations.} Let $\mathcal P_n$ consist of doubly stochastic $A$ such that $AB\in\U_n$ for every $B\in\U_n$. This is a closed multiplicative set invariant under permutation conjugacy. If $A_k\ne I$ in this set converge to $I$, write $\delta_k=n-\operatorname{tr}A_k>0$. The sum of absolute entries of $A_k-I$ is $2\delta_k$. Multiplying all permutation conjugates in a fixed order gives
+\[
+ M_k=\prod_P PA_kP^\top=I+t_k(J_n-I)+O(t_k^2),\qquad
+ t_k=\frac{n!\delta_k}{n-1}.
+\]
+The linear term follows from constant diagonal and constant off-diagonal after averaging, and the trace. For each $s>0$, $M_k^{\lfloor s/t_k\rfloor}\to\exp(s(J_n-I))=J_n+e^{-s}(I-J_n)$ by the matrix logarithm near $I$. Closedness would give all uniform mixtures, contrary to Theorem 1. Thus $I$ is isolated in $\mathcal P_n$ for $n\ge5$.
+\par\vfill{\small\color{quiet}This section consists of analytic corollaries. It is outside the Lean audit.}
+\leaf{9}{Interpretation and verification}
+\tagline{Orders.} For $n=1$ the set is a singleton. At $n=2$ a real rotation realizes every doubly stochastic table, so every member is a centre. At $n=3$ the positive result is [1, Theorem 3]. The companion proof [2] handles $n=4$. Combined with Section 7 these two sets have the unique centre $J_n$. For $n\ge5$ there is no centre. The condition $9\mid n$ applies only to our extra cyclic construction.
+\tagline{Pairwise tests.} A unitary lift requires the lengths $\sqrt{C_{ij}C_{kj}}$ for any two distinct rows to close into a polygon, and likewise for columns. In the nine-state example all 72 pairs pass the strict tests. The accompanying script rounds each length down to multiples of $10^{-150}$ by integer square roots. For each candidate longest edge its upper bound lies below the sum of the other lower bounds. This is a finite calculation, separate from the proof excluding a common system of phases.
+\tagline{An algebraic interpretation.} For a strictly positive table $C$ consider $X\circ X^{-\top}=C$ on invertible complex matrices, modulo invertible diagonal scalings on both sides. Here $\circ$ means entrywise multiplication. The involutions $[X]\mapsto[X^{-\top}]$ and $[X]\mapsto[\bar X]$ agree at a class exactly when that class contains a unitary lift. Indeed agreement gives $X^{-\top}=D_1\bar X D_2$. The products of the diagonal factors are $C_{ij}/|X_{ij}|^2>0$. By a common rescaling we can take both diagonals positive, so $D_1^{1/2}XD_2^{1/2}$ is unitary with table $C$. The converse follows by using a unitary representative. Our forbidden tables thus have no such class. This argument neither assumes a finite fibre nor computes a Galois group.
+\tagline{Verification boundary.} The file \texttt{AllDimensions.lean} checks both phase contradictions, the two exact scales, the dimension families, the centre obstruction and the product statements. The four-state theorem has its own file. The chirp observation, Section 8, the interpretation here and the JSON serialization are outside those statements. Exact scripts verify data independently of floating-point rounding. The preprints are supplied for independent review.
+\tagline{Contributors.} zslcz, GPT-6.3Astra, GPT-6.2Astra, Deepseek-V4-Pro. AI systems assisted mathematical exploration, drafting and verification.
+\par\bigskip\hrule\medskip
+{\small\noindent
+[1] I. Bengtsson, Å. Ericsson, M. Kuś, W. Tadej and K. Życzkowski.
+\href{https://arxiv.org/abs/math/0402325}{Birkhoff's polytope and unistochastic matrices, $N=3$ and $N=4$}. Commun. Math. Phys. \textbf{259} (2005), 307--324.\par
+\noindent [2] zslcz. \href{https://github.com/zslcz/four-state-unistochasticity}{Star-shapedness of the unistochastic set of order four}. Companion preprint and Lean proof, 15 December 2026.\par
+\noindent [3] G. Rajchel-Mieldzio\'c, K. Korzekwa, Z. Pucha{\l}a and K. \.Zyczkowski.
+\href{https://arxiv.org/abs/2101.11288}{Algebraic and geometric structures inside the Birkhoff polytope}. J. Math. Phys. \textbf{63} (2022), 012202, Sections IV--V.}
+\end{document}

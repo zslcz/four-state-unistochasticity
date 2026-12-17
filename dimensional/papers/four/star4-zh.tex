@@ -1,0 +1,614 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,graphicx,fancyhdr,xcolor}
+\usepackage{newtxtext,newtxmath}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{142E43}
+\definecolor{teal}{HTML}{00685F}
+\definecolor{quiet}{HTML}{425D70}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={zslcz}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\B}{\mathcal B}
+\newcommand{\U}{\Us_4}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\repo}{https://github.com/zslcz/four-state-unistochasticity}
+\newcommand{\rev}{0ce36341e469c87d785b4837fd3a8ae815cce13b}
+\newcommand{\code}[2]{\href{\repo/blob/\rev/#1}{#2}}
+\newcommand{\old}[2]{\code{papers/#1.pdf}{#2}}
+\newcommand{\lean}[1]{\code{lean-star/Star4/#1.lean}{\texttt{#1}}}
+\newcommand{\shead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\quad}
+\newtheoremstyle{paper}{7pt plus 2pt minus 2pt}{6pt plus 2pt minus 2pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{quiet}四阶酉随机矩阵的星形性}
+\fancyhead[R]{\small\color{quiet}联合 Gram 矩阵与边界割线}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2.5pt plus 0.5pt}
+\setlength{\emergencystretch}{2.3em}
+\allowdisplaybreaks[2]\raggedbottom
+\widowpenalty=7000\clubpenalty=7000
+\newcommand{\ptitle}{四阶酉随机矩阵集合的星形性}
+\hypersetup{pdftitle={\ptitle}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}\ptitle\par}
+\vspace{6pt}
+{\large 边界割线证明及其对概率混合的推论\par}
+\vspace{10pt}
+{\large zslcz\par}
+{\small\color{quiet}2026 年 12 月 15 日\quad$\cdot$\quad 预印本，供审阅}
+\end{center}
+\begin{abstract}
+两组正交测量基之间的转移概率是酉矩阵各元素的模平方。本文证明，在四个结果的情形下，加入任意比例的均匀噪声后，转移表仍可由一个酉矩阵实现。证明从模方映射整个像集的最近点出发。若沿某个方向出现缺口，两个平面半正定域便具有确定的包含次序，进而在完整区域的边界上给出严格不等式，在接触点给出弱不等式。比较三条割线的两端，所得符号与径向一阶变分矛盾。主定理已用 Lean 形式化。我们还证明了星心唯一。以均匀表为中心的球内，酉随机表的体积占比严格小于 $31/32$，并在半径趋零时趋于该值。仅混合两行就可能破坏可实现性。两个酉随机内点即使都任意靠近均匀表，乘积仍可能不可实现。
+\end{abstract}
+\noindent\textbf{关键词}\quad 酉随机矩阵，Birkhoff 多面体，量子测量，Gram 矩阵，径向截面。\\\textbf{MSC 2020}\quad 15B51，15B10，52A20。
+\section{主定理与问题的范围}
+设 $\B_n$ 是所有行和、列和均为一的非负实矩阵组成的集合。对复酉矩阵 $U$ 定义 $\Phi(U)_{ij}=|U_{ij}|^2$。记 $\Us_n=\Phi(U(n))\subset\B_n$，$J_n=\one\one^\top/n$。下文简写 $J=J_4$，在行和、列和固定为一的仿射空间中使用 Frobenius 度量。
+\begin{thm}\label{main}
+对每个 $B\in\U$ 和 $0\le t\le1$，均有
+\begin{equation}\label{star}
+                R_t B=J+t(B-J)\in\U .
+\end{equation}
+等价地，任给 $U\in U(4)$ 和上述 $t$，存在一个 $V\in U(4)$ 同时满足全部十六个等式 $|V_{ij}|^2=(1-t)/4+t|U_{ij}|^2$。
+\end{thm}
+例如，以概率 $t$ 使用给定的一对测量基，否则独立均匀地报告一个结果。定理说明，同一张转移概率表可以由原来维数中的一对测量基直接实现。这里讨论的是测量概率，不主张量子信道相同，也不要求实现基从预先给定的 $U$ 连续变化。
+Bengtsson、Ericsson、Kuś、Tadej 和 Życzkowski 证明了三阶星形性，指出四阶均匀表没有全由酉随机表构成的邻域，并在四阶情形提出星形性问题 \cite[定理 3、4 及预印本第 21 页]{be}。Rajchel、Gąsiorowski 和 Życzkowski 明确提出四阶猜想，构造了若干特殊射线 \cite{rg}。Rajchel-Mieldzioć 等证明了手链矩阵集合和四阶循环酉随机矩阵子集的星形性 \cite[定理 14、17]{br}。单独检查每对列能否围成多边形，仍需解决所有列同时相容的问题。
+式 \eqref{star} 的关键量词是存在\emph{某个}实现。一条相位分支消失时，另一条仍可能存在。第 \ref{normal} 至 \ref{endproof} 节直接研究包含临界值在内的整个像集。第 \ref{conseq} 至 \ref{mixing} 节讨论推论及进一步的结果。附录把其他研究线索与主证明分开列出。研究档案 \cite{repo} 含有定理 \ref{main} 的机器检查证明。
+
+\section{从缺口取得整个像集的法向}\label{normal}
+\begin{lem}\label{contact}
+若定理 \ref{main} 不成立，则存在逐项严格正的 $B\in\U$ 及实矩阵 $R$，满足
+\begin{equation}\label{near}
+ \eta:=\ip{R}{J-B}>0,\qquad
+ \|R\|^2\le \|R-(C-B)\|^2\quad(C\in\U).
+\end{equation}
+\end{lem}
+\begin{proof}
+集合 $\U$ 紧。若以 $\Phi(U)$ 为端点的射线在参数 $a$ 处不可行，则充分靠近 $U$ 的酉矩阵在同一参数也给出不可行表。每个指定元素非零的条件都是开稠密的，因为可将该行与同列非零的另一行作小旋转。取有限交，便能从逐项严格正的 $A\in\U$ 出发，满足 $A_a\notin\U$，其中 $A_t=J+tD$，$D=A-J$。取
+\[
+  0<c<\min\{\operatorname{dist}(A_a,\U)^2,\;(\min\{1/4,\min_{ij}A_{ij}\})^2\}.
+\]
+在 $[a,1]\times\U$ 上将 $\|A_t-C\|^2+ct$ 最小化，取极小点 $(t_*,B)$。与 $(1,A)$ 比较得 $\|A_{t_*}-B\|^2\le c$，故 $t_*>a$ 且 $B$ 各项严格正。置 $R=A_{t_*}-B$。固定 $B$，即使 $t_*=1$，左导数也非正，于是 $2\ip{R}{D}+c\le0$ 且 $\eta=\|R\|^2-t_*\ip{R}{D}>0$。固定 $t_*$ 则得另一不等式。
+\end{proof}
+式 \eqref{near} 有两个直接后果。若 $\ip{R}{H}>0$，展开平方可知，对所有充分小的 $\epsilon>0$，$B+\epsilon H\notin\U$。过 $B$ 的任意双侧可微可行曲线的速度都与 $R$ 正交。两点均不要求边界光滑或最近点唯一。
+\shead{选择列对。}把四列分成两对，记每一对向其平均值移动的速度为 $H$。若 $i$ 与 $j$ 配对，第 $i$ 列的速度为 $(B_{\cdot j}-B_{\cdot i})/2$。三种配对的速度相加为 $2(J-B)$。重标号后可取 $12\mid34$，使
+\begin{equation}\label{gamma}
+ \gamma:=\ip{R}{H}>0,\qquad B(u):=B+(1-u)H\notin\U\quad(a_0<u<1)
+\end{equation}
+对某个 $a_0\in(0,1)$ 成立。将 $H$ 限制到前、后两对列，写为 $H=H_f+H_g$，记 $\beta=\ip{R}{H_f}$。下文若两对互换，$\beta$ 按新的次序重新定义。
+\section{两组列共用一个形状参数}\label{gram}
+置
+\begin{equation}\label{walsh}
+ W=\frac12\begin{pmatrix}1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1\end{pmatrix},
+ \qquad B=J+WMW^\top,\qquad M=W^\top BW=[d\ b\ c].
+\end{equation}
+$W$ 的三列构成 $\one^\perp$ 的标准正交基。两组列和为 $w=\one/2+Wd$ 和 $w'=\one/2-Wd$，列差为 $Wf,Wg$，其中 $f=b+c,\ g=b-c$。对 $B(u)$ 只需将 $f,g$ 换成 $uf,ug$。由于 $2W$ 的各行及其相反数遍历全部符号三元组，两组列和都严格正等价于 $\sum |d_i|<1$。
+在平面 $\Pi=\{z\in\R^3:\sum z_i=1\}$ 上定义
+\begin{equation}\label{pencil}
+ A_\pm(z)=\diag(z)+dd^\top\pm Z(d),\qquad
+ Z(d)=\begin{pmatrix}0&d_3&d_2\\d_3&0&d_1\\d_2&d_1&0\end{pmatrix}.
+\end{equation}
+\begin{lem}\label{real}
+设 $B\in\B_4,\ 0\le u\le1$。则 $B(u)\in\U$ 当且仅当存在同一个 $z\in\Pi$，使
+\begin{equation}\label{residual}
+             X_u=A_+-u^2ff^\top,\qquad Y_u=A_--u^2gg^\top
+\end{equation}
+都半正定且奇异。
+\end{lem}
+\begin{proof}
+对酉矩阵的前两列，将第 $i$ 行的两个元素记为 $(a_i,b_i)$，定义实向量
+\[
+ n_i=(2\Re(\bar a_i b_i),2\Im(\bar a_i b_i),|a_i|^2-|b_i|^2).
+\]
+它们之和为零，长度为 $w_i$。其 Gram 矩阵 $K_+$ 消去 $\one$，故 $K_+=WAW^\top$。对 $2W$ 的一行 $\epsilon^\top$，对角条件为
+\[
+ \tr A+2\sum_{\cyc}\epsilon_i A_{jk}=(1+\epsilon^\top d)^2 .
+\]
+比较四个符号得到 $\tr A=1+\|d\|^2$，对循环指标 $(i,j,k)$ 有 $A_{jk}=d_jd_k+d_i$，故 $A=A_+(z)$。记互补两列的 Gram 矩阵为 $K_-$。若 $P_0$ 是前两列张成平面的正交投影，则直接相乘得 $2|(P_0)_{ij}|^2=w_iw_j+(K_+)_{ij}$。对 $I-P_0$ 使用同一恒等式，置 $h=Wd$，得到
+\[
+ K_+-K_-=4\diag h-\one h^\top-h\one^\top,\qquad
+ W^\top(K_+-K_-)W=2Z(d).
+\]
+故 $K_-=WA_-(z)W^\top$，两组确实共用 $z$。各自扣除第三坐标的贡献后得到平面 Gram 矩阵，必要性得证。
+反过来，将 $WX_uW^\top$ 分解为平面向量的 Gram 矩阵，添上第三坐标 $uWf$。所得 $n_i$ 长度满足要求且和为零。矩阵
+\[
+ E_i=\frac12\begin{pmatrix}w_i+n_{i3}&n_{i1}+\mathrm i n_{i2}\\
+ n_{i1}-\mathrm i n_{i2}&w_i-n_{i3}\end{pmatrix}
+\]
+半正定、秩至多一，且求和为 $I_2$。逐行作共轭外积分解得到正交归一的前两列，零行也允许。将它们补全成酉矩阵，互补两列的 Gram 矩阵已由上式确定。分解 $WY_uW^\top$ 可得同一 Gram 矩阵的另一组实现，第三坐标正是 $uWg$。两组向量张成空间之间的等距映射可以延拓为 $\R^3$ 的正交变换，因此存在一条单位轴给出所需投影。在 $2E_i$ 中以此轴代替 $n_i$、令 $w_i=0$，得到特征值为 $1,-1$ 的无迹 Hermite 矩阵。它与互补行效应的迹配对等于所需投影。选取其特征基只改变后两列。两列的和与差确定每行的两个概率。
+\end{proof}
+这个表述与文献记录 \cite{prior} 中的公开 FourGram 工作同属双 Gram 判据。这里给出完整重建，特别保留了奇异形状的相容性论证。
+
+\section{形状平面上的整体次序}\label{order}
+沿用 \eqref{gamma} 中假设存在的缺口。任选一个实现 $B=B(1)$ 的形状 $z_*$。展开 \eqref{pencil} 得 $\det A_+-\det A_-=4d_1d_2d_3(1-\sum z_i)=0$。记
+\[
+ P=\det A_\pm,\quad F=f^\top\adj(A_+)f,\quad
+ G=g^\top\adj(A_-)g,\qquad Q=F-G .
+\]
+此时 $\det X_u=P-u^2F,\ \det Y_u=P-u^2G$。在 $z_*$ 处，$A_\pm$ 均正定。否则两块同时奇异，由 $0\preceq X_1\preceq X_u\preceq A_+$ 及另一侧的类似关系，两块残余矩阵一直奇异，与 \eqref{gamma} 矛盾。两块完整矩阵的半正定域相同。事实上，从 $z_*$ 到其中一域内任一点的开线段上，对应块正定，而另一块失去正定性必先经过行列式为零的点。取极限即得端点。记共同区域为 $\Omega$。
+\begin{lem}\label{outer}
+必要时将两组列对互换一次，便有
+\begin{align}
+ &0\le F<G\quad (z\in\partial\Omega), \label{strict}\\
+ &Q(z)\ge0\quad\Longrightarrow\quad X_1(z),Y_1(z)\succeq0\qquad(z\in\Pi). \label{law}
+\end{align}
+$Q$ 在 $\Pi$ 上的二次部负定。并且对 $a_0<u\le1$ 有 $\{Y_u\succeq0\}\subseteq\{X_u\succeq0\}$。
+\end{lem}
+\begin{proof}
+固定 $a_0<u<1$，记 $K_u=\{X_u,Y_u\succeq0\}$。由 $A_\pm$ 迹固定、对角元有界知 $K_u$ 是 $\Omega$ 的紧凸子集。在 $z_*$ 处，各块均为残余块与完整块的严格凸组合，故正定。在 $K_u$ 内，只要一块奇异，该点就在边界上，因为沿从 $z_*$ 出发的线段再向前走，核向量处的二次型变负。边界上至少一块奇异。由引理 \ref{real} 和 \eqref{gamma}，恰有一块奇异。
+平面紧凸体的边界连通。从内点 $o$ 作径向投影，每条射线恰交边界一次，故投影是从紧边界到单位圆的连续双射。于是 $u^2Q=\det Y_u-\det X_u$ 在 $\partial K_u$ 上严格同号。互换列对使 $d$ 反号、$f,g$ 互换，故可令这个符号为负。
+注意 $Q(z_*)=0$ 且 $\deg Q\le2$。沿过 $z_*$ 的直线写 $Q(z_*+tn)=t(D-Ht)$。边界两端参数 $t_-<0<t_+$ 给出 $D-Ht_->0>D-Ht_+$。因此对任意非零 $n$ 有 $H>0$，且在 $K_u^\circ$ 的整个补集上 $Q<0$。这个补集包含 $\partial\Omega$，其上 $\adj A_+\succeq0$。特别地，在 $\partial\Omega$ 上固定一点，即可使其余所有不可行倍率都取相同符号。每个 $Q\ge0$ 的点都在各 $K_u^\circ$ 内。令 $u\uparrow1$ 得 \eqref{law}。
+若 $K_u$ 外一点满足 $Y_u\succeq0$，从 $z_*$ 向该点的线段离开 $K_u$ 时，$Y_u$ 仍正定。但在离开点 $\det Y_u<\det X_u$，因而两块均正定，矛盾。端点的包含关系由 $Y_u\succeq Y_1$ 和闭性得到。
+\end{proof}
+\section{边界条件决定质量坐标的符号}
+\begin{lem}\label{orientation}
+在 \eqref{strict} 下，$d_1d_2d_3>0$。重排行后可令各 $d_i>0$。
+\end{lem}
+\begin{proof}
+在 $\partial\Omega$ 上，$G>0$ 迫使 $A_-$ 的秩为二，且其非零核向量都不与 $g$ 正交。由 $2W$ 的行可知，坐标置换和偶数次变号均由行置换实现。若有一个坐标为零，可令 $d=-(0,b,c)$，$b,c\ge0$。矩阵 $(1,c,b)^\top(1,c,b)$ 的迹和非对角元与 $A_-$ 的要求一致，故在边界上出现，但其秩只有一。
+若乘积为负，写 $d=-(a,b,c)$，其中 $a,b,c>0$ 且 $a+b+c<1$。令 $e_1=a+bc,\ e_2=b+ac,\ e_3=c+ab$，取 $h_i=\sqrt{e_je_k/e_i}$。矩阵族 $A_-$ 恰由 $hh^\top+\diag\rho$ 组成，其中 $\sum\rho_i=\Delta=1+a^2+b^2+c^2-\|h\|^2$。展开得
+\[
+ e_1e_2e_3\Delta=abc(1-a-b-c)(1-a+b+c)(1+a-b+c)(1+a+b-c)>0.
+\]
+三个选择 $\rho=\Delta e^{(i)}$ 均给出边界矩阵，这里 $e^{(i)}$ 为标准基向量。若 $g_j/h_j=g_k/h_k$，则相应顶点存在与 $g$ 正交的核向量。因此三个比值互异，取 $g_i/h_i$ 为中间值。
+在另两个顶点间构造如下弧。对 $0\le t\le1$ 置 $p=t(1-t)$，$B_t=(1-t)h_j^2+th_k^2$。令 $L$ 是下式唯一的正根
+\[
+ (L-\Delta)(B_t+pL)=h_i^2pL .
+\]
+在 $0<t<1$ 时，二次式常数项为负，首项系数为正。在两个端点均有 $L=\Delta$。由 $\Delta\le L\le\Delta+h_i^2$ 及根的唯一性，取收敛子列便知连续。令 $D_t=B_t+pL$，取
+\[
+ \rho_i=\Delta-L,\quad \rho_j=tL,\quad \rho_k=(1-t)L,\qquad
+ n_i=1,\quad n_j=-\frac{h_i h_j(1-t)}{D_t},\quad n_k=-\frac{h_i h_k t}{D_t}.
+\]
+直接计算得 $h^\top n=h_ipL/D_t$ 且 $A_-n=0$。任取 $x$，令 $y=x-x_i n$，有
+\[
+ x^\top A_-x=\rho_j y_j^2+\rho_k y_k^2+(h_jy_j+h_ky_k)^2 .
+\]
+右端非负且仅在 $y=0$ 时为零，包括两个端点。故整条弧都在 $\partial\Omega$ 上。但 $g^\top n$ 在两端的值为 $g_i-h_i g_j/h_j$ 和 $g_i-h_i g_k/h_k$，符号相反，与 $G>0$ 矛盾。乘积为正后，作偶数次变号即可使各 $d_i>0$。
+\end{proof}
+\section{完整区域的三条割线}\label{sec}
+记 $A=A_+(z_*)$，$M_-=A_-(z_*)$，$E_i=z_{*,i}+d_i^2$，$v=M_-^{-1}g$。对循环指标 $(i,j,k)$，置 $a=d_i,\ b=d_j,\ c=d_k,\ E=E_i$，定义
+\[
+ A_0=E-(b+c)^2,\quad B_0=E-(b-c)^2,\quad
+ C_0=(1-a)^2-E,\quad D_0=(1+a)^2-E .
+\]
+\begin{lem}\label{secant}
+设 $d_i>0$，$\sum d_i<1$，且整个边界上 $G>0$。在任一内点 $z_*$，有 $0<A_0<B_0,\ 0<C_0<D_0$，且
+\begin{equation}\label{gap}
+                 B_0D_0(v_j-v_k)^2<A_0C_0(v_j+v_k)^2 .
+\end{equation}
+特别地，$v$ 的三个分量非零且同号。
+\end{lem}
+\begin{proof}
+在任意形状处记 $H=\adj A_-$，$E$ 按该形状取值。展开余子式可得
+\begin{align}
+ H_{jj}+H_{kk}-2H_{jk}&=A_0 C_0,\qquad H_{jj}+H_{kk}+2H_{jk}=B_0D_0,\label{cof}\\
+ H_{jk}&=a(E-b^2-c^2)+bc(1+a^2-E). \notag
+\end{align}
+事实上 $H_{jk}=(ab-c)(ac-b)-E(bc-a)$，而 $H_{jj}+H_{kk}=E(1+a^2+b^2+c^2-E)-(ab-c)^2-(ac-b)^2$。由于 $H\succeq0$ 且 $b+c<1-a$，第一式给出 $(b+c)^2\le E\le(1-a)^2$，内点处为严格不等式。因此在整个 $\Omega$ 上有 $H_{jk}>0$。边界上 $H$ 秩为一，连续标量 $h=(Hg)_j$ 满足 $h^2=H_{jj}G>0$，故在任意两个边界点同号。
+沿 $z_*+t(e^{(j)}-e^{(k)})$，记 $p=H_{jj}(0),\ q=H_{kk}(0),\ m=H_{jk}(0)>0$。对应三项依次为 $p-Et,q+Et,m$。在端点 $t_-<0<t_+$ 处，
+\[
+ (p-Et)(q+Et)=m^2,\qquad h(t)=-t\big[(p-Et)v_j-mv_k\big].
+\]
+第二式来自 $g=M_-v$ 及端点处的 $H(t)A_-(t)=0$。两个数 $p-Et_\pm$ 是方程 $x(p+q-x)=m^2$ 的相异两根。利用根的和与积得
+\[
+ 4h(t_-)h(t_+)=(-t_-)t_+m
+ \left[A_0C_0(v_j+v_k)^2-B_0D_0(v_j-v_k)^2\right].
+\]
+式 \eqref{gap} 得证。由 $B_0D_0>A_0C_0>0$ 可得 $v_jv_k>0$。轮换指标即得同号性。
+\end{proof}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{secant.pdf}
+\caption{取 $d=(0.12,0.15,0.18)$ 和 $z_*=(1,1,1)/3$ 得到的实际截面。割线保持 $z_1$ 固定。两端的对角余子式互换，$H_{23}$ 保持不变。图中只使用完整矩阵族。}
+\end{figure}
+
+\section{接触点的两组独立变分}\label{diff}
+本节不另标注形状时均在 $z_*$ 取值。置
+\[
+ X=A-ff^\top,\quad Y=M_--gg^\top,\quad
+ r=A^{-1}f,\quad v=M_-^{-1}g,\quad P_*=\det A=\det M_->0.
+\]
+两个残余矩阵都奇异，故秩一行列式公式给出
+\begin{equation}\label{unit}
+ r^\top Ar=v^\top M_-v=1,\qquad
+ \adj X=P_*rr^\top,\quad\adj Y=P_*vv^\top .
+\end{equation}
+例如 $A^{-1/2}XA^{-1/2}=I-ww^\top$，其中 $w=A^{-1/2}f$ 为单位向量。特别地，两个残余矩阵均为秩二。
+对 $\sum n_i=0$ 定义 $\ell_r(n)=\sum r_i^2 n_i$ 及
+\[
+ m(d,r)=2(d^\top r)^2+2\sum_{\cyc}d_i r_jr_k .
+\]
+\begin{lem}\label{balance}
+对前面定义的 $\beta,\gamma,\eta$，有
+\begin{align}
+ \beta\ell_r(n)&=(\beta-\gamma)\ell_v(n) \qquad(\sum n_i=0),\label{linear}\\
+ 2(\gamma-\eta)&=\beta m(d,r)+(\gamma-\beta)m(-d,v).\label{radial}
+\end{align}
+\end{lem}
+\begin{proof}
+令 $z(\tau)=z_*+\tau n,\ d(\tau)=(1+\tau k)d$，所得完整块记为 $A_\pm(\tau)$。分别给 $f,g$ 乘以
+\[
+ u(\tau)=(f^\top A_+(\tau)^{-1}f)^{-1/2},\qquad
+ w(\tau)=(g^\top A_-(\tau)^{-1}g)^{-1/2}.
+\]
+两个函数在零点均取一，在零点两侧充分小的邻域内光滑。由 \eqref{unit} 后的投影表示，残余块始终半正定且奇异。与这些数据对应的双随机表为
+\[
+ C(\tau)=B+\tau k(B-J+H)+(1-u(\tau))H_f+(1-w(\tau))H_g.
+\]
+其中 $B-J+H$ 只改变两组列和，$C(\tau)$ 的行和、列和始终为一，严格正性由连续性保持。对这张新表应用引理 \ref{real}，取公共倍率为一。即便某个单独倍率大于一，曲线也仍可行。
+求导得 $2u'(0)=\ell_r(n)+k m(d,r)$ 及 $2w'(0)=\ell_v(n)+k m(-d,v)$。由速度与 $R$ 正交得 $k(\gamma-\eta)=\beta u'(0)+(\gamma-\beta)w'(0)$。分离两类变分即得两式。
+\end{proof}
+\begin{lem}\label{weak}
+有 $\beta>0$。令 $\alpha=(\beta-\gamma)/\beta$，则
+\begin{equation}\label{weakineq}
+  0<\alpha<1,\qquad X_{ii}\le\alpha Y_{ii}\quad (1\le i\le3).
+\end{equation}
+\end{lem}
+\begin{proof}
+写 $D_X(t)=\det(X+t\diag n)$，$D_Y$ 同理。令 $C(n)=n_1n_2n_3,\ Q_X(n)=\sum_{\cyc}X_{ii}n_jn_k$。由 \eqref{unit} 展开得
+\begin{align}
+ D_X(t)&=tP_*\ell_r(n)+t^2Q_X(n)+t^3C(n),\notag\\
+ D_Y(t)-D_X(t)&=Q(z_*+tn)=t(D(n)-tH(n)), \label{exp}\\
+ D(n)&=P_*(\ell_v(n)-\ell_r(n)),\qquad H(n)=Q_X(n)-Q_Y(n).\notag
+\end{align}
+引理 \ref{outer} 给出 $n\ne0$ 时 $H(n)>0$。线性泛函 $\ell_v$ 在切平面上不恒为零。否则各 $v_i^2$ 相等，由引理 \ref{secant} 知 $v$ 为 $\one$ 的非零倍数。但 $Yv=0$，而由互补列对的第一行有 $\one^\top Y\one=16 B_{13}B_{14}>0$。
+选择 $\ell_v(n)<0$ 的方向。若 $D(n)>0$，则对充分小的正 $t$，有 $Q>0$ 而 $D_Y(t)<0$，与 \eqref{law} 矛盾。因此 $\ell_v(n)-\ell_r(n)\le0$。由 \eqref{linear}，$\beta(\ell_v(n)-\ell_r(n))=\gamma\ell_v(n)<0$，故 $\beta>0$ 且 $\alpha<1$。又 $\ell_r=\alpha\ell_v$，所以 $D=P_*(1-\alpha)\ell_v$ 不恒为零。
+若 $D(n)\ne0$，取第二交点 $t=D(n)/H(n)$。由 \eqref{law}，此处 $D_X(t)=D_Y(t)\ge0$。在 $D_X(t)-\alpha D_Y(t)$ 中一次项抵消。除以 $t^2$ 再乘以 $H(n)$ 得
+\begin{equation}\label{direction}
+ H(n)(Q_X(n)-\alpha Q_Y(n))+(1-\alpha)D(n)C(n)\ge0 .
+\end{equation}
+左端为多项式，由稠密性可延拓至 $D=0$。此时也可知 $Q=0$ 是一条真椭圆，且在 $z_*$ 梯度非零。取 $n=e^{(j)}-e^{(k)}$，则 $C(n)=0,\ Q_X(n)=-X_{ii}$，得到所需弱不等式。若 $\alpha\le0$，半正定矩阵 $X$ 的对角元全为零，与秩二矛盾。
+\end{proof}
+
+\section{两个相反的符号}\label{endproof}
+置 $s=\sqrt{\alpha}\,v$。由 \eqref{linear}，各平方差组成的向量垂直于迹零平面。记
+\begin{equation}\label{mu}
+ r_i^2-s_i^2=\mu\quad(i=1,2,3),\qquad L=\sum_{\cyc}d_i(r_jr_k+s_js_k).
+\end{equation}
+将第二块归一化等式按比例缩放，再从第一块减去，得
+\begin{equation}\label{norm}
+ 1-\alpha=r^\top Ar-s^\top M_-s=\mu+2L+(d^\top r)^2-(d^\top s)^2.
+\end{equation}
+在 \eqref{radial} 中使用 $\gamma=\beta(1-\alpha)$ 与 $m(-d,s)=\alpha m(-d,v)$，代入 \eqref{norm}，得到精确的径向恒等式
+\begin{equation}\label{positive}
+                    \boxed{\ \beta(\mu+L)=\eta>0.\ }
+\end{equation}
+\begin{proof}[\textnormal{\bfseries
+定理 \ref{main} 的证明收尾
+}]
+沿用割线引理的 $a,b,c,E$。对每个循环指标引入
+\begin{align*}
+ x&=\frac{E-b^2-c^2}{2bc}>1,& y&=\frac{1+a^2-E}{2a}>1,\\
+ R_0&=r_jr_k,& S&=s_js_k>0,\qquad T=s_j^2+s_k^2,\\
+ p_i&=R_0+S+y\mu,& q_i&=S-R_0+x\mu .
+\end{align*}
+对 $s$ 应用 \eqref{gap}，将 $A_0,B_0$ 依次写作 $2bc(x\mp1)$，将 $C_0,D_0$ 依次写作 $2a(y\mp1)$，得
+\begin{equation}\label{gap2}
+  \mathcal G:=2(xy+1)S-(x+y)T>0,\qquad T<2xS .
+\end{equation}
+后一不等式来自 $xy+1<x(x+y)$。令 $4abc\lambda_i=f_i^2-\alpha g_i^2-E(1-\alpha)=\alpha Y_{ii}-X_{ii}\ge0$。要合并两个估计，先写
+\begin{align*}
+ f_i&=Er_i+(ab+c)r_j+(ac+b)r_k,\\
+ \sqrt{\alpha}g_i&=Es_i+(ab-c)s_j+(ac-b)s_k.
+\end{align*}
+两式平方相减，再用 \eqref{norm} 消去 $1-\alpha$。含 $r_i r_j,r_i r_k,s_i s_j,s_i s_k$ 的项抵消。代入 \eqref{mu} 得
+\[
+ \lambda_i=(1-xy)\mu+T-x(R_0+S)+y(R_0-S).
+\]
+由 $R_0^2=S^2+\mu T+\mu^2$ 展开得
+\begin{equation}\label{twosigns}
+ \begin{aligned}
+ p_iq_i&=-\mu\lambda_i,\\
+ (x^2-1)p_i+(y^2-1)q_i+(x+y)\lambda_i&=-\mathcal G.
+ \end{aligned}
+\end{equation}
+因此 $p_i,q_i$ 不能同时非负。若 $\mu\ge0$，三个乘积 $r_jr_k$ 中至少有一个非负。取对应指标，则 $p_i>0$，且
+\[
+ (S+x\mu)^2-R_0^2=\mu(2xS-T)+\mu^2(x^2-1)\ge0 .
+\]
+由于 $S+x\mu>0$，故 $q_i\ge0$，矛盾。因此 $\mu<0$。现在每个指标均有 $p_iq_i\ge0$，若 $p_i>0$ 则又有 $q_i\ge0$。可见全部 $p_i\le0$。以正权求和并使用 $\sum_i E_i=1+\|d\|^2$，得
+\begin{equation}\label{negative}
+ 0\ge\sum_i d_i p_i=L+\frac{\mu}{2}\sum_i(1+d_i^2-E_i)=L+\mu.
+\end{equation}
+这与 \eqref{positive} 及 $\beta>0$ 矛盾。
+\end{proof}
+\section{概率空间中的推论}\label{conseq}
+\begin{cor}\label{rad}
+任给行和、列和为零的非零实矩阵 $D$，存在有限的 $\rho(D)\ge0$，满足
+\[
+ \{t\ge0:J+tD\in\U\}=[0,\rho(D)].
+\]
+集合 $\U$ 可缩。对任意实矩阵 $C$ 和 $0\le t\le1$，有
+\[
+ \operatorname{dist}(R_tC,\U)\le t\,\operatorname{dist}(C,\U).
+\]
+补集 $\B_4\setminus\U$ 可形变收缩至 $\partial\B_4\setminus\U$。
+\end{cor}
+\begin{proof}
+紧性给出最大半径，定理 \ref{main} 填满区间。同伦 $R_{1-s}$ 把 $\U$ 收缩到 $J$。将 $R_t$ 用于最近点即得距离不等式。对 $C\in\B_4\setminus\U$，向外因子 $a=(1-4\min C_{ij})^{-1}$ 连续、有限且至少为一。让因子从 $1$ 线性变到 $a$，将 $C$ 推至 $R_a C$。整条向外线段都不可行，边界点保持不动。
+\end{proof}
+\begin{cor}\label{centre}
+$\U$ 的唯一星心是 $J$。
+\end{cor}
+\begin{proof}
+任意集合的星心集合都是凸的。对两个星心 $P,Q$ 和集合中一点 $X$，先填满 $[Q,X]$，再从 $P$ 连到这条线段，就填满整个三角形。行列独立置换保持星心。若有另一个星心 $C\ne J$，其有限轨道的平均值为 $J$，且轨道仿射张成整个行列和固定的空间。事实上，必有矩形差 $C_{ij}-C_{il}-C_{kj}+C_{kl}\ne0$，否则由固定边际可得 $C=J$。用原表减去单独交换两行、单独交换两列所得两表，再加上同时交换所得表，得到 $(e_i-e_k)(e_j-e_l)^\top$ 的非零倍数。它的各种置换张成九维平移空间。因此轨道平均是轨道凸包的内点，推出 $J$ 有一个完全可行的邻域，与文献 \cite[定理 4]{be} 或下文命题 \ref{cone} 矛盾。
+\end{proof}
+\begin{cor}\label{lift}
+对每个非均匀的 $B\in\U$，至少一个酉实现在一条单侧连续弧上，能对每个充分小的 $s\ge0$ 实现 $R_{1-s}B$。因此至少一个实现不是 $\sum_{ij}|U_{ij}|$ 的局部极大点。若所有实现仅相差行列相位及可能的复共轭，则全都不是局部极大点。
+\end{cor}
+\begin{proof}
+由紧性及主定理，满足 $0<s<1,\ V\in U(4),\ \Phi(V)=R_{1-s}B$ 的半代数集在某个 $(0,U_0)$ 处有聚点。利用半代数曲线选择与一元单调性 \cite{bcr}，缩短弧并用 $s$ 作参数，即得连续分支。严格凹函数 $h(B)=\sum_{ij}\sqrt{B_{ij}}$ 在 $J$ 处有唯一最大值，沿弧向中心移动时严格增加。最后应用上述对称性即可。
+\end{proof}
+这是对同一概率表的整条纤维所作的存在性断言。若预指定的实现位于另一个分支，该弧未必趋近它。这个区别对近 Hadamard 问题很重要 \cite{ah}。
+
+\section{均匀表处的方向与中心球体积}\label{directions}
+写 $D=WMW^\top$。定义 $p_\pi(M)=\prod_i M_{i,\pi(i)}$ 及 $p(M)=\max_{\pi\in S_3}p_\pi(M)$，不乘排列的奇偶符号。这里重述档案 \cite{repo} 中的局部计算，因为切方向和真正可行的射线对混合问题有不同影响。
+\begin{prop}\label{cone}
+若 $p(M)<0$，则射线半径为零。若 $p(M)>0$，则射线有一段除 $J$ 外全为内点的初段。因此 $J$ 处的 Bouligand 切锥恰为 $\{WMW^\top:p(M)\ge0\}$。
+\end{prop}
+\begin{proof}
+若六个乘积全负，各项均非零。比较仅差一次换位的排列可知，每个符号矩形四角的乘积均为正。因此符号分解为行符号乘列符号，两组三元组的乘积相反。必要时将两组同时反号，再分别作偶数次行列变号即可化为全负。由 \eqref{walsh}，这些变号都来自原表的置换。
+假设这样的表可实现，将正半径吸收进 $M=[-q,-h,-k]$，其中 $q,h,k$ 各项均正。在实现形状处置 $\Delta=\adj A_+,\ \Gamma=\adj A_-$。共同对角元 $E_l=z_l+q_l^2$ 满足
+\[
+ (q_i+q_j)^2\le E_l\le(1-q_l)^2,\qquad \{i,j,l\}=\{1,2,3\}.
+\]
+事实上 $W^\top(e^{(1)}+e^{(l+1)})=e^{(l)}$，故 $E_l$ 为 $n_1+n_{l+1}$ 的长度平方。对另两行使用反三角不等式，对这两行使用三角不等式即可。展开余子式得
+\begin{align*}
+ \Delta_{ii}&=\Gamma_{ii}+4q_1q_2q_3,\qquad \Gamma_{ii}\ge0,\\
+ \Delta_{ij},\,\Gamma_{ij}&=q_iq_j(1-z_l)\ \pm\ q_l(E_l-q_i^2-q_j^2)\quad(i\ne j).
+\end{align*}
+取符号前两项都非负，故 $\Delta_{ij}\ge|\Gamma_{ij}|$，对角项严格。于是 $(h+k)^\top\Delta(h+k)>(h-k)^\top\Gamma(h-k)$，但由引理 \ref{real} 两者均等于 $P$，矛盾。由于 $M_{ij}=B_{11}+B_{1,j+1}+B_{i+1,1}+B_{i+1,j+1}-1$，这也证明任一酉随机表的每一格都属于某个质量至少为一的 $2\times2$ 子表。该禁区结论的已有公开证明见 \cite{prior}。
+反过来，重排列使 $M_{11}M_{22}M_{33}>0$。令 $H_0=[\one/2\ W]$，$Z_i=\diag(2W_{\cdot i})$，$X_i=H_0Z_iH_0$，$S_i=Z_iX_i$。三个 $X_i$ 是三种双对换，分别与同指标的 $Z_i$ 交换，与异指标的 $Z_j$ 反交换。因而 $S_i$ 是可交换的对称对合，指标互异时 $S_iS_j=-S_k$。令 $K=\sum_{i\ne j}a_{ij}Z_iX_j$，取
+\[
+ U(r)=(I+r^2K/2)(I-r^2K/2)^{-1}
+       \prod_{i=1}^3\frac{I+\mathrm i r s_i S_i}{\sqrt{1+r^2s_i^2}}\,H_0 .
+\]
+因 $K$ 反对称，$U(r)$ 为酉矩阵。其模方表的 Walsh 坐标为 $\tr(Z_iU Z_jU^*)/4$。当 $K=0$，相乘得到对角矩阵，按循环指标第 $i$ 项为 $4r^2s_js_k/[(1+r^2s_j^2)(1+r^2s_k^2)]$。来自 $K$ 的 $r^2$ 阶贡献为 $\tr(Z_i[K,X_j])/4$，对非对角项为 $2a_{ij}$，对角项为零。因此 $r^{-2}W^\top\Phi(U(r))W$ 解析延拓至 $r=0$，此时各项为
+\[
+       2a_{ij}\ (i\ne j),\qquad 4(s_2s_3,s_1s_3,s_1s_2)\ \text{（对角元）}.
+\]
+取 $a_{ij}=M_{ij}/2$，$s_1=\tfrac12\sqrt{M_{22}M_{33}/M_{11}}$，$s_2=M_{33}/(4s_1)$，$s_3=M_{22}/(4s_1)$。参数雅可比行列式绝对值为 $2^6\cdot128|s_1s_2s_3|>0$。由隐函数定理，对充分小的 $r$ 能解出目标 $M$ 及其邻近目标。令 $t=r^2$ 即得。若某个排列乘积为零，可任意小地扰动其中的零项使之为正。取割线方向的极限得到切锥结论。
+\end{proof}
+\begin{prop}\label{rankone}
+设 $M=xy^\top$，$x,y\in\R^3$ 均非零。若两向量都没有零坐标，则半径为正当且仅当 $(\prod x_i)(\prod y_i)>0$。若一方恰有两个非零坐标而另一方有三个，半径为零。含零坐标的其余情形，整条射线的双随机部分均可实现。
+\end{prop}
+\begin{proof}
+第一条由命题 \ref{cone} 得到。其余情形必要时转置，再重排列令 $y=(0,b,c)$。此时 $d=0$，$A_\pm=\diag z$，半径 $t>0$ 处两组列差的 Walsh 坐标为 $t(b+c)x,t(b-c)x$。若 $x$ 无零项且 $bc\ne0$，至少一组非零列差迫使各 $z_i>0$。两个残余行列式同时为零要求
+\[
+ t^2(b+c)^2\sum_i x_i^2/z_i=1=t^2(b-c)^2\sum_i x_i^2/z_i ,
+\]
+这不可能。若 $x$ 有零项，取 $z_i=|x_i|/\|x\|_1$。由于 $Wy$ 能取到两个极值 $\pm(|b|+|c|)/2$，且 $\max_i|(Wx)_i|=\|x\|_1/2$，概率非负等价于 $t\|x\|_1(|b|+|c|)\le1$。由加权 Cauchy--Schwarz 不等式两个残余块均半正定，并且在零坐标处奇异。若 $x$ 无零项而 $bc=0$，两个平方倍率相同。开单纯形上的函数 $\sum x_i^2/z_i$ 取到最小值 $\|x\|_1^2$，且无上界。因此每个允许的 $t$ 都能解出公共行列式方程，再用 Cauchy--Schwarz 不等式即得半正定性。
+\end{proof}
+取 $y=(1,1,1)^\top$。在 $x=(1,0,0)^\top$ 处半径为 $1/3$，而在 $x=(1,\epsilon,0)^\top$ 处只要 $\epsilon\ne0$，半径便为零。因此方向归一化以后 $\rho$ 仍不连续。紧性保证它在单位球面上是上半连续的。特别地，切锥严格包含所有可行射线的并。
+\begin{cor}\label{vol}
+令 $V(r)$ 表示在固定边际仿射空间中，$\U$ 占以 $J$ 为中心、半径 $r$ 的整个 Frobenius 球的九维体积分数。则 $V$ 单调不增，且
+\[
+             \lim_{r\downarrow0}V(r)=\frac{31}{32},
+             \qquad V(r)<\frac{31}{32}\quad(r>0).
+\]
+\end{cor}
+\begin{proof}
+把球缩放至单位半径后，定理 \ref{main} 给出嵌套的可行集合。除去九个坐标超平面，由前述符号分解，$512$ 个等角符号区中恰有 $16$ 个的排列乘积全负。Walsh 坐标保持距离。命题 \ref{cone} 及有界收敛定理给出极限。为证严格性，取命题 \ref{rankone} 所述非零坐标数分别为二和三的方向，在球内该射线上取一个非中心点。由闭性，它有不可行邻域。以适当符号扰动缺失的坐标，便知这个邻域与 $p>0$ 相交于正体积开集。这是十六个禁区以外的额外损失。
+\end{proof}
+
+\section{均匀噪声与两行混合}\label{mixing}
+称 $A\in\B_4$ 为左保持矩阵，若对所有 $B\in\U$ 均有 $AB\in\U$。定理 \ref{main} 表明，$D_s=(1-s)J+sI$ 在 $0\le s\le1$ 时同时左、右保持酉随机性，因为 $D_s B=BD_s=R_sB$。这些噪声矩阵满足 $D_sD_t=D_{st}$。下面的定理给出其他噪声必须满足的限制。
+\begin{thm}\label{pres}
+设 $A\in\B_4$，$L=W^\top AW$。
+\begin{enumerate}
+\item 若 $A$ 奇异，则它是左保持矩阵当且仅当 $L$ 至多有一个非零行。
+\item 若 $A$ 可逆且为左保持矩阵，则 $L$ 的每行每列恰有一个非零元，且三个非零元的乘积为正。
+\end{enumerate}
+即便仅假定对 $\U$ 中充分靠近 $J$ 的表保持可实现性，上述必要条件也成立。
+\end{thm}
+\begin{proof}
+左乘在 Walsh 坐标中为 $M\mapsto LM$。任取三个坐标均非零的 $x$，选取同样无零坐标且 $\prod y_i$ 与 $\prod x_i$ 同号的 $y$。由命题 \ref{cone}，$xy^\top$ 方向上充分短的正步长都可行。若 $Lx$ 无零坐标，则 $\prod (Lx)_i$ 必与 $\prod x_i$ 同号。由命题 \ref{rankone}，$Lx$ 恰有两个非零坐标也不可能。
+若 $L$ 无零行，则 $\prod (Lx)_i$ 必在每个坐标平面上恒为零。否则在某个小球上它有固定的非零符号，而 $\prod x_i$ 同时取两种符号。由于实向量空间不能被有限个真子空间覆盖，每个坐标平面必等于某一行的核平面。这正是所述单项矩阵条件，乘积为正。此时 $A$ 在 $\R\one\oplus\one^\perp$ 上可逆。
+若 $L$ 恰有两个非零行，取 $x$ 避开所有坐标平面及两行的核平面，则 $Lx$ 恰有两个非零坐标，已排除。反之，若至多有一个非零行，则 $LM$ 为零或形如 $e_i y^\top$。由于 $AB$ 双随机，可用命题 \ref{rankone}。
+\end{proof}
+Poon 和 Tsing \cite{pt} 沿用当时的术语，用 orthostochastic 指复酉实现。他们已证明在四阶及以上，有限次两坐标平均的乘积可以失去酉可实现性。下面对每个混合参数给出障碍，并将它定位到任意小的尺度。
+\begin{cor}\label{rowmix}
+取 $0<\theta<1$，令 $T_\theta=(1-\theta)I+\theta P_{12}$，其中 $P_{12}$ 交换前两行。存在任意靠近 $J$ 的酉随机内点 $B$，满足
+\[
+       (D_sT_\theta)B\notin\U\qquad\text{for every }0<s\le1 .
+\]
+两个因子本身都酉随机。特别地，即使两个因子都是任意靠近 $J$ 的内点，乘积仍可失去酉可实现性。
+\end{cor}
+\begin{proof}
+取 $\epsilon=\theta(1-\theta)$，$x=(1,1,\epsilon)^\top,\ y=(1,1,1)^\top$。对充分小的 $t>0$ 取 $B=J+tWxy^\top W^\top$。六个排列乘积全正。但
+\[
+ W^\top T_\theta W x
+  =\big(1,\ (1-\theta)(1-\theta^2),\ -\theta^2(2-\theta)\big)^\top .
+\]
+输出的六个排列乘积均严格为负，再乘以正的 $s$ 仍不改变符号。对输入、输出分别应用命题 \ref{cone}。正弦平方为 $\theta$ 的实平面旋转实现 $T_\theta$，定理 \ref{main} 给出 $D_sT_\theta$ 的酉实现。由于 $W^\top T_\theta W$ 的对角线为 $(1,1-\theta,1-\theta)$，由命题 \ref{cone} 知，充分小的正数 $s$ 使 $D_sT_\theta$ 成为内点。令 $s,t$ 分别充分小即可。
+\end{proof}
+还可将上例具体化，完全消去充分小的参数。取 $x=(1,1,1/4)^\top,\ y=\one\in\R^3,\ t=4/63,\ \theta=1/2$。下面直接核验输入。
+\[
+ B=\frac1{126}\begin{pmatrix}
+ 45&27&27&27\\30&32&32&32\\30&32&32&32\\21&35&35&35
+ \end{pmatrix},\qquad z_*=(31,31,1)^\top/63.
+\]
+在此形状处，$63^2X_1$ 和 $63^2Y_1$ 的特征值依次为 $(0,1890,1980)$ 和 $(0,1986,2016)$，故 $B\in\U$。平均第一、二行后，保留公因子 $t$，左侧 Walsh 向量变为 $(1,3/8,-3/8)^\top$。因此 $T_{1/2}B\notin\U$。这也给出一个有理例子，其中 $B$ 与其行置换的中点不可行。
+\begin{prop}\label{exactradius}
+令 $0<k<1$，$x_k=(1,1,k)^\top$，$D_k=Wx_k\one^\top W^\top$，此处 $\one\in\R^3$。则
+\[
+ \boxed{\quad\rho(D_k)=\frac{k}{4-k^2}.\quad}
+\]
+\end{prop}
+\begin{proof}
+考虑 $J+tD_k$，取 $t>0$。逐项非负的范围止于 $t=1/[3(2-k)]$，故 $3kt<1$。此时 $d=t x_k,\ f=2d,\ g=0$。记 $z=(u,v,w)$，$u+v=1-w,\ p=uv$。写 $X=X_1,\ Y=Y_1$，展开得
+\[
+ \frac{\det X-\det Y}{4t^2}=k^4t^2-k^2p-4k^2t^2+2kt+w^2-w.
+\]
+两行列式相等时解出 $p$ 并代回，有 $k^2\det X=(w-kt)^2(w+2kt-1)$。若 $w=kt$，则
+\[
+ (u-v)^2=\frac{1-3kt}{k}\,[k-(4-k^2)t].
+\]
+另一情形 $w=1-2kt$ 给出 $u=v=kt$，此时 $X$ 的第 $1,3$ 主子式为 $t(1-3kt)[k-(4-k^2)t]$。两种情形均给出所述上界。
+取 $t=k/(4-k^2)$，选择 $w=kt,\ u=v=(1-w)/2$。两个行列式均为零，二阶顺序主子式分别为 $t(1-3kt)^2/k$ 及 $t(1-kt)^2/k$。因 $kt<1/3$ 且 $t<1/3$，两块左上角的对角元均为正。Schur 补为零，故由引理 \ref{real} 得到端点可行。定理 \ref{main} 填满区间。
+\end{proof}
+因而在推论 \ref{rowmix} 中，若不要求输入为内点，可显式取 $k=\theta(1-\theta)$ 及任意 $0<t\le k/(4-k^2)$。
+\section{本论证留下的问题}
+证明利用了两个互补的二维子空间。它们的 Bloch 向量位于实三维空间，形状平面为二维，两个行列式之差至多二次。增加第三组列对或提高互补空间维数都会改变这些性质。本文没有推出 $n\ge5$ 的一般结论。即使在四阶，定理 \ref{pres} 中可逆情形的必要条件对于各向异性缩放是否充分，本文也未解决。像集的收缩同样无法直接给出指定相位纤维的收缩。
+下面收录同一研究计划的其他结果。定理 \ref{main} 的证明不依赖这些附录。对只列述而引用原证的结果，请保留相应手稿或研究笔记中的假设及核验范围。
+\appendix
+\section{相位重数与代数判据}\label{phases}
+约去左右对角相位，保留行列标签，共轭类分别计数。记等价类数为 $\nu(B)$，空纤维的计数为零。
+\begin{prop}\label{parity}
+若 $n\ge4$ 且严格正双随机表为去相位模方映射的正则值，则 $\nu(B)$ 有限且为四的倍数。
+\end{prop}
+\begin{proof}
+在严格正表上，有效相位环面作用自由，其商为 $d=(n-1)^2$ 维光滑流形。由 $U(n)$ 紧，诱导到正表开集的映射为适当映射，故正则纤维有限。将首行首列调成正实数，可知共轭不动轨道恰为实轨道。其像是维数至多 $n(n-1)/2$ 的相对闭半代数集。在实代表处，只有实反对称方向对模方有一阶贡献，故这些像都是临界值。
+去掉该像后，目标仍道路连通，因为被去掉的集合余维至少为三，可微扰道路避开其有限光滑分层。在剩余定义域上共轭作用自由，再取商得到同维流形间的适当映射。其模二映射度为零。事实上，取三阶对角为零、非对角为 $1/2$ 的块与单位矩阵直和，前两列仅在一项有非零重叠，故不可行。由闭性，充分小的均匀混合仍不可行，从而存在严格正的空纤维值。第二次取商后正则计数为偶数，结论得证。
+\end{proof}
+\shead{中心附近的一般重数。}\old{phase_count}{相位计数稿}定理 1 在该稿指定的结式例外集之外给出更细的结论。令 $k=\#\{\pi:p_\pi(M)>0\}$，则对充分小的正 $t$，两侧的 $\nu(J\pm tD)$ 分别为 $2k$ 和 $12-2k$。带标签实 Hadamard 矩阵附近的六条解析提升按 $p_\pi$ 的符号选择方向，六次式给出共轭对数的上界。六个符号之积为正，且整体反号互换 $k$ 和 $6-k$，由此得到符号区计数。
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$k$&0&2&4&6\\\midrule
+$\nu(J+tD)$&0&4&8&12\\
+开符号区数&16&240&240&16\\
+中心球极限占比&$1/32$&$15/32$&$15/32$&$1/32$\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subsection{旧六次式的符号推论}
+现在回到\old{phase_count}{相位计数稿}定理 5 的相位坐标。下文从定理 \ref{main} 直接证明所需的符号，不需要原稿为证明逆向归约而使用的一般碰撞分析。
+对逐项严格正的双随机表，将四列记为 $a,b,c,d$，令
+\[
+ l_i=a_ib_i,\quad h_i=c_id_i,\quad
+ \delta_{ij}=(a_i a_j+b_i b_j-c_i c_j-d_i d_j)/2.
+\]
+定义对称矩阵 $X(x,y)$，对角元为 $l_1,l_2,l_3$，并令
+\[
+ X_{12}=(x-l_1-l_2)/2,\quad X_{13}=y,\quad
+ X_{23}=(l_4-l_1-l_2-l_3)/2-X_{12}-y .
+\]
+取 $Y_{ii}=h_i$，非对角项为 $Y_{ij}=X_{ij}+\delta_{ij}$。本节的 $X,Y$ 专指这两个平面相位 Gram 矩阵。将两多项式均按关于 $y$ 的二次式补齐，取原始定号结式
+\[
+ f_B(x)=\operatorname{Res}_y(\det X,\det Y),\qquad
+ T_B(x)=4l_1l_2-(x-l_1-l_2)^2,\qquad I_B=\{x:T_B(x)>0\}.
+\]
+$\mathcal E f_B$ 表示固定 $x$ 时 $f_{R_tB}$ 在 $t=1$ 的导数。
+\begin{lem}\label{resultantsign}
+表可行必使 $f_B$ 在 $\overline I_B$ 内有零点。反过来，若某个 $x\in I_B$ 使 $f_B(x)<0$，则表可行。在两个端点均有 $f_B\ge0$。
+\end{lem}
+\begin{proof}
+复数 $U_{i1}\overline{U_{i2}}$ 之和为零。前三项作为平面向量的 Gram 矩阵为 $X$，其中 $x$ 为前两项之和的模平方。前两列张成空间的投影与互补投影的关系给出后一对的偏移量 $\delta_{ij}$。故两个行列式同时为零。
+若开区间上有 $f_B(x)<0$，则二次式 $\det X$ 的首项系数为 $-x<0$，结式等于 $x^2$ 乘以 $\det Y$ 在其两根处的值的乘积。因此两根相异且为实数，两值异号。由于二阶顺序主子式严格正，两点均有 $X\succeq0$，两点之间则有 $X\succ0$。故平面凸集 $\{(x,y):X\succeq0\}$ 有内点，由条目有界知它紧，且其边界连通、由奇异矩阵组成。
+在该边界上任取一点，实现前三个平面向量，再补上其和的相反数，由 $a,b$ 恢复前两列。任取正交补基，由引理 \ref{real} 的投影恒等式逐项可得，互补 Bloch 向量中前三个的 Gram 矩阵为 $4Y+ee^\top$，其中 $e=(c_i-d_i)_{i=1}^3$。因此 $Y$ 至多有一个负特征值。在行列式为正的端点，$Y$ 正定。沿边界走向行列式为负的点，首次遇到奇异 $Y$ 时仍有 $Y\succeq0$。由引理 \ref{real} 的轴选取构造即可补出后两列，第四个向量由闭合性确定。
+当 $T_B=0$ 时前两向量共线。对应的二阶块为秩一，故 $\det X$ 是关于 $y$ 的一次式平方乘以负常数。由连续性或 Sylvester 行列式，补齐次数的结式非负，包括一次式退化为常数的情形。
+\end{proof}
+\begin{thm}\label{radtest}
+设 $f_B(x)=(x-\xi)^2q(x)$，$\xi\in I_B$ 且 $q$ 在 $\overline I_B$ 上严格正，则 $(\mathcal E f_B)(\xi)\ge0$。
+\end{thm}
+\begin{proof}
+若导数为负，当 $t>1$ 充分靠近一时有 $f_{R_tB}(\xi)<0$，故由引理 \ref{resultantsign} 可行。而当 $t<1$ 充分靠近一时，多项式在移动的整个闭区间上严格正。事实上，在 $(1,\xi)$ 的邻域中导数仍严格负，邻域外由紧性，在 $t=1$ 时有一致的严格正下界，端点稍作外延亦成立。于是较小半径不可行，与定理 \ref{main} 矛盾。
+\end{proof}
+\shead{Hermite 判据。}现在取消 $q>0$ 的假设，要求 $f_B$ 为六次、$\xi$ 恰二重、$q$ 无重根且 $(\mathcal E f_B)(\xi)<0$。则 $q$ 在物理闭区间上有实根。否则由端点结论，它在全段严格正。对 $\R[x]/(q)$ 上的迹型 $H_a=(\operatorname{Tr}(a x^{i+j}))_{0\le i,j<4}$，记其正惯性指数减负惯性指数为 $\sigma_a$。闭区间内不同实根数为
+\[
+ \frac{\sigma_1+\sigma_{T_B}+\deg\gcd(q,T_B)}{2}.
+\]
+分解为实因子与共轭因子便知，两个签名之和对内点实根计两次，对端点计一次，对其余根计零次。
+记 $m_j$ 为六根按重数计的幂和，$m_0=6$，$D_j=\det(m_{r+s})_{0\le r,s<j}$。则
+\begin{equation}\label{D5}
+             D_5>0\quad\Longrightarrow\quad D_2,D_3,D_4>0 .
+\end{equation}
+在五个相异根处求值，将共轭坐标拆为实部和虚部后，所得实变换可逆。每个实根按重数贡献正平方，每对共轭根贡献一正一负。由于 $q$ 有实根，其实根数为二或四。因此可能的惯性只有 $(4,1)$ 和 $(5,0)$，行列式为正只留下后者。这就在上述整个负导数层上证明了 \eqref{D5}，不需要倒数核坐标图的限制。单凭这个蕴涵仍不能判定实根是否位于物理区间内。
+
+\section{一个尖锐的必要不等式与一种失效的构造}
+将行与列分别分为两对，共有九个划分 $\pi$。对每个划分中的四个块 $Q$ 定义
+\[
+ Q=\begin{pmatrix}a&b\\c&d\end{pmatrix},\quad
+ m_Q=(a+c-b-d)^2+4(ab+cd),\quad I_Q=[m_Q-8\sqrt{abcd},m_Q+8\sqrt{abcd}],
+\]
+\[
+ G(B)=\min_\pi\bigl(\min_{Q\in\pi}\sup I_Q-\max_{Q\in\pi}\inf I_Q\bigr),
+ \qquad b_0=\min_{ij}B_{ij}.
+\]
+\begin{prop}\label{blockgap}
+在 $\U$ 上有 $G\ge0$。对任意 $B\in\B_4$ 及 $0\le s\le1$，
+\[
+ G(R_s B)\ \ge\ s^2G(B)+8b_0s(1-s)+(1-s)^2 .
+\]
+\end{prop}
+\begin{proof}
+设酉实现中对应于 $Q$ 的块为 $A$。二阶特征值公式给出 $A^*A$ 的特征值之差的平方属于 $I_Q$。换到同一块行或块列中的另一个块，两个特征值分别变为一减原值，次序可能互换。因此四个区间含同一个数。
+记 $u=a+b,\ v=c+d$。四个块共用常数 $\kappa=\min(u+v,2-u-v)$。条件 $h\in I_Q$ 等价于 $K_Q(h)\succeq0$，其中
+\[
+ K_Q(h)=\begin{pmatrix}4ab&(h-m_Q)/2\\(h-m_Q)/2&4cd\end{pmatrix}.
+\]
+令 $Q_s$ 表示混合后的对应块。取 $h'=s^2h+s(1-s)(\kappa+e)+(1-s)^2 z$。展开得
+\[
+ \begin{aligned}K_{Q_s}(h')&=s^2K_Q(h)+s(1-s)
+ \begin{pmatrix}u&(\kappa+e-u-v)/2\\(\kappa+e-u-v)/2&v\end{pmatrix}
+ \\ &\quad +(1-s)^2\begin{pmatrix}1/4&(z-1/2)/2\\(z-1/2)/2&1/4\end{pmatrix}.\end{aligned}
+\]
+当 $e=0$ 时，中间矩阵为 $\diag(u,v)$ 或 $\diag(1-v,1-u)+(1-\kappa)(1,-1)^\top(1,-1)$，故至少为 $2b_0I$。于是 $|e|\le4b_0$ 且 $0\le z\le1$ 时后两个矩阵半正定。各区间上端点取 $(e,z)=(4b_0,1)$，下端点取 $(-4b_0,0)$。对所得界取极值即可，即使原区间没有交点也成立。直接代入得 $G(R_v I)=(1-v)^2$，其中 $0\le v\le1$，故每个 $B=R_v I$ 都取等号。
+\end{proof}
+\shead{固定振幅插值为什么会失效}取一个酉矩阵，其前两行为
+\[
+ \tfrac12(1,1,1,1),\qquad
+ \tfrac1{\sqrt{39}}\bigl(1,(11+i\sqrt{135})/8,(21-i\sqrt{135})/8,-5\bigr).
+\]
+这两行正交归一。设 $B=\Phi(U)$，若对某个 $0<s<1$，存在平坦酉矩阵 $H$ 使 $\sqrt{s}U+\sqrt{1-s}H$ 的概率表为 $R_s B$，则逐项消去交叉项可知，这两行中每个 $H$ 元素都等于相应 $U$ 元素的相位乘以 $\pm i/2$。四个和为零的单位复数必两两相反，因为圆上非直径弦由中点唯一确定。应用到 $H$ 两行的共轭乘积，得 $U$ 的相应乘积至多落在两条过原点的实直线上。上式却有三条。这个障碍只针对该插值构造。
+
+\section{早期结果及其与主证明的关系}\label{earlier}
+以下为配套论文的导读。各链接指向含原始假设及证明的文稿。本附录的计算均不参与定理 \ref{main} 的证明。早期文稿中关于问题尚未解决的表述，记录的是各自写作时的状态。
+\shead{对称截面}在同时置换后三个指标的对称性下，首行为 $(1-3b,b,b,b)$，首列为其转置，右下块对角元为 $1-b-2d$，非对角元为 $d$。在 $\B_4$ 内，\old{four_state_s3_section}{精确截面}为
+\[
+       (b+3d)^2\le4d\quad\lor\quad
+       (d\ge b\ \land\ b+3d\le4/3).
+\]
+两个区域均为含 $J$ 的凸集。另有\code{lean/MixedSymmetry.lean}{行列混合对称}、\old{four_state_transposition}{同时单对换}与\code{supplements/block_reflection.pdf}{分块反射}的独立论证。对式 \eqref{walsh} 的六维平衡截面 $d=0$（此处 $d$ 为向量），引理 \ref{real} 等价于存在单位向量 $h,u,v$，使 $h\ge0$，$f_i=h_i u_i,\ g_i=h_i v_i$。事实上令 $h_i=\sqrt{z_i}$，零坐标迫使两项列差同时为零，且允许将相除得到的向量补至单位长度。若 $h>0$，两个行列式条件直接给出单位长度。
+\shead{两个满维盒}第一份\old{research_audit}{局部证书}允许在 $\B_4$ 中对下表每个元素作至多 $10^{-5}$ 的扰动，
+\[
+ B_*=\frac1{441}\begin{pmatrix}
+ 116&169&8&148\\113&100&212&16\\68&136&185&52\\144&36&36&225
+ \end{pmatrix}.
+\]
+\old{plucker_walsh}{Walsh 盒}要求 $\prod M_{ii}>0$，$1/4\le|M_{ii}|\le1/3$，非对角元满足 $|M_{ij}|\le1/400$。两个证书均给出整段实现，其射线方向互不相交。事实上 $M$ 元素绝对值最小值与最大值之比在后一个盒中至多为 $1/100$，在前一个盒中至少为 $(8/441-4\cdot10^{-5})/(192/441+4\cdot10^{-5})>1/100$。\old{radial_sections}{中心射线} $J+t(B_*-J)$ 的出口位于 $(1.0615389455,1.0615389456)$。一次内部掉根和实际出口属于同一个 22 次不可约因子，单靠检测重根无法区分这两种现象。
+\shead{临界纤维}两条行列式曲线普通相切时，共同法向给出两组核坐标的交比相等。各组坐标互异时，两组之间相差一个分式线性变换。在非仿射情形，经过平移及缩放可化为 $z_i,1/z_i$。\old{critical_fibres}{维数论证}针对假如存在缺口时可选的一般见证，并未断言所有临界点都有此形式。在指定符号区固定七个参数，早期归约给出至多 37 个驻点候选或 19 个正区间。\old{edge_discriminant}{判别式分解}去掉一个六次因子的平方，使纤维变量的次数上界从 30 降到 18，区间上界降到 13。这些都是每条纤维上的界。
+\shead{主证明改变了什么}局部弦长、曲率和投影检验试图在指定的一对实现消失时找到额外实现。对有 22 个简单分歧点的连通六重覆盖，Riemann--Hurwitz 公式给出亏格六。这样的计数可以限制可能的回返次数，但单凭计数不能排除回返。第 \ref{order} 节利用\emph{所有}实现均不存在，强制得到整张平面上的次序。第 \ref{sec} 节再在三条割线的两端检验这一次序。定理 \ref{main} 将径向回返次数降为零，例外直线也包含在内。两个正的纤维计数之间仍可发生跳变。
+
+\section{形式化验证与贡献说明}
+\code{lean-star/Audit.lean}{矩阵形式的定理} \texttt{star\_matrix\_four} 以 $U^*U=I$ 及 $t\in[0,1]$ 为假设，结论为存在复矩阵 $V$ 使 $V^*V=I$ 且满足指定的十六个概率等式。没有一般位置假设。与正文对读时可从 \lean{Normal}、\lean{Realization} 开始，再读 \lean{Separation}、\lean{Witness}、\lean{Secant}、\lean{Balance}、\lean{Direction}、\lean{Compare} 和 \lean{Final}。
+归档的\code{lean-star/verification.txt}{验证记录}涵盖 Lean 4.8.0 与 Mathlib 下的 44 个模块，以及使用 \texttt{--trust=0} 的单文件检查。公理报告列出 \texttt{propext}、\texttt{Classical.choice} 和 \texttt{Quot.sound}。这一记录支持定理 \ref{main}。后续推论与附录新增论证按通常的数学证明给出，配套符号脚本只核查选定的恒等式。
+\shead{致谢}项目贡献记录为 zslcz、GPT-6.3Astra、GPT-6.2Astra 和 Deepseek-V4-Pro。人工智能系统参与了探索、撰稿和证明检查。本文为供独立审阅的预印本。
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{be} I. Bengtsson, Å. Ericsson, M. Kuś, W. Tadej and K. Życzkowski.
+\href{https://doi.org/10.1007/s00220-005-1392-8}{Birkhoff's polytope and unistochastic matrices, $N=3$ and $N=4$.}
+\emph{Commun. Math. Phys.} \textbf{259} (2005), 307--324. \href{https://arxiv.org/pdf/math/0402325}{Preprint}.
+\bibitem{rg} G. Rajchel, A. Gąsiorowski and K. Życzkowski.
+\href{https://doi.org/10.1007/s11786-018-0384-y}{Robust Hadamard matrices, unistochastic rays in Birkhoff polytope and equi-entangled bases in composite spaces.} \emph{Math. Comput. Sci.} \textbf{12} (2018), 473--490.
+\bibitem{br} G. Rajchel-Mieldzioć, K. Korzekwa, Z. Puchała and K. Życzkowski.
+\href{https://doi.org/10.1063/5.0046581}{Algebraic and geometric structures inside the Birkhoff polytope.} \emph{J. Math. Phys.} \textbf{63} (2022), 012202. \href{https://arxiv.org/abs/2101.11288}{Preprint}.
+\bibitem{pt} Y.-T. Poon and N.-K. Tsing.
+\href{https://faculty.sites.iastate.edu/ytpoon/files/inline-files/05.pdf}{Inclusion relations between orthostochastic matrices and products of pinching matrices.} \emph{Linear Multilinear Algebra} \textbf{21} (1987), 253--259.
+\bibitem{bcr} J. Bochnak, M. Coste and M.-F. Roy.
+\href{https://doi.org/10.1007/978-3-662-03718-8}{\emph{Real Algebraic Geometry}.} Springer, 1998.
+\bibitem{ah} Chat, Grok and Teo. \href{https://hexagonmath.org/pdf/2611.00632v1}{Numerical evidence for the almost Hadamard conjecture.} Hexagon preprint 2611.00632v1, p.~2.
+\bibitem{prior} The Omega Institute, \emph{trureturing}.
+\href{https://github.com/the-omega-institute/trureturing/pull/34076}{FourGram} and
+\href{https://github.com/the-omega-institute/trureturing/commit/eb74f0eb1df0be4abeb82aa4a595d7af416732cc}{the exclusion result}.
+See the \code{docs/prior-art.zh.md}{project attribution notes}.
+\bibitem{repo} zslcz. \href{\repo/tree/\rev}{Four-state unistochasticity}. Research archive and Lean sources, revision \texttt{0ce3634}. See also the papers on \old{phase_count}{phase counts}, \old{block_gap}{block gaps} and \old{four_state_secants_v2}{secants}.
+\end{thebibliography}
+\endgroup
+\end{document}

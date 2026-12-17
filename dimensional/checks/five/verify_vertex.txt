@@ -1,0 +1,5 @@
+python -B -X utf8 verify_vertex.py --emit
+Target current matrix and all ten oriented triples: OK
+Five formulae for arbitrary candidate phases: OK
+Rational error budget: OK. Lower bound 1363/10000 versus upper bound 1/10000
+Positive rational 5 by 5 tables: OK. Exact mixing weight 1/200000000000000000000000000000000000

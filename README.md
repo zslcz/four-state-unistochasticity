@@ -1,6 +1,21 @@
-# Four-state unistochastic matrices
+# Unistochastic matrices in order four and above
 
-**Research contributors** · zslcz · GPT-6.2Astra · Deepseek-V4-Pro
+**Research contributors** · zslcz · GPT-6.3Astra · GPT-6.2Astra · Deepseek-V4-Pro
+
+## Star-shapedness by order · 四阶证明与高阶反例 · 2026-12-18
+
+**[中文论文合集](dimensional/unistochastic-zh.pdf) · [English collection](dimensional/unistochastic-en.pdf) · [Download the review package](unistochasticity-4-and-higher-2026-12-18.zip) · [Lean statements and reproduction guide](dimensional/README.md)**
+
+In order four, every segment from a unistochastic matrix to the flat table is feasible. In every order from five on, a gap can occur. In fact there is no star centre in any of these higher orders. For multiples of nine we construct two circulant unitary matrices whose probability tables have a product with no unitary realization, even without a symmetry condition on the proposed realization.
+
+四阶的全段结论与五阶起的反例给出了维数分界。九阶另有循环对称的构造，可推广到九的所有正整数倍。两份预印本均附中英版本。复核包包括两个 Lean 工程、精确分数数据和复算脚本。
+
+| Preprint | 中文 | English | Lean 4.8.0 |
+|---|---|---|---|
+| Order four | [四阶证明](dimensional/papers/four/star4-zh.pdf) | [Order four](dimensional/papers/four/star4-en.pdf) | [Single file](lean-star/standalone/FourStateStar.lean) · [Audit](lean-star/verification.txt) |
+| Orders five and above | [五阶及九阶反例](dimensional/papers/counterexamples/counterexamples-zh.pdf) | [Counterexamples](dimensional/papers/counterexamples/counterexamples-en.pdf) | [Single file](dimensional/lean/AllDimensions.lean) · [Audit](dimensional/lean/verification.txt) |
+
+The [verification guide](dimensional/README.md) distinguishes the machine-checked theorems from further analysis and the [exact table checks](dimensional/checks/README.md). These preprints are open for independent review.
 
 ## Star-shapedness in order four · 2026-12-15
 

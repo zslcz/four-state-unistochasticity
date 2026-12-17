@@ -1,0 +1,613 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,graphicx,fancyhdr,xcolor}
+\usepackage{newtxtext,newtxmath}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{142E43}
+\definecolor{teal}{HTML}{00685F}
+\definecolor{quiet}{HTML}{425D70}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={zslcz}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\B}{\mathcal B}
+\newcommand{\U}{\Us_4}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\repo}{https://github.com/zslcz/four-state-unistochasticity}
+\newcommand{\rev}{0ce36341e469c87d785b4837fd3a8ae815cce13b}
+\newcommand{\code}[2]{\href{\repo/blob/\rev/#1}{#2}}
+\newcommand{\old}[2]{\code{papers/#1.pdf}{#2}}
+\newcommand{\lean}[1]{\code{lean-star/Star4/#1.lean}{\texttt{#1}}}
+\newcommand{\shead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\quad}
+\newtheoremstyle{paper}{7pt plus 2pt minus 2pt}{6pt plus 2pt minus 2pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{quiet}Unistochastic matrices of order four}
+\fancyhead[R]{\small\color{quiet}Gram matrices and boundary secants}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2.5pt plus 0.5pt}
+\setlength{\emergencystretch}{2.3em}
+\allowdisplaybreaks[2]\raggedbottom
+\widowpenalty=7000\clubpenalty=7000
+\newcommand{\ptitle}{Star-shapedness of the unistochastic set of order four}
+\hypersetup{pdftitle={\ptitle}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}\ptitle\par}
+\vspace{6pt}
+{\large A proof by boundary secants and consequences for mixing\par}
+\vspace{10pt}
+{\large zslcz\par}
+{\small\color{quiet}15 December 2026 \quad$\cdot$\quad Preprint for review}
+\end{center}
+\begin{abstract}
+A unitary change of basis produces a transition matrix by squaring the moduli of its entries. We prove that for four outcomes any admixture of uniform noise preserves this property. The argument uses a nearest point of the full image of the modulus map. Failure along one direction would order two planar positive semidefinite regions. This order gives both a strict inequality on the outer boundary and a weak inequality at a contact. Comparing opposite endpoints of three secants contradicts the radial first variation. The main theorem has a Lean formalization. We also prove uniqueness of the star centre, a strict bound on the relative volume in every centred ball, and an obstruction to mixing just two rows. The local volume fraction tends to $31/32$. Two interior unistochastic matrices, both arbitrarily close to the flat matrix, can have a non-unistochastic product.
+\end{abstract}
+\noindent\textbf{Keywords.} Unistochastic matrices, Birkhoff polytope, quantum measurement, Gram matrices, radial sections.\quad\textbf{MSC 2020.} 15B51, 15B10, 52A20.
+\section{The theorem and its scope}
+Let $\B_n$ be the set of nonnegative real matrices with every row and column sum equal to one. For a complex unitary $U$, set $\Phi(U)_{ij}=|U_{ij}|^2$. Write $\Us_n=\Phi(U(n))\subset\B_n$ and $J_n=\one\one^\top/n$. We abbreviate $J_4$ to $J$ and use the Frobenius metric in the affine space of matrices with row and column sums one.
+\begin{thm}\label{main}
+For every $B\in\U$ and $0\le t\le1$,
+\begin{equation}\label{star}
+                R_t B=J+t(B-J)\in\U .
+\end{equation}
+Equivalently, for each $U\in U(4)$ and each such $t$ there exists $V\in U(4)$ with $|V_{ij}|^2=(1-t)/4+t|U_{ij}|^2$ for every $i,j$.
+\end{thm}
+For example, with probability $t$ one may use a fixed pair of measurement bases and otherwise report an independent uniform outcome. The theorem gives the very same transition probabilities from one pair of bases in the original dimension. It makes no assertion about equality of quantum channels or continuity of the realizing basis at a prescribed $U$.
+Bengtsson, Ericsson, Kuś, Tadej and Życzkowski proved star-shapedness in order three, showed that $J$ has no unistochastic neighbourhood in order four, and asked about star-shapedness there \cite[Theorems 3--4 and p.~21 of the preprint]{be}. Rajchel, Gąsiorowski and Życzkowski explicitly formulated the order-four conjecture and constructed special rays \cite{rg}. Rajchel-Mieldzioć et al.\ proved star-shapedness for bracelet matrices and for the circulant order-four subclass \cite[Theorems 14 and 17]{br}. A polygon condition on a pair of columns does not enforce compatibility of all columns.
+The essential quantifier in \eqref{star} is existence of \emph{some} realization. One phase branch can disappear while another survives. Sections~\ref{normal}--\ref{endproof} work with the full image, including critical values. Sections~\ref{conseq}--\ref{mixing} give consequences and further results. The appendices distinguish independent calculations from steps needed in the proof. The research record \cite{repo} includes a machine-checked proof of Theorem~\ref{main}.
+
+\section{A gap gives a normal to the full image}\label{normal}
+\begin{lem}\label{contact}
+If Theorem~\ref{main} fails, there exist a strictly positive $B\in\U$ and a real matrix $R$ with
+\begin{equation}\label{near}
+ \eta:=\ip{R}{J-B}>0,\qquad
+ \|R\|^2\le \|R-(C-B)\|^2\quad(C\in\U).
+\end{equation}
+\end{lem}
+\begin{proof}
+The set $\U$ is compact. Given a gap at parameter $a$ on a ray with endpoint $\Phi(U)$, the same parameter gives a gap for all unitaries sufficiently close to $U$. For each entry, nonvanishing is open and dense, by a small rotation of its row with a row nonzero in that column. The finite intersection is dense. Thus we may start with $A>0$ entrywise, $A\in\U$, and $A_a\notin\U$, where $A_t=J+tD$, $D=A-J$. Take
+\[
+  0<c<\min\{\operatorname{dist}(A_a,\U)^2,\;(\min\{1/4,\min_{ij}A_{ij}\})^2\}.
+\]
+Minimize $\|A_t-C\|^2+ct$ over $[a,1]\times\U$ at $(t_*,B)$. Comparison with $(1,A)$ gives $\|A_{t_*}-B\|^2\le c$, hence $t_*>a$ and $B>0$ entrywise. Put $R=A_{t_*}-B$. With $B$ fixed, the left derivative at $t_*$ is nonpositive, even if $t_*=1$. Thus $2\ip{R}{D}+c\le0$ and $\eta=\|R\|^2-t_*\ip{R}{D}>0$. Fixing $t_*$ instead gives the other inequality.
+\end{proof}
+Two consequences of \eqref{near} will be used. If $\ip{R}{H}>0$, then $B+\epsilon H\notin\U$ for all sufficiently small $\epsilon>0$, by expanding the square. For any two-sided differentiable feasible curve through $B$, its velocity is orthogonal to $R$. Neither observation needs a smooth boundary or a unique projection.
+\shead{Choosing two pairs.} For a partition of the columns into two pairs, let $H$ be the velocity towards replacing each pair by its average. Thus the velocity of column $i$ is $(B_{\cdot j}-B_{\cdot i})/2$ for its partner $j$. The three velocities sum to $2(J-B)$. After relabelling choose $12\mid34$ with
+\begin{equation}\label{gamma}
+ \gamma:=\ip{R}{H}>0,\qquad B(u):=B+(1-u)H\notin\U\quad(a_0<u<1)
+\end{equation}
+for some $a_0\in(0,1)$. Write $H=H_f+H_g$ by restricting it to the first and last pair respectively, and put $\beta=\ip{R}{H_f}$. If the pairs are exchanged below, $\beta$ is defined again in the new order.
+\section{A common shape for the two pairs}\label{gram}
+Put
+\begin{equation}\label{walsh}
+ W=\frac12\begin{pmatrix}1&1&1\\1&-1&-1\\-1&1&-1\\-1&-1&1\end{pmatrix},
+ \qquad B=J+WMW^\top,\qquad M=W^\top BW=[d\ b\ c].
+\end{equation}
+The columns of $W$ are an orthonormal basis of $\one^\perp$. The column sums within the pairs are $w=\one/2+Wd$ and $w'=\one/2-Wd$. Their differences are $Wf,Wg$, where $f=b+c$ and $g=b-c$. For $B(u)$ replace $f,g$ by $uf,ug$. Strict positivity of both sums is equivalent to $\sum |d_i|<1$, since the rows of $2W$ and their negatives exhaust the sign triples.
+On the plane $\Pi=\{z\in\R^3:\sum z_i=1\}$ define
+\begin{equation}\label{pencil}
+ A_\pm(z)=\diag(z)+dd^\top\pm Z(d),\qquad
+ Z(d)=\begin{pmatrix}0&d_3&d_2\\d_3&0&d_1\\d_2&d_1&0\end{pmatrix}.
+\end{equation}
+\begin{lem}\label{real}
+For $B\in\B_4$ and $0\le u\le1$, $B(u)\in\U$ if and only if at one and the same $z\in\Pi$ both
+\begin{equation}\label{residual}
+             X_u=A_+-u^2ff^\top,\qquad Y_u=A_--u^2gg^\top
+\end{equation}
+are positive semidefinite and singular.
+\end{lem}
+\begin{proof}
+For the first two columns of a unitary with rows $(a_i,b_i)$ in that pair, form the real vectors
+\[
+ n_i=(2\Re(\bar a_i b_i),2\Im(\bar a_i b_i),|a_i|^2-|b_i|^2).
+\]
+They sum to zero and have lengths $w_i$. Their Gram matrix $K_+$ annihilates $\one$, so $K_+=WAW^\top$. For a row $\epsilon^\top$ of $2W$ the diagonal condition reads
+\[
+ \tr A+2\sum_{\cyc}\epsilon_i A_{jk}=(1+\epsilon^\top d)^2 .
+\]
+Comparing the four signs gives $\tr A=1+\|d\|^2$ and $A_{jk}=d_jd_k+d_i$ for cyclic $(i,j,k)$. Thus $A=A_+(z)$. For the complementary pair let $K_-$ be the corresponding Gram matrix. If $P_0$ projects onto the first pair, direct multiplication gives $2|(P_0)_{ij}|^2=w_iw_j+(K_+)_{ij}$. Apply the same identity to $I-P_0$ and put $h=Wd$. This yields
+\[
+ K_+-K_-=4\diag h-\one h^\top-h\one^\top,\qquad
+ W^\top(K_+-K_-)W=2Z(d).
+\]
+Thus $K_-=WA_-(z)W^\top$ at the same shape. Subtracting the contribution of the third coordinate in each pair leaves planar Gram matrices, which proves necessity.
+Conversely, factor $WX_uW^\top$ as the Gram matrix of planar vectors and append third coordinates $uWf$. The resulting $n_i$ have the required lengths and sum to zero. The matrices
+\[
+ E_i=\frac12\begin{pmatrix}w_i+n_{i3}&n_{i1}+\mathrm i n_{i2}\\
+ n_{i1}-\mathrm i n_{i2}&w_i-n_{i3}\end{pmatrix}
+\]
+are positive semidefinite of rank at most one and sum to $I_2$. Factoring each as a row outer product gives two orthonormal columns, even if a row is zero. Complete them to a unitary. The complementary Gram matrix has already been determined. A factorization of $WY_uW^\top$ gives another realization of this same Gram matrix with third coordinates $uWg$. An isometry of the spans extends to an orthogonal map of $\R^3$, so one unit axis gives exactly the desired projections. To measure along this axis, diagonalize the corresponding traceless Hermitian matrix with eigenvalues $1,-1$ obtained by replacing $n_i$ by the axis and $w_i$ by zero in $2E_i$. Pairing it by trace with each complementary row effect gives that projection. The basis change acts only on the last two columns. Their sums and differences determine both probabilities in every row.
+\end{proof}
+This formulation shares the two-Gram viewpoint of the public FourGram project recorded in \cite{prior}. We have included the reconstruction because compatibility at singular shapes matters here.
+
+\section{An order on the entire shape plane}\label{order}
+Retain the putative gap of \eqref{gamma}. Choose any shape $z_*$ realizing $B=B(1)$. Expanding \eqref{pencil} gives $\det A_+-\det A_-=4d_1d_2d_3(1-\sum z_i)=0$. Write
+\[
+ P=\det A_\pm,\quad F=f^\top\adj(A_+)f,\quad
+ G=g^\top\adj(A_-)g,\qquad Q=F-G .
+\]
+Then $\det X_u=P-u^2F$ and $\det Y_u=P-u^2G$. At $z_*$, $A_\pm$ are positive definite. Otherwise both would be singular, and $0\preceq X_1\preceq X_u\preceq A_+$ and its counterpart would preserve both singularities, contradicting \eqref{gamma}. The two complete positive semidefinite regions coincide. Indeed, on the open segment from $z_*$ to any point of one region the corresponding matrix is positive definite. The other cannot lose definiteness without a determinant zero. Pass to the endpoint by continuity. Call the common region $\Omega$.
+\begin{lem}\label{outer}
+After a single exchange of the pairs if needed,
+\begin{align}
+ &0\le F<G\quad (z\in\partial\Omega), \label{strict}\\
+ &Q(z)\ge0\quad\Longrightarrow\quad X_1(z),Y_1(z)\succeq0\qquad(z\in\Pi). \label{law}
+\end{align}
+The quadratic part of $Q$ on $\Pi$ is negative definite. Moreover $\{Y_u\succeq0\}\subseteq\{X_u\succeq0\}$ for $a_0<u\le1$.
+\end{lem}
+\begin{proof}
+Fix $a_0<u<1$ and let $K_u=\{X_u,Y_u\succeq0\}$. This is a compact convex subset of $\Omega$, by the fixed trace of $A_\pm$ and bounded diagonal entries. At $z_*$ each block is a strictly positive combination of the residual block and the complete block, hence positive definite. A singular point of either block in $K_u$ lies on its boundary, since continuing the segment from $z_*$ makes the quadratic form negative on a kernel vector. Conversely at every boundary point at least one block is singular. Exactly one is singular by Lemma~\ref{real} and \eqref{gamma}.
+The boundary of a compact planar convex body with interior point $o$ is connected. Radial projection from $o$ is a continuous bijection from its compact boundary onto the unit circle, since each ray meets the boundary exactly once. Consequently $u^2Q=\det Y_u-\det X_u$ has constant strict sign on $\partial K_u$. Exchanging the pairs negates $d$ and interchanges $f,g$, so take this sign negative.
+Now $Q(z_*)=0$ and $\deg Q\le2$. On a line through $z_*$ write $Q(z_*+tn)=t(D-Ht)$. Its boundary parameters $t_-<0<t_+$ give $D-Ht_->0>D-Ht_+$. Thus $H>0$ for every nonzero $n$, and $Q<0$ everywhere outside $K_u^\circ$. This includes $\partial\Omega$, where $\adj A_+\succeq0$. In particular a fixed point on $\partial\Omega$ forces the same sign for every other $u$ in the gap. All points with $Q\ge0$ belong to every $K_u^\circ$. Letting $u\uparrow1$ proves \eqref{law}.
+If $Y_u\succeq0$ at a point outside $K_u$, the segment to that point from $z_*$ leaves $K_u$ with $Y_u$ still positive definite. But $\det Y_u<\det X_u$ at the exit, forcing both positive definite there. For the endpoint inclusion use $Y_u\succeq Y_1$ and closedness.
+\end{proof}
+\section{The boundary fixes the sign of the mass coordinates}
+\begin{lem}\label{orientation}
+Under \eqref{strict}, $d_1d_2d_3>0$. Permuting rows, we can take every $d_i>0$.
+\end{lem}
+\begin{proof}
+On $\partial\Omega$, $A_-$ has rank two and no kernel vector other than zero is orthogonal to $g$, since $G>0$. The rows of $2W$ show that coordinate permutations and even sign changes are realized by row permutations. If one coordinate vanishes, take $d=-(0,b,c)$ with $b,c\ge0$. The matrix $(1,c,b)^\top(1,c,b)$ has the prescribed trace and off-diagonal entries of $A_-$, hence occurs on the boundary. Its rank is one.
+Suppose the product is negative. Write $d=-(a,b,c)$ with positive entries in $(a,b,c)$ and $a+b+c<1$. Let $e_1=a+bc$, $e_2=b+ac$, $e_3=c+ab$ and $h_i=\sqrt{e_je_k/e_i}$. All matrices of the pencil $A_-$ have the form $hh^\top+\diag\rho$, where $\sum\rho_i=\Delta=1+a^2+b^2+c^2-\|h\|^2$. Expansion gives
+\[
+ e_1e_2e_3\Delta=abc(1-a-b-c)(1-a+b+c)(1+a-b+c)(1+a+b-c)>0.
+\]
+The three choices $\rho=\Delta e^{(i)}$, where $e^{(i)}$ is a standard basis vector, give boundary matrices. At these points equality of two ratios $g_j/h_j=g_k/h_k$ would give a kernel vector perpendicular to $g$. Choose $i$ for which $g_i/h_i$ is the middle ratio.
+Join the other two vertices by the following arc. For $0\le t\le1$ put $p=t(1-t)$ and $B_t=(1-t)h_j^2+th_k^2$. Take the unique positive root $L$ of
+\[
+ (L-\Delta)(B_t+pL)=h_i^2pL .
+\]
+For $0<t<1$ the quadratic has negative constant term and positive leading coefficient. At either endpoint $L=\Delta$. The bound $\Delta\le L\le\Delta+h_i^2$ and uniqueness show continuity by taking subsequences. Set $D_t=B_t+pL$ and
+\[
+ \rho_i=\Delta-L,\quad \rho_j=tL,\quad \rho_k=(1-t)L,\qquad
+ n_i=1,\quad n_j=-\frac{h_i h_j(1-t)}{D_t},\quad n_k=-\frac{h_i h_k t}{D_t}.
+\]
+Directly $h^\top n=h_ipL/D_t$ and $A_-n=0$. For any $x$ put $y=x-x_i n$. Then
+\[
+ x^\top A_-x=\rho_j y_j^2+\rho_k y_k^2+(h_jy_j+h_ky_k)^2 .
+\]
+This is nonnegative and vanishes only for $y=0$, including at the endpoints. The arc therefore lies on $\partial\Omega$. But $g^\top n$ takes the values $g_i-h_i g_j/h_j$ and $g_i-h_i g_k/h_k$ at the ends. The signs are opposite, contradicting $G>0$. The positive product now permits an even sign change to $d_i>0$.
+\end{proof}
+\section{Three secants of the complete region}\label{sec}
+Write $A=A_+(z_*)$, $M_-=A_-(z_*)$, $E_i=z_{*,i}+d_i^2$ and $v=M_-^{-1}g$. For a cyclic triple $(i,j,k)$ put $a=d_i,\ b=d_j,\ c=d_k,\ E=E_i$ and
+\[
+ A_0=E-(b+c)^2,\quad B_0=E-(b-c)^2,\quad
+ C_0=(1-a)^2-E,\quad D_0=(1+a)^2-E .
+\]
+\begin{lem}\label{secant}
+If $d_i>0$, $\sum d_i<1$ and $G>0$ on the entire boundary, then at any interior point $z_*$ one has $0<A_0<B_0$, $0<C_0<D_0$ and
+\begin{equation}\label{gap}
+                 B_0D_0(v_j-v_k)^2<A_0C_0(v_j+v_k)^2 .
+\end{equation}
+In particular the three components of $v$ have the same strict sign.
+\end{lem}
+\begin{proof}
+At any shape let $H=\adj A_-$, with $E$ evaluated at that shape. Expanding its minors gives
+\begin{align}
+ H_{jj}+H_{kk}-2H_{jk}&=A_0 C_0,\qquad H_{jj}+H_{kk}+2H_{jk}=B_0D_0,\label{cof}\\
+ H_{jk}&=a(E-b^2-c^2)+bc(1+a^2-E). \notag
+\end{align}
+Indeed $H_{jk}=(ab-c)(ac-b)-E(bc-a)$ and $H_{jj}+H_{kk}=E(1+a^2+b^2+c^2-E)-(ab-c)^2-(ac-b)^2$. Since $H\succeq0$ and $b+c<1-a$, the first identity forces $(b+c)^2\le E\le(1-a)^2$ with strict bounds in the interior. Thus $H_{jk}>0$ everywhere on $\Omega$. On the boundary $H$ has rank one. The continuous scalar $h=(Hg)_j$ satisfies $h^2=H_{jj}G>0$ and hence has the same sign at any two boundary points.
+Along $z_*+t(e^{(j)}-e^{(k)})$ write $p=H_{jj}(0)$, $q=H_{kk}(0)$, $m=H_{jk}(0)>0$. The corresponding entries are $p-Et,q+Et,m$. At the endpoints $t_-<0<t_+$,
+\[
+ (p-Et)(q+Et)=m^2,\qquad h(t)=-t\big[(p-Et)v_j-mv_k\big].
+\]
+The second identity follows by writing $g=M_-v$ and using $H(t)A_-(t)=0$ at either end. The two numbers $p-Et_\pm$ are distinct roots of $x(p+q-x)=m^2$. Their sum and product therefore give
+\[
+ 4h(t_-)h(t_+)=(-t_-)t_+m
+ \left[A_0C_0(v_j+v_k)^2-B_0D_0(v_j-v_k)^2\right].
+\]
+This proves \eqref{gap}. Since $B_0D_0>A_0C_0>0$, we have $v_jv_k>0$. Cycling proves the sign assertion.
+\end{proof}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{secant.pdf}
+\caption{An actual section of the pencil for $d=(0.12,0.15,0.18)$ and $z_*=(1,1,1)/3$. The line keeps $z_1$ fixed. The two diagonal cofactors exchange values at its ends, while $H_{23}$ stays fixed. Only the complete pencil is illustrated.}
+\end{figure}
+
+\section{Two independent variations at the contact}\label{diff}
+All unmarked matrices in this section are evaluated at $z_*$. Put
+\[
+ X=A-ff^\top,\quad Y=M_--gg^\top,\quad
+ r=A^{-1}f,\quad v=M_-^{-1}g,\quad P_*=\det A=\det M_->0.
+\]
+Since both residual matrices are singular, the rank-one determinant identity yields
+\begin{equation}\label{unit}
+ r^\top Ar=v^\top M_-v=1,\qquad
+ \adj X=P_*rr^\top,\quad\adj Y=P_*vv^\top .
+\end{equation}
+For instance $A^{-1/2}XA^{-1/2}=I-ww^\top$ with $w=A^{-1/2}f$ a unit vector. In particular both residual matrices have rank two.
+For $\sum n_i=0$ define $\ell_r(n)=\sum r_i^2 n_i$ and
+\[
+ m(d,r)=2(d^\top r)^2+2\sum_{\cyc}d_i r_jr_k .
+\]
+\begin{lem}\label{balance}
+With $\beta,\gamma,\eta$ as above, one has
+\begin{align}
+ \beta\ell_r(n)&=(\beta-\gamma)\ell_v(n) \qquad(\sum n_i=0),\label{linear}\\
+ 2(\gamma-\eta)&=\beta m(d,r)+(\gamma-\beta)m(-d,v).\label{radial}
+\end{align}
+\end{lem}
+\begin{proof}
+Vary the pencil by $z(\tau)=z_*+\tau n$ and $d(\tau)=(1+\tau k)d$. Denote the resulting complete blocks by $A_\pm(\tau)$. Independently multiply $f,g$ by
+\[
+ u(\tau)=(f^\top A_+(\tau)^{-1}f)^{-1/2},\qquad
+ w(\tau)=(g^\top A_-(\tau)^{-1}g)^{-1/2}.
+\]
+These functions equal one at zero and are smooth for small $\tau$ of either sign. The residual matrices stay positive semidefinite and singular by the projection description following \eqref{unit}. There is a single doubly stochastic table with these data, namely
+\[
+ C(\tau)=B+\tau k(B-J+H)+(1-u(\tau))H_f+(1-w(\tau))H_g.
+\]
+Indeed $B-J+H$ changes only the pair sums, and the row and column sums of $C(\tau)$ remain one. Strict positivity persists by continuity. Apply Lemma~\ref{real} to this new table with common multiplier one. Thus $C(\tau)$ is feasible, even when an individual multiplier exceeds one.
+Differentiation gives $2u'(0)=\ell_r(n)+k m(d,r)$ and $2w'(0)=\ell_v(n)+k m(-d,v)$. Orthogonality to $R$ gives $k(\gamma-\eta)=\beta u'(0)+(\gamma-\beta)w'(0)$. Separating the two variations proves both identities.
+\end{proof}
+\begin{lem}\label{weak}
+One has $\beta>0$. With $\alpha=(\beta-\gamma)/\beta$,
+\begin{equation}\label{weakineq}
+  0<\alpha<1,\qquad X_{ii}\le\alpha Y_{ii}\quad (1\le i\le3).
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $D_X(t)=\det(X+t\diag n)$ and similarly $D_Y$. Put $C(n)=n_1n_2n_3$ and $Q_X(n)=\sum_{\cyc}X_{ii}n_jn_k$. Expanding and using \eqref{unit},
+\begin{align}
+ D_X(t)&=tP_*\ell_r(n)+t^2Q_X(n)+t^3C(n),\notag\\
+ D_Y(t)-D_X(t)&=Q(z_*+tn)=t(D(n)-tH(n)), \label{exp}\\
+ D(n)&=P_*(\ell_v(n)-\ell_r(n)),\qquad H(n)=Q_X(n)-Q_Y(n).\notag
+\end{align}
+By Lemma~\ref{outer}, $H(n)>0$ for $n\ne0$. The functional $\ell_v$ is nonzero on the tangent plane. Otherwise all $v_i^2$ agree, and Lemma~\ref{secant} makes $v$ a nonzero multiple of $\one$. But $Yv=0$ and the first row of the complementary pair gives $\one^\top Y\one=16 B_{13}B_{14}>0$.
+Choose $n$ with $\ell_v(n)<0$. If $D(n)>0$, small positive $t$ gives $Q>0$ but $D_Y(t)<0$, contrary to \eqref{law}. Thus $\ell_v(n)-\ell_r(n)\le0$. By \eqref{linear}, $\beta(\ell_v(n)-\ell_r(n))=\gamma\ell_v(n)<0$. This proves $\beta>0$ and $\alpha<1$. Moreover $\ell_r=\alpha\ell_v$, so $D=P_*(1-\alpha)\ell_v$ is not the zero functional.
+For $D(n)\ne0$ take the second intersection $t=D(n)/H(n)$. Here $D_X(t)=D_Y(t)\ge0$ by \eqref{law}. In $D_X(t)-\alpha D_Y(t)$ the linear terms cancel. Dividing by $t^2$ and multiplying by $H(n)$ gives
+\begin{equation}\label{direction}
+ H(n)(Q_X(n)-\alpha Q_Y(n))+(1-\alpha)D(n)C(n)\ge0 .
+\end{equation}
+The left side is a polynomial, so the inequality holds also on $D=0$ by density. In particular $Q=0$ is a genuine ellipse with nonzero gradient at $z_*$. Taking $n=e^{(j)}-e^{(k)}$ gives $C(n)=0$, $Q_X(n)=-X_{ii}$ and the desired weak inequality. If $\alpha\le0$, all diagonal entries of $X\succeq0$ vanish, contradicting rank two.
+\end{proof}
+
+\section{The sign contradiction}\label{endproof}
+Set $s=\sqrt{\alpha}\,v$. By \eqref{linear} the vector of differences $r_i^2-s_i^2$ is orthogonal to the trace-zero plane. Define
+\begin{equation}\label{mu}
+ r_i^2-s_i^2=\mu\quad(i=1,2,3),\qquad L=\sum_{\cyc}d_i(r_jr_k+s_js_k).
+\end{equation}
+Subtracting the normalized forms in \eqref{unit} after scaling the second gives
+\begin{equation}\label{norm}
+ 1-\alpha=r^\top Ar-s^\top M_-s=\mu+2L+(d^\top r)^2-(d^\top s)^2.
+\end{equation}
+In \eqref{radial} use $\gamma=\beta(1-\alpha)$ and $m(-d,s)=\alpha m(-d,v)$. Substitution of \eqref{norm} gives the exact radial identity
+\begin{equation}\label{positive}
+                    \boxed{\ \beta(\mu+L)=\eta>0.\ }
+\end{equation}
+\begin{proof}[\textnormal{\bfseries
+Completion of the proof of Theorem~\ref{main}
+}]
+Retain $a,b,c,E$ from the secant lemma. For each cyclic index introduce
+\begin{align*}
+ x&=\frac{E-b^2-c^2}{2bc}>1,& y&=\frac{1+a^2-E}{2a}>1,\\
+ R_0&=r_jr_k,& S&=s_js_k>0,\qquad T=s_j^2+s_k^2,\\
+ p_i&=R_0+S+y\mu,& q_i&=S-R_0+x\mu .
+\end{align*}
+By \eqref{gap} applied to $s$, using $A_0,B_0=2bc(x\mp1)$ and $C_0,D_0=2a(y\mp1)$ in that order,
+\begin{equation}\label{gap2}
+  \mathcal G:=2(xy+1)S-(x+y)T>0,\qquad T<2xS .
+\end{equation}
+The last inequality follows from $xy+1<x(x+y)$. Define $4abc\lambda_i=f_i^2-\alpha g_i^2-E(1-\alpha)=\alpha Y_{ii}-X_{ii}\ge0$. To see exactly how the two estimates interact, write
+\begin{align*}
+ f_i&=Er_i+(ab+c)r_j+(ac+b)r_k,\\
+ \sqrt{\alpha}g_i&=Es_i+(ab-c)s_j+(ac-b)s_k.
+\end{align*}
+Square, subtract and use \eqref{norm}. The terms involving $r_i r_j,r_i r_k,s_i s_j,s_i s_k$ cancel. Substituting \eqref{mu} leaves
+\[
+ \lambda_i=(1-xy)\mu+T-x(R_0+S)+y(R_0-S).
+\]
+Because $R_0^2=S^2+\mu T+\mu^2$, expansion gives
+\begin{equation}\label{twosigns}
+ \begin{aligned}
+ p_iq_i&=-\mu\lambda_i,\\
+ (x^2-1)p_i+(y^2-1)q_i+(x+y)\lambda_i&=-\mathcal G.
+ \end{aligned}
+\end{equation}
+In particular $p_i,q_i$ cannot both be nonnegative. Suppose $\mu\ge0$. Among the three products $r_jr_k$ at least one is nonnegative. For that index $p_i>0$ and
+\[
+ (S+x\mu)^2-R_0^2=\mu(2xS-T)+\mu^2(x^2-1)\ge0 .
+\]
+Since $S+x\mu>0$, this gives $q_i\ge0$, a contradiction. Thus $\mu<0$. Now $p_iq_i\ge0$ for each index, so $p_i>0$ would again imply $q_i\ge0$. All $p_i\le0$. Summing with positive weights and using $\sum_i E_i=1+\|d\|^2$ yields
+\begin{equation}\label{negative}
+ 0\ge\sum_i d_i p_i=L+\frac{\mu}{2}\sum_i(1+d_i^2-E_i)=L+\mu.
+\end{equation}
+This contradicts \eqref{positive} because $\beta>0$.
+\end{proof}
+\section{Consequences in probability space}\label{conseq}
+\begin{cor}\label{rad}
+For every nonzero real $D$ with zero row and column sums there exists a finite $\rho(D)\ge0$ such that
+\[
+ \{t\ge0:J+tD\in\U\}=[0,\rho(D)].
+\]
+The set $\U$ is contractible. For any real matrix $C$ and $0\le t\le1$,
+\[
+ \operatorname{dist}(R_tC,\U)\le t\,\operatorname{dist}(C,\U).
+\]
+The complement $\B_4\setminus\U$ deformation retracts onto $\partial\B_4\setminus\U$.
+\end{cor}
+\begin{proof}
+Compactness gives the largest radius, and Theorem~\ref{main} fills the interval. The homotopy $R_{1-s}$ contracts $\U$ to $J$. Applying $R_t$ to a closest point proves the metric bound. For $C\in\B_4\setminus\U$ the outward factor $a=(1-4\min C_{ij})^{-1}$ is finite, continuous and at least one. Move $C$ to $R_a C$ by linearly interpolating the factor from $1$ to $a$. No point on this outward segment is feasible. Boundary points remain fixed.
+\end{proof}
+\begin{cor}\label{centre}
+The unique star centre of $\U$ is $J$.
+\end{cor}
+\begin{proof}
+The set of star centres of any set is convex. Indeed for two centres $P,Q$ and any point $X$ of the set, first fill $[Q,X]$ and then join it to $P$. This fills the triangle. Here all independent row and column permutations preserve centres. If $C\ne J$ were a centre, the average of its finite orbit would be $J$. Its affine span is the full stochastic affine space. To see this, some rectangular difference $C_{ij}-C_{il}-C_{kj}+C_{kl}$ is nonzero, since vanishing of all such differences and fixed margins imply $C=J$. Subtracting the transposed-row and transposed-column copies and adding the doubly swapped copy gives a nonzero multiple of $(e_i-e_k)(e_j-e_l)^\top$. Permutations of this matrix span the nine-dimensional translation space. The orbit average is therefore an interior point of its convex hull. A full neighbourhood of $J$ would be unistochastic, contradicting \cite[Theorem 4]{be} or Proposition~\ref{cone} below.
+\end{proof}
+\begin{cor}\label{lift}
+For each nonflat $B\in\U$, some unitary over $B$ lies on a one-sided continuous arc realizing $R_{1-s}B$ for every sufficiently small $s\ge0$. Consequently at least one realization of $B$ is not a local maximizer of $\sum_{ij}|U_{ij}|$. If all realizations differ by row and column phases and possibly conjugation, none is a local maximizer.
+\end{cor}
+\begin{proof}
+The semialgebraic set of $(s,V)$ with $0<s<1$, $V\in U(4)$ and $\Phi(V)=R_{1-s}B$ accumulates at some $(0,U_0)$ by compactness. Semialgebraic curve selection and one-variable monotonicity \cite{bcr} give a continuous branch after using $s$ as parameter. The strictly concave function $h(B)=\sum_{ij}\sqrt{B_{ij}}$ has its unique maximum at $J$ and increases strictly on moving toward $J$. Apply this to the branch and then use invariance under the stated symmetries.
+\end{proof}
+This is a fibrewise statement. A prescribed realization in a different component might not be approached by that arc. The distinction is essential in the almost Hadamard problem \cite{ah}.
+
+\section{Directions at the flat matrix and the volume of balls}\label{directions}
+Write $D=WMW^\top$. Define $p_\pi(M)=\prod_i M_{i,\pi(i)}$ and $p(M)=\max_{\pi\in S_3}p_\pi(M)$, with no permutation sign. We include the local calculation from \cite{repo} because the difference between a tangent direction and a feasible ray is important for mixing.
+\begin{prop}\label{cone}
+If $p(M)<0$, the ray has radius zero. If $p(M)>0$, it contains an initial segment of interior points apart from $J$. Thus the Bouligand tangent cone at $J$ is exactly $\{WMW^\top:p(M)\ge0\}$.
+\end{prop}
+\begin{proof}
+If all six products are negative, no entry vanishes. Comparing permutations differing by a transposition shows that every sign rectangle has positive product. Hence the signs factor as row signs times column signs. The two triples of signs have opposite products. Negating both if necessary, even row and column sign flips reduce the array to all negative. These flips are physical permutations by \eqref{walsh}.
+Suppose such a table is realizable, absorbing the radius into $M=[-q,-h,-k]$ with positive $q,h,k$. Put $\Delta=\adj A_+$ and $\Gamma=\adj A_-$ at its realizing shape. The common diagonal $E_l=z_l+q_l^2$ satisfies
+\[
+ (q_i+q_j)^2\le E_l\le(1-q_l)^2,\qquad \{i,j,l\}=\{1,2,3\}.
+\]
+Indeed $E_l$ is the squared norm of $n_1+n_{l+1}$, as $W^\top(e^{(1)}+e^{(l+1)})=e^{(l)}$. Use the reverse triangle inequality on the complementary row pair and the triangle inequality on this pair. Expanding cofactors gives
+\begin{align*}
+ \Delta_{ii}&=\Gamma_{ii}+4q_1q_2q_3,\qquad \Gamma_{ii}\ge0,\\
+ \Delta_{ij},\,\Gamma_{ij}&=q_iq_j(1-z_l)\ \pm\ q_l(E_l-q_i^2-q_j^2)\quad(i\ne j).
+\end{align*}
+Both summands before the choice of sign are nonnegative. Hence $\Delta_{ij}\ge|\Gamma_{ij}|$, strictly on the diagonal. It follows that $(h+k)^\top\Delta(h+k)>(h-k)^\top\Gamma(h-k)$, although both equal $P$ by Lemma~\ref{real}. This also proves that every cell of a unistochastic table belongs to a $2\times2$ subtable of mass at least one, since $M_{ij}=B_{11}+B_{1,j+1}+B_{i+1,1}+B_{i+1,j+1}-1$. An earlier public proof of this exclusion is recorded in \cite{prior}.
+For the converse permute columns to make $M_{11}M_{22}M_{33}>0$. Let $H_0=[\one/2\ W]$, $Z_i=\diag(2W_{\cdot i})$, $X_i=H_0Z_iH_0$, $S_i=Z_iX_i$. The $X_i$ are the three double swaps. They commute with $Z_i$ and anticommute with $Z_j$ for $j\ne i$. Thus $S_i$ are commuting symmetric involutions with $S_iS_j=-S_k$ for distinct indices. For $K=\sum_{i\ne j}a_{ij}Z_iX_j$ put
+\[
+ U(r)=(I+r^2K/2)(I-r^2K/2)^{-1}
+       \prod_{i=1}^3\frac{I+\mathrm i r s_i S_i}{\sqrt{1+r^2s_i^2}}\,H_0 .
+\]
+This is unitary as $K$ is skew. The $(i,j)$ Walsh entry is $\tr(Z_iU Z_jU^*)/4$. With $K=0$, multiplication gives a diagonal matrix with $i$th entry $4r^2s_js_k/[(1+r^2s_j^2)(1+r^2s_k^2)]$ for cyclic indices. The order-$r^2$ contribution of $K$ is $\tr(Z_i[K,X_j])/4$, equal to $2a_{ij}$ off the diagonal and zero on it. Consequently $r^{-2}W^\top\Phi(U(r))W$ extends analytically to $r=0$, with entries
+\[
+       2a_{ij}\ (i\ne j),\qquad 4(s_2s_3,s_1s_3,s_1s_2)\ \text{(diagonal)}.
+\]
+Set $a_{ij}=M_{ij}/2$, $s_1=\tfrac12\sqrt{M_{22}M_{33}/M_{11}}$, $s_2=M_{33}/(4s_1)$ and $s_3=M_{22}/(4s_1)$. The parameter Jacobian has absolute determinant $2^6\cdot128|s_1s_2s_3|>0$. The implicit function theorem solves for the target $M$ and neighbouring targets for every sufficiently small $r$. Put $t=r^2$. Finally, a zero permutation product can be made positive by arbitrarily small perturbations of its zero entries. Taking limits of secant directions proves the assertion for the tangent cone.
+\end{proof}
+\begin{prop}\label{rankone}
+Let $M=xy^\top$ with $x,y\in\R^3$ nonzero. When neither vector has a zero entry, the sign of $(\prod x_i)(\prod y_i)$ decides whether the radius is positive. If one vector has exactly two nonzero entries and the other has three, the radius is zero. In all remaining cases involving zeros, the entire bistochastic ray is unistochastic.
+\end{prop}
+\begin{proof}
+The first claim follows from Proposition~\ref{cone}. Otherwise transpose if necessary and permute columns to put $y=(0,b,c)$. Then $d=0$, $A_\pm=\diag z$ and the two differences at radius $t>0$ are $t(b+c)x,t(b-c)x$ in Walsh coordinates. If $x$ has full support and $bc\ne0$, at least one nonzero difference forces every $z_i>0$. Both residual determinants can vanish only if
+\[
+ t^2(b+c)^2\sum_i x_i^2/z_i=1=t^2(b-c)^2\sum_i x_i^2/z_i ,
+\]
+which is impossible. If $x$ has a zero entry, choose $z_i=|x_i|/\|x\|_1$. Nonnegativity of the table is equivalent to $t\|x\|_1(|b|+|c|)\le1$, since the coordinates of $Wy$ attain both extremes $\pm(|b|+|c|)/2$ and $\max_i|(Wx)_i|=\|x\|_1/2$. Both residuals are positive semidefinite by weighted Cauchy--Schwarz and singular on a zero coordinate. If $x$ has full support but $bc=0$, the two squared multipliers coincide. The function $\sum x_i^2/z_i$ on the open simplex attains its minimum $\|x\|_1^2$ and is unbounded above. Thus the common determinant equation has a solution for every allowed $t$, and Cauchy--Schwarz again gives positivity.
+\end{proof}
+For $y=(1,1,1)^\top$ the radius at $x=(1,0,0)^\top$ is $1/3$, but at $x=(1,\epsilon,0)^\top$ it is zero for every $\epsilon\ne0$. Thus $\rho$ is discontinuous even after direction normalization. It is upper semicontinuous on the unit sphere by compactness. In particular the tangent cone strictly contains the union of feasible rays.
+\begin{cor}\label{vol}
+Let $V(r)$ be the nine-dimensional volume fraction of $\U$ in the full Frobenius ball of radius $r$ about $J$ in the affine space of fixed margins. Then $V$ is nonincreasing,
+\[
+             \lim_{r\downarrow0}V(r)=\frac{31}{32},
+             \qquad V(r)<\frac{31}{32}\quad(r>0).
+\]
+\end{cor}
+\begin{proof}
+Upon rescaling the ball to unit radius, Theorem~\ref{main} gives nested feasible sets. Off the nine coordinate hyperplanes exactly $16$ of $512$ equal-angle sign orthants have all products negative, by the sign factorization above. The Walsh chart is isometric. Proposition~\ref{cone} and bounded convergence give the limit. For strictness choose a direction from the two-versus-three case of Proposition~\ref{rankone} and a point on it strictly between zero and $r$. A neighbourhood is infeasible by closedness. It meets $p>0$ in an open set of positive volume, by perturbing the missing coordinate with the appropriate sign. This loss is additional to all sixteen excluded orthants.
+\end{proof}
+
+\section{Uniform noise versus mixing two rows}\label{mixing}
+Call $A\in\B_4$ a left preserver if $AB\in\U$ for all $B\in\U$. By Theorem~\ref{main}, $D_s=(1-s)J+sI$ is both a left and a right preserver for $0\le s\le1$, because $D_s B=BD_s=R_sB$. Products of these noise kernels satisfy $D_sD_t=D_{st}$. The next result puts strong restrictions on other choices of noise.
+\begin{thm}\label{pres}
+Let $L=W^\top AW$ for $A\in\B_4$.
+\begin{enumerate}
+\item If $A$ is singular, it is a left preserver exactly when at most one row of $L$ is nonzero.
+\item If $A$ is nonsingular and is a left preserver, $L$ is monomial and the product of its three nonzero entries is positive.
+\end{enumerate}
+The necessity statements already follow if preservation is assumed only in a neighbourhood of $J$ within $\U$.
+\end{thm}
+\begin{proof}
+Left multiplication acts by $M\mapsto LM$. For $x$ with all entries nonzero, choose $y$ of full support with $\prod y_i$ of the same sign as $\prod x_i$. Arbitrarily short positive steps in the direction $xy^\top$ are feasible by Proposition~\ref{cone}. If $Lx$ has full support, then $\prod (Lx)_i$ must have the same sign as $\prod x_i$. A vector $Lx$ of support two is impossible by Proposition~\ref{rankone}.
+If $L$ has no zero row, $\prod (Lx)_i$ must vanish at every point of every coordinate plane. Otherwise it has constant nonzero sign in a ball meeting both signs of $\prod x_i$. Each coordinate plane must therefore coincide with one of the three row kernels, since a finite union of proper subspaces cannot cover a real vector space. This is precisely the asserted monomial condition with positive product. In particular $A$ is invertible on $\R\one\oplus\one^\perp$.
+If $L$ has exactly two nonzero rows, choose $x$ off all coordinate planes and both row kernels. Then $Lx$ has support two, already excluded. Conversely with at most one nonzero row every $LM$ is zero or of the form $e_i y^\top$. The product $AB$ is bistochastic and Proposition~\ref{rankone} applies.
+\end{proof}
+Poon and Tsing \cite{pt}, using the older term \emph{orthostochastic} for complex realizations, showed that finite products of two-coordinate averaging matrices can leave the unistochastic set in order four and above. We give an obstruction for every mixing parameter, even on arbitrarily small scales.
+\begin{cor}\label{rowmix}
+For $0<\theta<1$ write $T_\theta=(1-\theta)I+\theta P_{12}$, where $P_{12}$ interchanges the first two rows. There are interior unistochastic $B$ arbitrarily close to $J$ such that
+\[
+       (D_sT_\theta)B\notin\U\qquad\text{for every }0<s\le1 .
+\]
+Both factors are unistochastic. In particular the failure of closure under matrix multiplication occurs with both factors interior and arbitrarily close to $J$.
+\end{cor}
+\begin{proof}
+Set $\epsilon=\theta(1-\theta)$, $x=(1,1,\epsilon)^\top$ and $y=(1,1,1)^\top$. Take $B=J+tWxy^\top W^\top$ for sufficiently small $t>0$. All six products are positive. But
+\[
+ W^\top T_\theta W x
+  =\big(1,\ (1-\theta)(1-\theta^2),\ -\theta^2(2-\theta)\big)^\top .
+\]
+All six products of the output are strictly negative and remain so after multiplication by $s>0$. Apply Proposition~\ref{cone} on both sides. A real plane rotation with squared sine $\theta$ realizes $T_\theta$, and Theorem~\ref{main} realizes $D_sT_\theta$. The diagonal of $W^\top T_\theta W$ is $(1,1-\theta,1-\theta)$, so Proposition~\ref{cone} gives interiority of $D_sT_\theta$ for small positive $s$. Take $s,t$ small independently.
+\end{proof}
+For an explicit rational example take $x=(1,1,1/4)^\top$, $y=\one\in\R^3$, $t=4/63$ and $\theta=1/2$. The following construction verifies the input directly.
+\[
+ B=\frac1{126}\begin{pmatrix}
+ 45&27&27&27\\30&32&32&32\\30&32&32&32\\21&35&35&35
+ \end{pmatrix},\qquad z_*=(31,31,1)^\top/63.
+\]
+At this shape $63^2X_1$ and $63^2Y_1$ have eigenvalues $(0,1890,1980)$ and $(0,1986,2016)$ respectively. Thus $B\in\U$. Averaging rows one and two gives the Walsh factor $(1,3/8,-3/8)^\top$, with the common scale $t$ retained. Consequently $T_{1/2}B\notin\U$. In particular this is a rational example in which the midpoint of $B$ and a row permutation of $B$ is infeasible.
+\begin{prop}\label{exactradius}
+Let $0<k<1$, $x_k=(1,1,k)^\top$, $D_k=Wx_k\one^\top W^\top$ with $\one\in\R^3$. Then
+\[
+ \boxed{\quad\rho(D_k)=\frac{k}{4-k^2}.\quad}
+\]
+\end{prop}
+\begin{proof}
+Consider $J+tD_k$ with $t>0$. Its nonnegative range ends at $t=1/[3(2-k)]$, so $3kt<1$. Here $d=t x_k$, $f=2d$, $g=0$. Write $z=(u,v,w)$ with $u+v=1-w$, $p=uv$. With $X=X_1$, $Y=Y_1$, direct expansion gives
+\[
+ \frac{\det X-\det Y}{4t^2}=k^4t^2-k^2p-4k^2t^2+2kt+w^2-w.
+\]
+Solving for $p$ at equality and substituting gives $k^2\det X=(w-kt)^2(w+2kt-1)$. If $w=kt$, then
+\[
+ (u-v)^2=\frac{1-3kt}{k}\,[k-(4-k^2)t].
+\]
+In the other case $w=1-2kt$, one has $u=v=kt$ and the principal minor of $X$ on indices $1,3$ is $t(1-3kt)[k-(4-k^2)t]$. Both cases imply the asserted upper bound.
+At $t=k/(4-k^2)$ use $w=kt$ and $u=v=(1-w)/2$. The two determinants vanish. The leading order-two minors are $t(1-3kt)^2/k$ and $t(1-kt)^2/k$, respectively. Both leading blocks have positive diagonal since $kt<1/3$ and $t<1/3$. The Schur complements vanish, so Lemma~\ref{real} gives feasibility at the endpoint. Theorem~\ref{main} fills the interval.
+\end{proof}
+This family also supplies an explicit choice of input scale in Corollary~\ref{rowmix} if interiority is not required. Use $k=\theta(1-\theta)$ and any $0<t\le k/(4-k^2)$.
+\section{What remains open in this argument}
+The argument uses two complementary two-dimensional subspaces. Their Bloch vectors live in three real dimensions, their shape plane is two-dimensional, and the difference of the two determinants has degree at most two. A third column pair or a higher-dimensional complementary space changes these features. We obtain no conclusion here for $n\ge5$. Even in order four the sufficiency of the nonsingular condition of Theorem~\ref{pres} for anisotropic scalings is not established here. Nor does the contraction of the image give a contraction of a chosen phase fibre.
+The rest of this paper collects additional results from the programme. They are independent of the proof of Theorem~\ref{main}. When a proof is only cited, the cited manuscript or research note retains its own hypotheses and verification status.
+\appendix
+\section{Phase multiplicities and algebraic tests}\label{phases}
+We quotient by left and right diagonal phases, keep row and column labels and count conjugate classes separately. Write $\nu(B)$ for the number of classes. An empty fibre has count zero.
+\begin{prop}\label{parity}
+If $n\ge4$ and a strictly positive bistochastic table is a regular value of the dephased modulus-square map, then $\nu(B)$ is finite and divisible by four.
+\end{prop}
+\begin{proof}
+Over the positive tables the effective phase torus acts freely. Its quotient is a smooth manifold of dimension $d=(n-1)^2$, and the induced map to the open positive polytope is proper by compactness of $U(n)$. A regular fibre is therefore finite. The conjugation-fixed orbits are exactly the real ones, by making the first row and column positive. Their images form a relatively closed semialgebraic set of dimension at most $n(n-1)/2$. At a real representative only real skew directions affect squared moduli to first order, so these images are critical values.
+Removing that image leaves a path connected target, since its codimension is at least three and paths can be perturbed off a finite smooth stratification. On the remaining domain conjugation acts freely. The further quotient gives a proper map between manifolds of the same dimension. Its mod-two degree is zero. Indeed the bistochastic matrix with a leading $3\times3$ zero-diagonal, off-diagonal $1/2$ block and identity elsewhere has two columns overlapping in just one nonzero term. It is infeasible and remains so after sufficiently small uniform mixing. Thus a positive empty value exists. The regular count after the second quotient is even, proving the assertion.
+\end{proof}
+\shead{Generic counts near the centre.} The earlier \old{phase_count}{phase-count manuscript}, Theorem 1, establishes the following finer statement away from the exceptional resultant loci specified there. If $k=\#\{\pi:p_\pi(M)>0\}$, then for all sufficiently small $t>0$ the two counts $\nu(J\pm tD)$ are $2k$ and $12-2k$. The six analytic lifts near the labelled real Hadamard matrices select their sides by the sign of $p_\pi$. The sextic bounds the number of pairs. The counts of open orthants follow because the product of the six signs is positive, and negation exchanges $k$ with $6-k$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$k$&0&2&4&6\\\midrule
+$\nu(J+tD)$&0&4&8&12\\
+Sign orthants&16&240&240&16\\
+Limiting ball fraction&$1/32$&$15/32$&$15/32$&$1/32$\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subsection{A sign consequence for the old sextic}
+We now return to the phase coordinates of the earlier Theorem 5 in \old{phase_count}{the phase-count paper}. The following proof of the required sign uses Theorem~\ref{main} directly. It does not require the generic collision analysis used for the converse in that paper.
+For a strictly positive bistochastic table write its columns as $a,b,c,d$ and put
+\[
+ l_i=a_ib_i,\quad h_i=c_id_i,\quad
+ \delta_{ij}=(a_i a_j+b_i b_j-c_i c_j-d_i d_j)/2.
+\]
+Let $X(x,y)$ be the symmetric matrix with diagonal $l_1,l_2,l_3$ and
+\[
+ X_{12}=(x-l_1-l_2)/2,\quad X_{13}=y,\quad
+ X_{23}=(l_4-l_1-l_2-l_3)/2-X_{12}-y .
+\]
+Let $Y_{ii}=h_i$ and $Y_{ij}=X_{ij}+\delta_{ij}$ for $i\ne j$. These letters now denote the two planar phase Gram matrices. Define the resultant with both polynomials padded to degree two in $y$, with no change of sign,
+\[
+ f_B(x)=\operatorname{Res}_y(\det X,\det Y),\qquad
+ T_B(x)=4l_1l_2-(x-l_1-l_2)^2,\qquad I_B=\{x:T_B(x)>0\}.
+\]
+Let $\mathcal E f_B$ denote the derivative of $f_{R_tB}$ at $t=1$ with $x$ held fixed.
+\begin{lem}\label{resultantsign}
+Feasibility implies a zero of $f_B$ in $\overline I_B$. Conversely $f_B(x)<0$ at any $x\in I_B$ implies feasibility. At both endpoints $f_B\ge0$.
+\end{lem}
+\begin{proof}
+The complex numbers $U_{i1}\overline{U_{i2}}$ sum to zero. Their first three planar Gram vectors have matrix $X$ with $x$ the squared norm of the sum of the first two. Complementarity of the projection onto the first two columns gives exactly the offsets $\delta_{ij}$ for the last pair. Thus both determinants vanish.
+If $f_B(x)<0$ on the open interval, the quadratic $\det X$ has leading coefficient $-x<0$. The resultant is $x^2$ times the product of $\det Y$ at its two roots. Thus the roots are real and distinct and the two values have opposite signs. Both points have $X\succeq0$ by the strictly positive leading order-two minor. Between them $X\succ0$. Consequently the planar convex set $\{(x,y):X\succeq0\}$ has interior, is compact by the entry bounds, and has connected singular boundary.
+At each point of this boundary realize the first three planar vectors, append the negative of their sum and recover the first two columns using $a,b$. For any orthonormal completion, the Gram matrix of the first three complementary Bloch vectors is $4Y+ee^\top$, where $e=(c_i-d_i)_{i=1}^3$. This follows entry by entry from the projection identity of Lemma~\ref{real}. Hence $Y$ has at most one negative eigenvalue. At the point with positive determinant it is positive definite. Follow the boundary towards the point with negative determinant, stopping at the first singular $Y$. Here $Y\succeq0$. The axis construction of Lemma~\ref{real} now supplies the last two columns, since the fourth vector is fixed by closure.
+At $T_B=0$ the first two vectors are collinear. Algebraically their $2\times2$ block has rank one, so $\det X$ is the negative of a squared affine form in $y$, times a positive constant. The padded resultant is nonnegative, including when this form is constant, by continuity or the Sylvester determinant.
+\end{proof}
+\begin{thm}\label{radtest}
+Suppose $f_B(x)=(x-\xi)^2q(x)$, $\xi\in I_B$ and $q>0$ on $\overline I_B$. Then $(\mathcal E f_B)(\xi)\ge0$.
+\end{thm}
+\begin{proof}
+A negative derivative would give $f_{R_tB}(\xi)<0$ for $t>1$ close to one, hence feasibility by Lemma~\ref{resultantsign}. For $t<1$ close to one the polynomial becomes strictly positive throughout the moving closed interval. Indeed the derivative remains strictly negative on a neighbourhood of $(1,\xi)$, and off that neighbourhood positivity at $t=1$ is uniform by compactness, also on a slight extension past the endpoints. This yields infeasibility at the smaller radius, contradicting Theorem~\ref{main}.
+\end{proof}
+\shead{Hermite tests.} Assume in addition that $f_B$ is sextic, $\xi$ is exactly double, $q$ is square-free and $(\mathcal E f_B)(\xi)<0$, dropping the assumption $q>0$. Then $q$ has a real zero on the closed physical interval. Otherwise it is positive there by the endpoint statement. For the trace form $H_a=(\operatorname{Tr}(a x^{i+j}))_{0\le i,j<4}$ on $\R[x]/(q)$ write $\sigma_a$ for its signature, positive count minus negative count. The number of distinct roots on $\overline I_B$ is
+\[
+ \frac{\sigma_1+\sigma_{T_B}+\deg\gcd(q,T_B)}{2}.
+\]
+Indeed the sum of signatures counts interior real roots twice, endpoints once and all other roots zero times, by decomposition into real and conjugate factors.
+Write $m_j$ for the power sums of all six roots with multiplicity, $m_0=6$, and $D_j=\det(m_{r+s})_{0\le r,s<j}$. Then
+\begin{equation}\label{D5}
+             D_5>0\quad\Longrightarrow\quad D_2,D_3,D_4>0 .
+\end{equation}
+Evaluation at the five distinct roots is invertible over the reals after splitting conjugate coordinates into real and imaginary parts. Each real root contributes a positive square with its multiplicity, and each conjugate pair contributes one positive and one negative square. Since $q$ has a real root, it has either two or four. The possible inertias are $(4,1)$ and $(5,0)$. A positive determinant leaves only the latter. This proves \eqref{D5} on the entire stated negative-derivative locus, with no reciprocal-chart restriction. The implication alone cannot locate a real root in the physical interval.
+
+\section{A sharp necessary inequality and a construction that fails}
+For each of the nine row and column pairings $\pi$, let $Q$ range over the four blocks and put
+\[
+ Q=\begin{pmatrix}a&b\\c&d\end{pmatrix},\quad
+ m_Q=(a+c-b-d)^2+4(ab+cd),\quad I_Q=[m_Q-8\sqrt{abcd},m_Q+8\sqrt{abcd}],
+\]
+\[
+ G(B)=\min_\pi\bigl(\min_{Q\in\pi}\sup I_Q-\max_{Q\in\pi}\inf I_Q\bigr),
+ \qquad b_0=\min_{ij}B_{ij}.
+\]
+\begin{prop}\label{blockgap}
+On $\U$ one has $G\ge0$. For every $B\in\B_4$ and $0\le s\le1$,
+\[
+ G(R_s B)\ \ge\ s^2G(B)+8b_0s(1-s)+(1-s)^2 .
+\]
+\end{prop}
+\begin{proof}
+For a unitary realization with block $A$ over $Q$, the squared difference of the eigenvalues of $A^*A$ lies in $I_Q$ by the two-by-two eigenvalue formula. Passing to the block in the other row or column replaces the two eigenvalues by their complements, up to order. Thus all four intervals contain the same number.
+Write $u=a+b,\ v=c+d$. The number $\kappa=\min(u+v,2-u-v)$ is common to all four blocks. Membership $h\in I_Q$ is equivalent to $K_Q(h)\succeq0$, where
+\[
+ K_Q(h)=\begin{pmatrix}4ab&(h-m_Q)/2\\(h-m_Q)/2&4cd\end{pmatrix}.
+\]
+Let $Q_s$ be the corresponding block after mixing. Set $h'=s^2h+s(1-s)(\kappa+e)+(1-s)^2 z$. Expansion gives
+\[
+ \begin{aligned}K_{Q_s}(h')&=s^2K_Q(h)+s(1-s)
+ \begin{pmatrix}u&(\kappa+e-u-v)/2\\(\kappa+e-u-v)/2&v\end{pmatrix}
+ \\ &\quad +(1-s)^2\begin{pmatrix}1/4&(z-1/2)/2\\(z-1/2)/2&1/4\end{pmatrix}.\end{aligned}
+\]
+At $e=0$ the middle matrix is $\diag(u,v)$ or $\diag(1-v,1-u)+(1-\kappa)(1,-1)^\top(1,-1)$, hence dominates $2b_0I$. The last two matrices are positive semidefinite for $|e|\le4b_0$ and $0\le z\le1$. Transport each upper endpoint with $(e,z)=(4b_0,1)$ and each lower endpoint with $(-4b_0,0)$. Taking extrema proves the claim even for disjoint intervals. Direct substitution gives $G(R_v I)=(1-v)^2$ for $0\le v\le1$, so equality holds for every $B=R_v I$.
+\end{proof}
+\shead{Why a fixed amplitude interpolation fails.} Take a unitary whose first two rows are
+\[
+ \tfrac12(1,1,1,1),\qquad
+ \tfrac1{\sqrt{39}}\bigl(1,(11+i\sqrt{135})/8,(21-i\sqrt{135})/8,-5\bigr).
+\]
+They are orthonormal. If $\sqrt{s}U+\sqrt{1-s}H$ had probabilities $R_s B$ for $0<s<1$, with $H$ flat unitary and $B=\Phi(U)$, each entry of $H$ in these rows would be $\pm i/2$ times the phase of the corresponding entry of $U$. Four unit complex numbers of sum zero occur in opposite pairs, since a chord with nonzero midpoint is uniquely determined by that midpoint. Applied to the row products of $H$, this would place the row products of $U$ on at most two real lines. The displayed four entries determine three. This obstruction concerns the proposed interpolation, not the existence of a realization.
+
+\section{Earlier results and their relation to the proof}\label{earlier}
+The following is a guide to the accompanying papers. The linked sources give their own proofs and hypotheses. None of the computations in this appendix is needed for Theorem~\ref{main}. In particular, the earlier statements of the problem as open describe the stage at which each paper was written.
+\shead{Symmetry sections.} Under simultaneous permutations of the last three indices the first row is $(1-3b,b,b,b)$, the first column its transpose, and the bottom block has diagonal $1-b-2d$ and off-diagonal $d$. Within $\B_4$, the \old{four_state_s3_section}{exact section} is
+\[
+       (b+3d)^2\le4d\quad\lor\quad
+       (d\ge b\ \land\ b+3d\le4/3).
+\]
+Both regions are convex and contain $J$. There are separate treatments of \code{lean/MixedSymmetry.lean}{mixed row and column symmetries}, a \old{four_state_transposition}{simultaneous transposition} and \code{supplements/block_reflection.pdf}{block reflections}. In the six-dimensional balanced section $d=0$ of \eqref{walsh} (here $d$ is a vector), Lemma~\ref{real} asks for unit vectors $h,u,v$ with $h\ge0$, $f_i=h_i u_i$ and $g_i=h_i v_i$. Indeed put $h_i=\sqrt{z_i}$. A zero coordinate forces both corresponding differences to vanish and permits completion of the divided vectors to norm one. For $h>0$ the two determinant equations impose the unit norms.
+\shead{Two full-dimensional boxes.} The \old{research_audit}{first certificate} permits entrywise perturbations at most $10^{-5}$ within $\B_4$ about
+\[
+ B_*=\frac1{441}\begin{pmatrix}
+ 116&169&8&148\\113&100&212&16\\68&136&185&52\\144&36&36&225
+ \end{pmatrix}.
+\]
+The \old{plucker_walsh}{Walsh box} requires $\prod M_{ii}>0$, $1/4\le|M_{ii}|\le1/3$ and $|M_{ij}|\le1/400$ off the diagonal. Both certificates give realizations along whole segments. They cover disjoint directions. The ratio of the smallest to the largest absolute entry of $M$ is at most $1/100$ for the latter, and at least $(8/441-4\cdot10^{-5})/(192/441+4\cdot10^{-5})>1/100$ for the former. On the \old{radial_sections}{central ray} $J+t(B_*-J)$ the exit lies in $(1.0615389455,1.0615389456)$. An internal loss of a pair and the exit belong to the same irreducible degree-22 factor. Detecting a multiple root alone cannot distinguish the two.
+\shead{Critical fibres.} At a regular tangency of the two determinant curves the common normal equates the cross-ratios of the two kernel quadruples. With distinct entries the quadruples are related by a fractional linear map. In the non-affine case, translation and rescaling reduce them to $z_i,1/z_i$. The \old{critical_fibres}{dimension argument} concerns generic witnesses to a putative gap. It does not assert that every critical point has this form. For a fixed seven-parameter base in the specified sign region, the first reduction gives at most 37 stationary candidates, or 19 positive intervals. The \old{edge_discriminant}{discriminant factorization} removes a squared factor of degree six in the fibre variable, lowering the degree bound from 30 to 18 and the interval bound to 13. These are bounds per fibre.
+\shead{What changed.} The local chord, curvature and projection tests seek an additional realization when a chosen pair disappears. On a connected generic degree-six cover of the projective line with 22 simple ramifications, Riemann--Hurwitz gives genus six. Such a count limits how often gaps could occur but cannot by itself rule them out. The decisive step in Section~\ref{order} is an ordering over an entire plane forced by absence of \emph{all} realizations. Section~\ref{sec} tests it at both ends of three secants. Theorem~\ref{main} makes the number of radial returns zero, including on exceptional lines. It leaves changes between two positive fibre counts possible.
+
+\section{Formal verification and attribution}
+The \code{lean-star/Audit.lean}{matrix statement} \texttt{star\_matrix\_four} has hypotheses $U^*U=I$ and $t\in[0,1]$ and concludes existence of a complex matrix $V$ with $V^*V=I$ and the sixteen prescribed probabilities. There is no genericity hypothesis. For comparison with the paper, start with \lean{Normal} and \lean{Realization}, then \lean{Separation}, \lean{Witness}, \lean{Secant}, \lean{Balance}, \lean{Direction}, \lean{Compare} and \lean{Final}.
+The archived \code{lean-star/verification.txt}{verification record} covers 44 modules with Lean 4.8.0 and Mathlib, as well as a single-file check with \texttt{--trust=0}. The axiom reports list \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. This supports Theorem~\ref{main}. The later consequences and the additional arguments in the appendices are mathematical proofs on paper. The accompanying symbolic checks verify selected identities only.
+\shead{Acknowledgements.} The project credits zslcz, GPT-6.3Astra, GPT-6.2Astra and Deepseek-V4-Pro. AI systems assisted exploration, drafting and proof checking. The manuscript is a preprint for independent review.
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{be} I. Bengtsson, Å. Ericsson, M. Kuś, W. Tadej and K. Życzkowski.
+\href{https://doi.org/10.1007/s00220-005-1392-8}{Birkhoff's polytope and unistochastic matrices, $N=3$ and $N=4$.}
+\emph{Commun. Math. Phys.} \textbf{259} (2005), 307--324. \href{https://arxiv.org/pdf/math/0402325}{Preprint}.
+\bibitem{rg} G. Rajchel, A. Gąsiorowski and K. Życzkowski.
+\href{https://doi.org/10.1007/s11786-018-0384-y}{Robust Hadamard matrices, unistochastic rays in Birkhoff polytope and equi-entangled bases in composite spaces.} \emph{Math. Comput. Sci.} \textbf{12} (2018), 473--490.
+\bibitem{br} G. Rajchel-Mieldzioć, K. Korzekwa, Z. Puchała and K. Życzkowski.
+\href{https://doi.org/10.1063/5.0046581}{Algebraic and geometric structures inside the Birkhoff polytope.} \emph{J. Math. Phys.} \textbf{63} (2022), 012202. \href{https://arxiv.org/abs/2101.11288}{Preprint}.
+\bibitem{pt} Y.-T. Poon and N.-K. Tsing.
+\href{https://faculty.sites.iastate.edu/ytpoon/files/inline-files/05.pdf}{Inclusion relations between orthostochastic matrices and products of pinching matrices.} \emph{Linear Multilinear Algebra} \textbf{21} (1987), 253--259.
+\bibitem{bcr} J. Bochnak, M. Coste and M.-F. Roy.
+\href{https://doi.org/10.1007/978-3-662-03718-8}{\emph{Real Algebraic Geometry}.} Springer, 1998.
+\bibitem{ah} Chat, Grok and Teo. \href{https://hexagonmath.org/pdf/2611.00632v1}{Numerical evidence for the almost Hadamard conjecture.} Hexagon preprint 2611.00632v1, p.~2.
+\bibitem{prior} The Omega Institute, \emph{trureturing}.
+\href{https://github.com/the-omega-institute/trureturing/pull/34076}{FourGram} and
+\href{https://github.com/the-omega-institute/trureturing/commit/eb74f0eb1df0be4abeb82aa4a595d7af416732cc}{the exclusion result}.
+See the \code{docs/prior-art.zh.md}{project attribution notes}.
+\bibitem{repo} zslcz. \href{\repo/tree/\rev}{Four-state unistochasticity}. Research archive and Lean sources, revision \texttt{0ce3634}. See also the papers on \old{phase_count}{phase counts}, \old{block_gap}{block gaps} and \old{four_state_secants_v2}{secants}.
+\end{thebibliography}
+\endgroup
+\end{document}

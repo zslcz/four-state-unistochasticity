@@ -1,0 +1,108 @@
+18 December 2026
+Lean 4.8.0 (df668f00e6c0), Mathlib v4.8.0
+Source SHA-256  dd9a7569f8273188d80fb08fa511d18fa76e54535e558edfb800f592a47fe027
+Command  lean -j3 --trust=0 -o <temporary-directory>/AllDimensions.olean AllDimensions.lean
+The local LEAN_PATH points to Mathlib and its dependencies.
+Exit code 0. Ten axiom reports.
+
+Try this: ring_nf
+def Gap.count : (ι : Type) → [inst : Fintype ι] → ℝ :=
+fun ι [Fintype ι] => ↑(Fintype.card ι)
+def Gap.iso : {ι : Type} → [inst : Fintype ι] → [inst : DecidableEq ι] → Gap.Mat ι → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] A => A * Matrix.conjTranspose A = 1
+def Gap.sq : {ι : Type} → Gap.Mat ι → ι → ι → ℝ :=
+fun {ι} A i j => ‖A i j‖ ^ 2
+def Gap.weight : (ι : Type) → [inst : Fintype ι] → ℝ → ℝ → ℝ :=
+fun ι [Fintype ι] u h => Gap.count ι * h ^ 2 * u ^ 2
+def Gap.left : {ι : Type} → [inst : DecidableEq ι] → ℝ → Gap.Mat ι → Gap.Mat ι :=
+fun {ι} [DecidableEq ι] h H => 1 - Gap.c h • H
+def Gap.mixes : {ι : Type} → [inst : Fintype ι] → Gap.Mat ι → Gap.Mat ι → ℝ → Prop :=
+fun {ι} [Fintype ι] U V t => ∀ (i j : ι), Gap.sq V i j = (1 - t) * Gap.sq U i j + t / Gap.count ι
+structure Gap.Scale : (ι : Type) → [inst : Fintype ι] → ℝ → ℝ → Prop
+number of parameters: 4
+constructor:
+Gap.Scale.mk : ∀ {ι : Type} [inst : Fintype ι] {u h : ℝ},
+  1 ≤ Gap.count ι → 0 < u → 0 < h → u ≤ 1 / 1000000 → h ≤ u ^ 2 → Gap.count ι ^ 2 * u ≤ 1 / 20000 → Gap.Scale ι u h
+fields:
+n : 1 ≤ Gap.count ι
+u0 : 0 < u
+h0 : 0 < h
+us : u ≤ 1 / 1000000
+hs : h ≤ u ^ 2
+small : Gap.count ι ^ 2 * u ≤ 1 / 20000
+def Gap.Fails : (ι : Type) → [inst : Fintype ι] → [inst : DecidableEq ι] → Prop :=
+fun ι [Fintype ι] [DecidableEq ι] =>
+  ∃ U t,
+    U * Matrix.conjTranspose U = 1 ∧
+      Matrix.conjTranspose U * U = 1 ∧
+        0 < t ∧
+          t < 1 ∧
+            ¬∃ V, V * Matrix.conjTranspose V = 1 ∧ ∀ (i j : ι), ‖V i j‖ ^ 2 = (1 - t) * ‖U i j‖ ^ 2 + t / Gap.count ι
+def Gap.StarCenter : {ι : Type} → [inst : Fintype ι] → [inst : DecidableEq ι] → Matrix ι ι ℝ → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] C =>
+  ∀ (U : Gap.Mat ι),
+    Gap.iso U →
+      ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → ∃ V, Gap.iso V ∧ ∀ (i j : ι), Gap.sq V i j = (1 - t) * Gap.sq U i j + t * C i j
+def Gap.Circulant : {ι : Type} → [inst : AddCommGroup ι] → Gap.Mat ι → Prop :=
+fun {ι} [AddCommGroup ι] U => ∀ (k i j : ι), U (k + i) (k + j) = U i j
+def Gap.Witness : (ι : Type) → [inst : Fintype ι] → [inst : DecidableEq ι] → [inst : AddCommGroup ι] → ℝ → Prop :=
+fun ι [Fintype ι] [DecidableEq ι] [AddCommGroup ι] l =>
+  0 < l ∧
+    l < 1 ∧
+      ∃ U W,
+        U * Matrix.conjTranspose U = 1 ∧
+          Matrix.conjTranspose U * U = 1 ∧
+            W * Matrix.conjTranspose W = 1 ∧
+              Matrix.conjTranspose W * W = 1 ∧
+                Gap.Circulant U ∧
+                  Gap.Circulant W ∧
+                    (∀ (i j : ι), Gap.sq W i j = (if i = j then 1 - l else 0) + l / Gap.count ι) ∧
+                      (∀ (i j : ι), ∑ k : ι, Gap.sq U i k * Gap.sq W k j = (1 - l) * Gap.sq U i j + l / Gap.count ι) ∧
+                        (¬∃ V, Gap.iso V ∧ Gap.mixes U V l) ∧
+                          ¬∃ V,
+                              V * Matrix.conjTranspose V = 1 ∧
+                                ∀ (i j : ι), Gap.sq V i j = ∑ k : ι, Gap.sq U i k * Gap.sq W k j
+Gap.failure_ge_five (n : ℕ) (hn : 5 ≤ n) : Gap.Fails (Fin n)
+'Gap.failure_ge_five' depends on axioms: [propext, Quot.sound, Classical.choice]
+Gap.high_family {n : ℕ} (hn : 5 ≤ n) {u h : ℝ} (p : Gap.Scale (Fin n) u h) :
+  let H := Gap.extendH (Fin.castLEEmb hn) Gap.H5;
+  ∃ U,
+    U * Matrix.conjTranspose U = 1 ∧
+      Gap.left h H * U = Matrix.conjTranspose (Gap.left h H) ∧ ¬∃ V, Gap.iso V ∧ Gap.mixes U V (Gap.weight (Fin n) u h)
+'Gap.high_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.order_five : Gap.Fails (Fin 5)
+'Gap.order_five' depends on axioms: [propext, Quot.sound, Classical.choice]
+Gap.example5 :
+  let H := Gap.extendH (Fin.castLEEmb ⋯) Gap.H5;
+  ∃ U,
+    U * Matrix.conjTranspose U = 1 ∧
+      Gap.left (1 / 10 ^ 12) H * U = Matrix.conjTranspose (Gap.left (1 / 10 ^ 12) H) ∧
+        ¬∃ V, Gap.iso V ∧ Gap.mixes U V (5 / 10 ^ 36)
+'Gap.example5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.nineFamily (m : ℕ) [NeZero m] {u h : ℝ} (p : Gap.Scale (Fin (9 * m)) u h) (su : u ≤ 1 / 100000000)
+  (sm : Gap.count (Fin (9 * m)) ^ 2 * u ≤ 1 / 200000) : Gap.Witness (Fin (9 * m)) (Gap.weight (Fin (9 * m)) u h)
+'Gap.nineFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.circular_multiples (m : ℕ) [NeZero m] : ∃ l, Gap.Witness (Fin (9 * m)) l
+'Gap.circular_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.example9 : Gap.Witness (Fin 9) (9 / 10 ^ 60)
+'Gap.example9' depends on axioms: [propext, Quot.sound, Classical.choice]
+Gap.unique_center {ι : Type} [Fintype ι] [DecidableEq ι] {C : Matrix ι ι ℝ} (n : 3 ≤ Fintype.card ι)
+  (c : Gap.StarCenter C) (i j : ι) : C i j = 1 / Gap.count ι
+'Gap.unique_center' depends on axioms: [propext, Quot.sound, Classical.choice]
+Gap.no_center_ge_five (n : ℕ) (h : 5 ≤ n) : ¬∃ C, Gap.StarCenter C
+'Gap.no_center_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.product_ge_five (n : ℕ) (hn : 5 ≤ n) :
+  ∃ U W l,
+    U * Matrix.conjTranspose U = 1 ∧
+      Matrix.conjTranspose U * U = 1 ∧
+        W * Matrix.conjTranspose W = 1 ∧
+          Matrix.conjTranspose W * W = 1 ∧
+            0 < l ∧
+              l < 1 ∧
+                (∀ (i j : Fin n), Gap.sq W i j = (if i = j then 1 - l else 0) + l / Gap.count (Fin n)) ∧
+                  (∀ (i j : Fin n),
+                      ∑ k : Fin n, Gap.sq U i k * Gap.sq W k j = (1 - l) * Gap.sq U i j + l / Gap.count (Fin n)) ∧
+                    ¬∃ V,
+                        V * Matrix.conjTranspose V = 1 ∧
+                          ∀ (i j : Fin n), Gap.sq V i j = ∑ k : Fin n, Gap.sq U i k * Gap.sq W k j
+'Gap.product_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+python -B -X utf8 verify_nine.py
+84 triangle supports, 36 local expansions and aggregate cancellation: OK
+81 signed complex monomial substitutions, including -i P conjugate(t): OK
+Rational error bounds and strict mean contradiction: OK
+Hermitian template and targets (4,1,-2,0): OK
+Two exact circulant unitary factors and product: OK. lambda = 9/1000000000000000000000000000000000000000000000000000000000000
+From the product itself: all 36 symmetric and 36 antisymmetric error bounds: OK.
+All 72 row/column pairs pass all strict polygon inequalities (integer enclosures).
+example9.json agrees with exact computation.
